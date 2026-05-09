@@ -1,0 +1,132 @@
+
+<div #loginContainer class="bg-white fade-in">
+  <div class="flex h-screen">
+    <div class="flex-1 items-center justify-center h-screen w-full mx-auto lg:w-2/6">
+      <div class="w-full">
+        <div class="flex flex-col items-end">
+          <img src="assets/img/pollocoaIncubant.png" alt="Carnicos" class="Img w-3/12" />
+        </div>
+      </div>
+
+      <div class="flex flex-col items-stretch justify-center h-[93%] px-6">
+        <div class="flex flex-col items-center justify-center w-full">
+          <div class="flex flex-col items-center text-center w-full max-w-md">
+            <img src="assets/img/logocem.png" alt="Incubant" class="w-3/12 mb-4" />
+            <p class="titulo">¡ Bienvenido a CEM !</p>
+
+            <!-- Mostrar rol seleccionado -->
+            <p *ngIf="isOperatorMode" class="mt-2 text-sm text-gray-600">
+              <span class="font-semibold text-gray-800">Operador</span>
+            </p>
+            <p *ngIf="!isOperatorMode" class="mt-2 text-sm text-gray-600">
+              <span class="font-semibold text-gray-800">Administrador</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Alerta de error -->
+        <div class="flex w-full max-w-md overflow-hidden bg-white rounded-lg shadow-md mt-4" *ngIf="errorMessage">
+          <div class="flex items-center justify-center w-12 bg-red-500">
+            <svg class="w-6 h-6 text-white fill-current" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M20 3.36667C10.8167 3.36667 3.3667 10.8167 3.3667 20C3.3667 29.1833 10.8167 36.6333 20 36.6333C29.1834 36.6333 36.6334 29.1833 36.6334 20C36.6334 10.8167 29.1834 3.36667 20 3.36667ZM19.1334 33.3333V22.9H13.3334L21.6667 6.66667V17.1H27.25L19.1334 33.3333Z" />
+            </svg>
+          </div>
+
+          <div class="px-4 py-2 -mx-3">
+            <div class="mx-3">
+              <span class="font-semibold text-red-500 dark:text-red-400">Error</span>
+              <p class="text-sm text-gray-600">
+                {{ errorMessage }}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8">
+          <form [formGroup]="formLogin" (ngSubmit)="onSubmit()">
+            <div class="form-floating mb-3">
+              <input
+                type="text"
+                class="form-control"
+                id="floatingCedula"
+                placeholder="Cédula"
+                formControlName="cedula"
+                (input)="onCedulaInput($event)"
+                required
+              />
+              <label for="floatingCedula">Cédula</label>
+
+              <div
+                *ngIf="formLogin.get('cedula')?.invalid && formLogin.get('cedula')?.touched"
+                class="invalid-feedback">
+                La cédula es requerida.
+              </div>
+            </div>
+
+            <!-- Entrada de contraseña: solo en administrador -->
+            <div class="form-floating position-relative" *ngIf="!isOperatorMode">
+              <input
+                [type]="passwordVisible ? 'text' : 'password'"
+                class="form-control"
+                id="floatingPassword"
+                placeholder="Contraseña"
+                formControlName="password"
+                required
+              />
+              <label for="floatingPassword">Contraseña</label>
+
+              <!-- Botón ojo para mostrar/ocultar -->
+              <button
+                type="button"
+                class="absolute top-2 right-2 p-1 border-none bg-transparent shadow-none focus:outline-none"
+                (click)="togglePasswordVisibility()"
+                [attr.aria-label]="passwordVisible ? 'Ocultar contraseña' : 'Mostrar contraseña'">
+                <ng-container *ngIf="!passwordVisible">
+                  <i class="bx bx-eye text-2xl"></i>
+                </ng-container>
+                <ng-container *ngIf="passwordVisible">
+                  <i class="bx bx-eye-slash text-2xl"></i>
+                </ng-container>
+              </button>
+
+              <div
+                *ngIf="formLogin.get('password')?.invalid && formLogin.get('password')?.touched"
+                class="invalid-feedback">
+                La contraseña es requerida.
+              </div>
+            </div>
+
+            <div class="flex gap-3 my-4">
+              <button type="submit"
+                      class="button login__submit flex items-center justify-center px-4 py-2 tracking-wide text-white capitalize !rounded-2xl">
+                Iniciar sesión
+              </button>
+
+              <!-- Cambiar modo -->
+              <button type="button" *ngIf="!isOperatorMode" (click)="switchToOperator()"
+                      class="button login__submit flex items-center justify-center px-4 py-2 tracking-wide text-white capitalize !rounded-2xl">
+                Operario
+              </button>
+
+              <button type="button" *ngIf="isOperatorMode" (click)="switchToAdmin()"
+                      class="button login__submit flex items-center justify-center px-4 py-2 tracking-wide text-white capitalize !rounded-2xl">
+                Administrador
+              </button>
+            </div>
+
+            <div class="mt-6"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="hidden bg-cover h-screen lg:block lg:w-2/3">
+      <div id="carouselExampleFade" class="carousel slide carousel-fade h-screen" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <img src="assets/img/main.png" class="d-block w-full h-screen object-cover" alt="..." />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

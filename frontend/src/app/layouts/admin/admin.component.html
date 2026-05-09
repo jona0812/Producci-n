@@ -1,0 +1,27 @@
+  <app-navbar></app-navbar>
+<section class="min-h-screen">
+
+  <!-- NAVBAR -->
+
+
+  <!-- SIDEBAR -->
+  <app-sidebar></app-sidebar>
+
+  <!-- CONTENIDO ADMIN -->
+  <main
+    class="min-h-screen transition-all duration-300 ease-in-out pt-1"
+    [ngClass]="{
+      'ml-52': sidebarOpen && !isMobile,
+      'ml-20': !sidebarOpen && !isMobile,
+      'ml-0': isMobile
+    }"
+  >
+    <div class="p-6">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <app-footer></app-footer>
+
+</section>

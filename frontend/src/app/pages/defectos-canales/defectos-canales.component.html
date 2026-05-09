@@ -1,0 +1,626 @@
+<div class="pt-24 px-4 sm:px-6 text-center">
+  <h1
+    class="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-wide text-[#2563EB]"
+  >
+    Defectos canales
+  </h1>
+  <div class="mt-2 w-20 sm:w-24 h-1 mx-auto bg-[#2563EB] rounded-full"></div>
+</div>
+
+<div class="grid grid-cols-3 gap-4 mx-auto w-fit mt-4">
+  <div
+    class="group rounded-xl border border-gray-200 bg-white p-4 shadow-lg transition-transform duration-200 ease-out hover:scale-[1.02] hover:shadow-md motion-safe:transform dark:border-gray-700 dark:bg-gray-900"
+  >
+    <div>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="34"
+        height="34"
+        fill="currentColor"
+        viewBox="0 0 24 24"
+        class="mx-auto text-green-600"
+      >
+        <path
+          d="M9 15.59 4.71 11.3 3.3 12.71l5 5c.2.2.45.29.71.29s.51-.1.71-.29l11-11-1.41-1.41L9.02 15.59Z"
+        ></path>
+      </svg>
+      <h1
+        class="text-xl font-semibold leading-none text-center text-blue-800 mt-3"
+      >
+        Sin defecto
+      </h1>
+      <p class="text-3xl font-bold mt-1 text-center">
+        {{ cantidadSinDefectos }}
+      </p>
+      <p class="text-3xl font-bold mt-1 text-center">
+        {{ promedioA | number : "1.1-2" }}%
+      </p>
+    </div>
+  </div>
+
+  <div
+    class="group rounded-xl border border-gray-200 bg-white p-4 shadow-lg transition-transform duration-200 ease-out hover:scale-[1.02] hover:shadow-md motion-safe:transform dark:border-gray-700 dark:bg-gray-900"
+  >
+    <div>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="34"
+        height="34"
+        fill="currentColor"
+        viewBox="0 0 24 24"
+        class="mx-auto mt"
+      >
+        <path
+          d="m19.5 6.13-7-4a.98.98 0 0 0-.99 0l-7 4c-.15.08-.27.21-.36.35l-3 5 1.71 1.03.14-.24v8.72c0 .55.45 1 1 1h16c.55 0 1-.45 1-1v-8.72l.14.24 1.71-1.03-3-5a.93.93 0 0 0-.36-.35ZM11.24 17.5 9 19.46v-3.92zm.76.66L14.1 20H9.9zm.76-.66L15 15.54v3.92zm-.76-.66L9.9 15h4.2zM19 9v11h-2v-6c0-.55-.45-1-1-1H8c-.55 0-1 .45-1 1v6H5V9h-.03l.76-1.26 6.28-3.59 6.28 3.59.76 1.26h-.03Z"
+        ></path>
+        <path d="M12 7a2 2 0 1 0 0 4 2 2 0 1 0 0-4"></path>
+      </svg>
+      <h1
+        class="text-xl font-semibold leading-none text-center text-blue-800 mt-3"
+      >
+        Tipo B granja
+      </h1>
+      <p class="text-3xl font-bold mt-1 text-center">
+        {{ cantidadDefectosGranja }}
+      </p>
+      <p class="text-3xl font-bold mt-1 text-center">
+        {{ promedioBG | number : "1.1-2" }}%
+      </p>
+    </div>
+  </div>
+  <div>
+    <div
+      class="group rounded-xl border border-gray-200 bg-white p-4 shadow-lg transition-transform duration-200 ease-out hover:scale-[1.02] hover:shadow-md motion-safe:transform dark:border-gray-700 dark:bg-gray-900"
+    >
+      <div>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="34"
+          height="34"
+          fill="currentColor"
+          viewBox="0 0 24 24"
+          class="mx-auto"
+        >
+          <path
+            d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4m0 6c-1.08 0-2-.92-2-2s.92-2 2-2 2 .92 2 2-.92 2-2 2"
+          ></path>
+          <path
+            d="m20.42 13.4-.51-.29c.05-.37.08-.74.08-1.11s-.03-.74-.08-1.11l.51-.29c.96-.55 1.28-1.78.73-2.73l-1-1.73a2.006 2.006 0 0 0-2.73-.73l-.53.31c-.58-.46-1.22-.83-1.9-1.11v-.6c0-1.1-.9-2-2-2h-2c-1.1 0-2 .9-2 2v.6c-.67.28-1.31.66-1.9 1.11l-.53-.31c-.96-.55-2.18-.22-2.73.73l-1 1.73c-.55.96-.22 2.18.73 2.73l.51.29c-.05.37-.08.74-.08 1.11s.03.74.08 1.11l-.51.29c-.96.55-1.28 1.78-.73 2.73l1 1.73c.55.95 1.77 1.28 2.73.73l.53-.31c.58.46 1.22.83 1.9 1.11v.6c0 1.1.9 2 2 2h2c1.1 0 2-.9 2-2v-.6a8.7 8.7 0 0 0 1.9-1.11l.53.31c.95.55 2.18.22 2.73-.73l1-1.73c.55-.96.22-2.18-.73-2.73m-2.59-2.78c.11.45.17.92.17 1.38s-.06.92-.17 1.38a1 1 0 0 0 .47 1.11l1.12.65-1 1.73-1.14-.66c-.38-.22-.87-.16-1.19.14-.68.65-1.51 1.13-2.38 1.4-.42.13-.71.52-.71.96v1.3h-2v-1.3c0-.44-.29-.83-.71-.96-.88-.27-1.7-.75-2.38-1.4a1.01 1.01 0 0 0-1.19-.15l-1.14.66-1-1.73 1.12-.65c.39-.22.58-.68.47-1.11-.11-.45-.17-.92-.17-1.38s.06-.93.17-1.38A1 1 0 0 0 5.7 9.5l-1.12-.65 1-1.73 1.14.66c.38.22.87.16 1.19-.14.68-.65 1.51-1.13 2.38-1.4.42-.13.71-.52.71-.96v-1.3h2v1.3c0 .44.29.83.71.96.88.27 1.7.75 2.38 1.4.32.31.81.36 1.19.14l1.14-.66 1 1.73-1.12.65c-.39.22-.58.68-.47 1.11Z"
+          ></path>
+        </svg>
+        <h1
+          class="text-xl font-semibold leading-none text-center text-blue-800 mt-3"
+        >
+          Tipo B proceso
+        </h1>
+        <p class="text-3xl font-bold mt-1 text-center">
+          {{ cantidadDefectosProceso }}
+        </p>
+        <p class="text-3xl font-bold mt-1 text-center">
+        {{ promedioBP | number : "1.1-2" }}%
+      </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container my-4 mt-5">
+  <div
+    class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3"
+  >
+    <div>
+      <h2 class="m-0">Resumen defectos canales</h2>
+      <p class="text-muted mb-0 small">Indicadores diarios por granja</p>
+    </div>
+
+    <!-- Botón Filtros -->
+    <div class="relative" *ngIf="_viewReady">
+      <button
+        type="button"
+        (click)="toggleFiltros()"
+        title="Filtros"
+        class="py-2.5 px-4 inline-flex items-center gap-x-2 text-sm font-medium rounded-2xl border border-gray-300 bg-white hover:bg-gray-50 transition"
+        [class.border-blue-500]="showFiltros"
+        [class.text-blue-600]="showFiltros"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          fill="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path d="M3 5h18v2H3zm2.5 6h13v2h-13zM8 17h8v2H8z"></path>
+        </svg>
+      </button>
+
+      <!-- Panel de filtros flotante -->
+      <div
+        class="filtros-panel absolute right-0 top-full mt-2 z-50 w-[340px] sm:w-[440px] bg-white border border-gray-200 rounded-2xl shadow-xl p-5 transition-all duration-300 ease-out origin-top-right"
+        [ngClass]="
+          showFiltros
+            ? 'opacity-100 scale-100 translate-y-0 visible'
+            : 'opacity-0 scale-95 -translate-y-2 invisible pointer-events-none'
+        "
+      >
+        <p class="text-sm font-semibold text-gray-700 mb-3">Filtros</p>
+
+        <div class="grid grid-cols-2 gap-3">
+          <!-- Rango de fechas: Desde -->
+          <div class="flex flex-col gap-1">
+            <label class="text-xs text-gray-500">Desde</label>
+            <input
+              type="date"
+              [(ngModel)]="fechaDesde"
+              (change)="onFechaChange()"
+              class="py-2 px-3 rounded-xl border border-gray-300 text-sm bg-white"
+            />
+          </div>
+
+          <!-- Rango de fechas: Hasta -->
+          <div class="flex flex-col gap-1">
+            <label class="text-xs text-gray-500">Hasta</label>
+            <input
+              type="date"
+              [(ngModel)]="fechaHasta"
+              (change)="onFechaChange()"
+              class="py-2 px-3 rounded-xl border border-gray-300 text-sm bg-white"
+            />
+          </div>
+
+          <!-- Filtro por Granja -->
+          <div class="flex flex-col gap-1 col-span-2 relative" #dropdownContainer>
+            <label class="text-xs text-gray-500">Granja</label>
+            <input
+              type="text"
+              [(ngModel)]="filtroGranja"
+              (focus)="openGranjaDropdown()"
+              (input)="openGranjaDropdown()"
+              [placeholder]="
+                selectedGranja === 'Selecciona una granja'
+                  ? 'Buscar o seleccionar granja'
+                  : selectedGranja
+              "
+              [disabled]="granjaLocked"
+              class="w-full py-2 px-3 bg-white border border-gray-300 rounded-xl text-sm font-medium text-gray-700 hover:border-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition disabled:bg-gray-100 disabled:text-gray-500"
+            />
+
+            <div
+              *ngIf="selectedGranja !== 'Selecciona una granja' || filtroGranja"
+              class="mt-1 flex justify-end"
+            >
+              <button
+                type="button"
+                (click)="limpiarGranja()"
+                class="text-xs font-semibold text-slate-600 hover:text-slate-800"
+              >
+                Limpiar
+              </button>
+            </div>
+
+            <!-- Dropdown menu -->
+            <div
+              *ngIf="
+                !granjaLocked &&
+                isGranjaDropdownOpen &&
+                granjasFiltradas.length > 0
+              "
+              class="absolute left-0 top-full z-30 mt-1 w-full bg-white border border-gray-200 rounded-xl shadow-lg max-h-40 overflow-y-auto"
+            >
+              <button
+                *ngFor="let granja of granjasFiltradas"
+                (click)="selectGranja(granja)"
+                class="w-full text-left px-3 py-2 hover:bg-blue-50 text-gray-700 text-sm font-medium border-b last:border-b-0"
+              >
+                {{ granja.text }}
+              </button>
+            </div>
+            <div
+              *ngIf="
+                !granjaLocked &&
+                isGranjaDropdownOpen &&
+                granjasFiltradas.length === 0
+              "
+              class="absolute left-0 top-full z-30 mt-1 w-full bg-white border border-gray-200 rounded-xl shadow-lg"
+            >
+              <div class="px-3 py-2 text-center text-gray-500 text-sm">
+                No se encontraron granjas
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Botones de exportación -->
+  <div class="d-flex gap-2 mb-3">
+    <button
+      type="button"
+      class="btn btn-primary d-flex align-items-center gap-2"
+      (click)="exportarExcelMensual()"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        fill="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          d="M14.12 10.46 12 12.59l-2.12-2.13-1.42 1.42L10.59 14l-2.13 2.12 1.42 1.42L12 15.41l2.12 2.13 1.42-1.42L13.41 14l2.13-2.12z"
+        ></path>
+        <path
+          d="m19.94 7.68-.03-.09a.8.8 0 0 0-.2-.29l-5-5c-.09-.09-.19-.15-.29-.2l-.09-.03a.8.8 0 0 0-.26-.05c-.02 0-.04-.01-.06-.01H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-12s-.01-.04-.01-.06c0-.09-.02-.17-.05-.26ZM6 20V4h7v4c0 .55.45 1 1 1h4v11z"
+        ></path>
+      </svg>
+      Exportar excel mensual
+    </button>
+    <button
+      type="button"
+      class="btn btn-primary d-flex align-items-center gap-2"
+      (click)="exportarExcelDetalles()"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        fill="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          d="M14.12 10.46 12 12.59l-2.12-2.13-1.42 1.42L10.59 14l-2.13 2.12 1.42 1.42L12 15.41l2.12 2.13 1.42-1.42L13.41 14l2.13-2.12z"
+        ></path>
+        <path
+          d="m19.94 7.68-.03-.09a.8.8 0 0 0-.2-.29l-5-5c-.09-.09-.19-.15-.29-.2l-.09-.03a.8.8 0 0 0-.26-.05c-.02 0-.04-.01-.06-.01H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-12s-.01-.04-.01-.06c0-.09-.02-.17-.05-.26ZM6 20V4h7v4c0 .55.45 1 1 1h4v11z"
+        ></path>
+      </svg>
+      Exportar excel detalles
+    </button>
+  </div>
+
+  <!-- Tarjeta contenedora -->
+  <div class="bg-white rounded-4 shadow-sm border p-3">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <!-- Encabezado -->
+        <thead class="table-light text-center">
+          <tr class="text-secondary text-uppercase small fw-normal">
+            <th>Día</th>
+            <th>Granja</th>
+            <th>% Tipo B Granja</th>
+            <th>% Tipo B Proceso</th>
+            <th>% Total Tipo B</th>
+            <th>% Tipo A</th>
+          </tr>
+        </thead>
+
+        <!-- Cuerpo -->
+        <!-- Loading -->
+        <tbody *ngIf="loading" class="text-center">
+          <tr>
+            <td colspan="6">
+              <div class="py-4">
+                <div
+                  class="spinner-border text-primary me-2"
+                  role="status"
+                  style="width: 1.25rem; height: 1.25rem"
+                ></div>
+                Cargando datos...
+              </div>
+            </td>
+          </tr>
+        </tbody>
+
+        <!-- Error -->
+        <tbody *ngIf="!loading && errorMsg" class="text-center">
+          <tr>
+            <td colspan="6">
+              <div class="text-danger py-3">{{ errorMsg }}</div>
+            </td>
+          </tr>
+        </tbody>
+
+        <!-- Sin datos -->
+        <tbody
+          *ngIf="!loading && !errorMsg && defectosCanalesFiltrados.length === 0"
+          class="text-center"
+        >
+          <tr>
+            <td colspan="5">
+              <div class="py-3 text-muted">
+                No hay registros para
+                {{ months[selectedMonth - 1] || "el mes seleccionado" }}
+                {{ selectedYear || "" }}
+                <span *ngIf="selectedGranja !== 'Selecciona una granja'">
+                  de {{ selectedGranja }}
+                </span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+
+        <!-- Datos -->
+        <tbody
+          *ngIf="!loading && !errorMsg && defectosCanalesFiltrados.length > 0"
+          class="text-center"
+        >
+          <tr
+            *ngFor="let d of defectosCanalesFiltrados"
+            (click)="abrirModal(d)"
+            class="cursor-pointer hover:bg-gray-100 transition"
+          >
+            <td class="">{{ d.fecha }}</td>
+            <td>{{ d.Granja }}</td>
+            <td>
+              <span
+                class="badge rounded-pill px-3 py-2"
+                [ngClass]="getColorPorcentaje(d.BG)"
+              >
+                {{ d.BG }}%
+              </span>
+            </td>
+            <td>
+              <span
+                class="badge rounded-pill px-3 py-2"
+                [ngClass]="getColorPorcentaje(d.BP)"
+              >
+                {{ d.BP }}%
+              </span>
+            </td>
+            <td>
+              <span
+                class="badge rounded-pill px-3 py-2"
+                [ngClass]="getColorPorcentaje(getTotalTipoB(d))"
+              >
+                {{ getTotalTipoB(d) | number : "1.1-2" }}%
+              </span>
+            </td>
+            <td>
+              <span
+                class="badge rounded-pill px-3 py-2 bg-success-subtle text-success"
+              >
+                {{ d.A }}%
+              </span>
+            </td>
+          </tr>
+        </tbody>
+
+        <!-- Footer Promedio -->
+        <tfoot>
+          <tr class="table-primary text-center">
+            <td colspan="2">PROMEDIO</td>
+            <td>
+              <span
+                class="badge rounded-pill px-3 py-2 text-primary"
+                [ngClass]="getColorPorcentaje(promedioBG)"
+              >
+                {{ promedioBG | number : "1.1-2" }}%
+              </span>
+            </td>
+            <td>
+              <span
+                class="badge rounded-pill px-3 py-2"
+                [ngClass]="getColorPorcentaje(promedioBP)"
+              >
+                {{ promedioBP | number : "1.1-2" }}%
+              </span>
+            </td>
+            <td>
+              <span
+                class="badge rounded-pill px-3 py-2"
+                [ngClass]="getColorPorcentaje(promedioTotalB)"
+              >
+                {{ promedioTotalB | number : "1.1-2" }}%
+              </span>
+            </td>
+            <td>
+              <span
+                class="badge rounded-pill px-3 py-2 bg-success-subtle text-success"
+              >
+                {{ promedioA | number : "1.1-2" }}%
+              </span>
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <!-- Overlay -->
+    <div
+      *ngIf="defectoSeleccionado"
+      class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 transition-opacity duration-300 ease-out"
+      [ngClass]="modalVisible ? 'opacity-100' : 'opacity-0'"
+      (click)="cerrarModal()"
+    >
+      <!-- Modal -->
+      <div
+        class="relative w-[95%] max-w-6xl bg-white rounded-2xl shadow-2xl overflow-hidden transition-all duration-300 ease-out transform max-h-[90vh] overflow-y-auto"
+        [ngClass]="
+          modalVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+        "
+        (click)="$event.stopPropagation()"
+      >
+        <!-- CONTENIDO ORIGINAL -->
+        <div class="flex flex-col md:flex-row">
+          <!-- PANEL IZQUIERDO -->
+          <div class="flex-1 p-8 md:p-12">
+            <header class="mb-10">
+              <div class="flex items-center gap-4 mb-6">
+                <div class="p-3 bg-[#2563EB] rounded-2xl">
+                  <span class="material-symbols-outlined text-white text-3xl">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M19 9.09V6c0-.55-.45-1-1-1h-3.09L12.7 2.79a.996.996 0 0 0-1.41 0L9.08 5H5.99c-.55 0-1 .45-1 1v3.09L2.78 11.3a.996.996 0 0 0 0 1.41l2.21 2.21v3.09c0 .55.45 1 1 1h3.09l2.21 2.21c.2.2.45.29.71.29s.51-.1.71-.29l2.21-2.21h3.09c.55 0 1-.45 1-1v-3.09l2.21-2.21a.996.996 0 0 0 0-1.41l-2.21-2.21Zm-1.71 4.71a1 1 0 0 0-.29.71v2.5h-2.5c-.27 0-.52.11-.71.29L12 19.09l-1.79-1.79a1 1 0 0 0-.71-.29H7v-2.5c0-.27-.11-.52-.29-.71l-1.79-1.79 1.79-1.79A1 1 0 0 0 7 9.51v-2.5h2.5c.27 0 .52-.11.71-.29L12 4.93l1.79 1.79c.19.19.44.29.71.29H17v2.5c0 .27.11.52.29.71l1.79 1.79z"
+                      ></path>
+                      <path
+                        d="m11 12.59-1.29-1.3-1.42 1.42 2.71 2.7 4.71-4.7-1.42-1.42z"
+                      ></path>
+                    </svg>
+                  </span>
+                </div>
+                <div>
+                  <h1 class="text-3xl font-bold">Detalle</h1>
+                </div>
+              </div>
+
+              <!-- Datos -->
+              <div class="grid grid-cols-2 gap-8 p-6 bg-[#2563EB] rounded-2xl">
+                <div>
+                  <span class="text-xs uppercase text-white">Fecha</span>
+                  <p class="font-semibold text-white">
+                    {{ defectoSeleccionado.fecha }}
+                  </p>
+                </div>
+                <div>
+                  <span class="text-xs uppercase text-white">Granja</span>
+                  <p class="font-semibold text-white">
+                    {{ defectoSeleccionado.Granja }}
+                  </p>
+                </div>
+              </div>
+            </header>
+
+            <!-- Detalle por defecto -->
+            <section class="space-y-4">
+              <div *ngIf="loadingDetalle" class="text-sm text-muted">
+                Cargando detalle...
+              </div>
+
+              <div
+                *ngIf="!loadingDetalle && errorDetalle"
+                class="text-sm text-danger"
+              >
+                {{ errorDetalle }}
+              </div>
+
+              <div *ngIf="!loadingDetalle && !errorDetalle">
+                <div class="mb-4">
+                  <h3 class="text-base font-semibold">Defectos de granja</h3>
+                  <div class="mt-2 overflow-hidden rounded-lg border">
+                    <div
+                      class="grid grid-cols-3 bg-[#2563EB] px-3 py-2 text-xs font-semibold uppercase text-white"
+                    >
+                      <span>Descripción</span>
+                      <span class="text-center">Cantidad</span>
+                      <span class="text-end">Porcentaje</span>
+                    </div>
+                    <div
+                      *ngFor="let item of detalleSeleccionado?.defectos_granja"
+                      class="grid grid-cols-3 px-3 py-2 text-sm border-t"
+                    >
+                      <span>{{ item.descripcion }}</span>
+                      <span class="text-center">{{ item.cantidad }}</span>
+                      <span class="text-end">{{ item.porcentaje ?? "—" }}</span>
+                    </div>
+                    <div
+                      *ngIf="!detalleSeleccionado?.defectos_granja?.length"
+                      class="px-3 py-2 text-sm text-muted"
+                    >
+                      Sin registros
+                    </div>
+                    <div
+                      *ngIf="detalleSeleccionado?.defectos_granja?.length"
+                      class="grid grid-cols-3 px-3 py-3 text-sm border-t-2 border-[#2563EB] bg-blue-50 font-bold"
+                    >
+                      <span>TOTAL</span>
+                      <span class="text-center">{{ getTotalCantidad(detalleSeleccionado.defectos_granja) }}</span>
+                      <span class="text-end">{{ getTotalPorcentaje(detalleSeleccionado.defectos_granja) | number : '1.1-2' }}%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <h3 class="text-base font-semibold">Defectos de proceso</h3>
+                  <div class="mt-2 overflow-hidden rounded-lg border">
+                    <div
+                      class="grid grid-cols-3 bg-[#2563EB] px-3 py-2 text-xs font-semibold uppercase text-white"
+                    >
+                      <span>Descripción</span>
+                      <span class="text-center">Cantidad</span>
+                      <span class="text-end">Porcentaje</span>
+                    </div>
+                    <div
+                      *ngFor="let item of detalleSeleccionado?.defectos_proceso"
+                      class="grid grid-cols-3 px-3 py-2 text-sm border-t"
+                    >
+                      <span>{{ item.descripcion }}</span>
+                      <span class="text-center">{{ item.cantidad }}</span>
+                      <span class="text-end">{{ item.porcentaje ?? "—" }}</span>
+                    </div>
+                    <div
+                      *ngIf="!detalleSeleccionado?.defectos_proceso?.length"
+                      class="px-3 py-2 text-sm text-muted"
+                    >
+                      Sin registros
+                    </div>
+                    <div
+                      *ngIf="detalleSeleccionado?.defectos_proceso?.length"
+                      class="grid grid-cols-3 px-3 py-3 text-sm border-t-2 border-[#2563EB] bg-blue-50 font-bold"
+                    >
+                      <span>TOTAL</span>
+                      <span class="text-center">{{ getTotalCantidad(detalleSeleccionado.defectos_proceso) }}</span>
+                      <span class="text-end">{{ getTotalPorcentaje(detalleSeleccionado.defectos_proceso) | number : '1.1-2' }}%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <h3 class="text-base font-semibold">Sin defecto</h3>
+                  <div class="mt-2 overflow-hidden rounded-lg border">
+                    <div
+                      class="grid grid-cols-3 bg-[#2563EB] px-3 py-2 text-xs font-semibold uppercase text-white"
+                    >
+                      <span>Descripción</span>
+                      <span class="text-center">Cantidad</span>
+                      <span class="text-end">Porcentaje</span>
+                    </div>
+                    <div
+                      *ngFor="let item of detalleSeleccionado?.sin_defecto"
+                      class="grid grid-cols-3 px-3 py-2 text-sm border-t"
+                    >
+                      <span>{{ item.descripcion }}</span>
+                      <span class="text-center">{{ item.cantidad }}</span>
+                      <span class="text-end">{{ item.porcentaje ?? "—" }}</span>
+                    </div>
+                    <div
+                      *ngIf="!detalleSeleccionado?.sin_defecto?.length"
+                      class="px-3 py-2 text-sm text-muted"
+                    >
+                      Sin registros
+                    </div>
+                    <div
+                      *ngIf="detalleSeleccionado?.sin_defecto?.length"
+                      class="grid grid-cols-3 px-3 py-3 text-sm border-t-2 border-[#2563EB] bg-blue-50 font-bold"
+                    >
+                      <span>TOTAL</span>
+                      <span class="text-center">{{ getTotalCantidad(detalleSeleccionado.sin_defecto) }}</span>
+                      <span class="text-end">{{ getTotalPorcentaje(detalleSeleccionado.sin_defecto) | number : '1.1-2' }}%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <footer class="mt-10 flex justify-end">
+              <button
+                class="px-8 py-3 bg-[#2563EB] text-white rounded-xl font-bold hover:opacity-90"
+                (click)="cerrarModal()"
+              >
+                Cerrar Detalle
+              </button>
+            </footer>
+          </div>
+          <div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

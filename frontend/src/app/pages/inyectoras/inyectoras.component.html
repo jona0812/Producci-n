@@ -1,0 +1,194 @@
+<!-- TITLE -->
+<div class="pt-24 px-4 sm:px-6 text-center">
+    <h1 class="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-wide text-[#2563EB]">
+        Control de marinado
+    </h1>
+    <div class="mt-2 w-20 sm:w-24 h-1 mx-auto bg-[#2563EB] rounded-full"></div>
+</div>
+
+<div class="p-4 mb-10">
+  <!-- Contenedor principal -->
+  <div
+    class="rounded-2xl p-4 mb-24 w-full max-w-8xl mx-auto bg-white border border-gray-200 shadow-sm"
+  >
+    <!-- Header: botones + filtros -->
+    <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between mb-4">
+      
+      <!-- Botones -->
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
+        <button
+          type="button"
+          (click)="exportExcel()"
+          class="py-3 px-4 inline-flex items-center gap-x-2 text-sm font-medium rounded-2xl bg-green-600 text-white hover:bg-green-700"
+        >
+          <i class="bx bx-spreadsheet text-xl"></i>
+          <span>Exportar Excel</span>
+        </button>
+
+        <button
+          type="button"
+          (click)="exportPdf()"
+          class="py-3 px-4 inline-flex items-center gap-x-2 text-sm font-medium rounded-2xl bg-rose-600 text-white hover:bg-rose-700"
+        >
+          <i class="bx bxs-file-pdf text-xl"></i>
+          <span>Exportar PDF</span>
+        </button>
+      </div>
+
+      <!-- Filtros -->
+      <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+        <div class="flex items-center gap-2">
+          <label class="text-sm text-gray-700">Desde</label>
+          <input
+            type="date"
+            [(ngModel)]="fechaDesde"
+            (change)="onFechaChange()"
+            class="py-2 px-3 rounded-2xl border border-gray-300 text-sm"
+          />
+        </div>
+
+        <div class="flex items-center gap-2">
+          <label class="text-sm text-gray-700">Hasta</label>
+          <input
+            type="date"
+            [(ngModel)]="fechaHasta"
+            (change)="onFechaChange()"
+            class="py-2 px-3 rounded-2xl border border-gray-300 text-sm"
+          />
+        </div>
+
+        <!-- Equipo -->
+        <div class="flex items-center gap-2">
+          <label class="text-sm text-gray-700">Equipo</label>
+
+          <div class="w-44 relative" #equipoContainer>
+            <button
+              type="button"
+              (click)="toggleEquipo()"
+              class="w-full flex items-center justify-between px-3 py-2 bg-white border border-gray-300 rounded-xl text-sm"
+            >
+              <span>{{ selectedEquipo || "Todos" }}</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+
+            <div
+              *ngIf="isEquipoOpen"
+              class="absolute left-0 z-20 mt-2 w-full bg-white border border-gray-300 rounded-xl shadow-lg"
+            >
+              <ul class="py-1 max-h-44 overflow-auto">
+                <li>
+                  <button
+                    type="button"
+                    (click)="selectEquipo('')"
+                    class="w-full text-left px-3 py-2 text-sm hover:bg-blue-50"
+                  >
+                    Todos
+                  </button>
+                </li>
+
+                <li *ngFor="let e of equipos">
+                  <button
+                    type="button"
+                    (click)="selectEquipo(e)"
+                    class="w-full text-left px-3 py-2 text-sm hover:bg-blue-50"
+                  >
+                    {{ e }}
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Limpiar -->
+        <button
+          type="button"
+          (click)="limpiarFiltros()"
+          class="py-2 px-3 text-xs rounded-2xl border"
+        >
+          Limpiar
+        </button>
+      </div>
+    </div>
+
+    <!-- Tabla -->
+    <div class="overflow-auto" style="max-height: calc(100vh - 280px);">
+      <!-- Spinner de carga -->
+      <div *ngIf="loading" class="flex flex-col items-center justify-center py-16">
+        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+        <p class="mt-4 text-sm text-gray-600">Cargando datos...</p>
+      </div>
+
+      <!-- Tabla -->
+      <div *ngIf="!loading" class="overflow-x-auto md:overflow-x-visible">
+        <table class="w-full table-auto border-separate border-spacing-y-3">
+          <thead class="bg-gray-50 sticky top-0 z-10">
+            <tr>
+              <th
+                *ngFor="let h of headersOrdenados"
+                class="px-3 py-2 md:px-6 md:py-3 text-[11px] md:text-xs font-medium text-gray-500 uppercase border-b"
+              >
+                {{ headersAlias[h] || (h | uppercase) }}
+              </th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let r of pagedRows"
+              class="shadow-sm border hover:shadow-lg transition">
+              <td
+                *ngFor="let h of headersOrdenados"
+                class="px-3 py-2 md:px-6 md:py-3 text-xs md:text-sm whitespace-nowrap"
+              >
+                <ng-container *ngIf="h === 'encargado'; else normalCell">
+                  {{ r["encargado"]?.nombre ?? "" }}
+                </ng-container>
+
+                <ng-template #normalCell>
+                  <ng-container [ngSwitch]="h">
+                    <span *ngSwitchCase="'fecha'">{{ formatFecha(r[h]) }}</span>
+                    <span *ngSwitchCase="'hora'">{{ formatHora(r[h]) }}</span>
+                    <span *ngSwitchCase="'porcentajeinyeccion'">{{ calcularPorcentajeInyeccion(r) }}</span>
+                    <span *ngSwitchDefault>{{ r[h] ?? "" }}</span>
+                  </ng-container>
+                </ng-template>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Paginación -->
+    <div
+      class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between px-4 py-3 border-t"
+      *ngIf="filteredRows.length > 0"
+    >
+      <div class="text-sm">
+        {{ rangoInicio }} - {{ rangoFin }} de {{ filteredRows.length }}
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <label class="text-xs text-gray-600">Mostrar</label>
+        <select
+          class="py-1.5 px-2 text-xs border rounded-lg"
+          [value]="pageSize"
+          (change)="setPageSize(+$any($event.target).value)"
+        >
+          <option *ngFor="let s of pageSizes" [value]="s">{{ s }}</option>
+        </select>
+
+        <div class="flex space-x-1">
+        <button (click)="irPaginaAnterior()" class="p-2 border rounded">
+          ‹
+        </button>
+        <button (click)="irPaginaSiguiente()" class="p-2 border rounded">
+          ›
+        </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,24 @@
+<!-- NAVBAR FIJO -->
+<nav class="fixed top-0 left-0 right-0 h-20 bg-white border-b border-gray-200 z-50 shadow-sm">
+  <div class="flex items-center px-6 justify-between h-full">
+    <div class="flex items-center gap-4">
+      <img src="assets/img/logocem.png" alt="Logo" class="h-12">
+      <div class="hidden md:block pl-4 border-l border-gray-200">
+        <h1 class="text-xl font-bold text-gray-800">{{ nombreUsuario }}</h1>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <button (click)="onLogout()"
+        class="px-3 py-2 bg-red-500 hover:bg-red-600 text-white font-medium rounded-lg flex items-center gap-2 transition text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-red-400 shadow-md">
+        <i class="bi bi-box-arrow-right text-base sm:text-lg"></i>
+        <span class="inline">Cerrar sesión</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- CONTENEDOR PRINCIPAL -->
+<div class="pt-20 h-screen overflow-auto">
+  <router-outlet></router-outlet>
+</div>

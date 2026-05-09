@@ -1,0 +1,50 @@
+.titulo{
+    font-size: 26px;
+    font-weight: bolder;
+    color: #303030;
+    text-align: center;
+    /* text-shadow: 0px 1px 0 rgba(41, 41, 41, 0.5); */
+    
+}
+.login__submit:disabled {
+    background: rgb(226 232 240 / 1) !important;
+    color: rgb(100 116 139 / 1)!important ; 
+    cursor: not-allowed;
+    background-position: 0% 50% !important; /* Evita el efecto hover */
+    transition: none;
+}
+
+.login__submit {
+    background: linear-gradient(135deg, #005EB8, #296fb1, #98c4ff, #005EB8, #296fb1);
+    padding: 16px 20px;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    font-weight: 700;
+    width: 100%;
+    color: #ffffff;
+    cursor: pointer;
+    margin-bottom: 10px;
+    text-align: center;
+    background-size: 200% 200%; /* Hace el gradiente más grande para permitir el movimiento */
+    background-position: 0% 50%; /* Posición inicial del gradiente */
+    transition: background-position 1s ease; /* Transición suave del fondo */
+}
+
+.login__submit:hover {
+    background-position: 100% 50%; /* Mueve el fondo hacia la derecha cuando se hace hover */
+}
+
+
+::ng-deep.swal2-actions {
+    width: 90%;
+}
+
+::ng-deep.swal2-modal {
+    border-radius: 16px;
+}
+
+::ng-deep.swal2-confirm {
+    width: 100% !important;
+    border-radius: 16px;
+}
+

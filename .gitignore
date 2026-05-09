@@ -1,0 +1,49 @@
+
+# ==== Global ====
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# IDE/OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Coverage & reports
+coverage/
+*.lcov
+
+.env
+.env.*
+*.key
+*.pem
+
+# Build outputs (front & back)
+dist/
+build/
+.tmp/
+.cache/
+
+# Angular specifics
+frontend/.angular/
+frontend/dist/
+frontend/.cache/
+frontend/.tmp/
+
+# Tailwind / PostCSS caches (si aparecen)
+frontend/node_modules/.cache/
+frontend/.tailwind-cache/
+
+# Backend outputs
+backend/dist/
+backend/logs/
+backendbackend/.cache/
+
+

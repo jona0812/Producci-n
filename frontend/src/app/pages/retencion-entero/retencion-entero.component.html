@@ -1,0 +1,770 @@
+<!-- TÍTULO -->
+<div class="pt-24 px-4 sm:px-6 text-center">
+  <h1
+    class="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-wide text-[#2563EB]"
+  >
+    Retención pollo entero
+  </h1>
+  <div class="mt-2 w-20 sm:w-24 h-1 mx-auto bg-[#2563EB] rounded-full"></div>
+</div>
+
+<div class="p-4 mb-10">
+  <div
+    class="rounded-2xl p-4 mb-24 w-full max-w-7xl mx-auto bg-white border border-gray-200 shadow-sm"
+  >
+    <!-- Spinner de carga -->
+    <div
+      *ngIf="loading"
+      class="flex flex-col items-center justify-center py-16"
+    >
+      <div
+        class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"
+      ></div>
+      <p class="mt-4 text-sm text-gray-600">Cargando datos...</p>
+    </div>
+
+    <!-- Mensaje de error -->
+    <div
+      *ngIf="errorMessage && !loading"
+      class="flex flex-col items-center justify-center py-16"
+    >
+      <div
+        class="bg-red-50 border border-red-200 rounded-2xl p-6 text-center max-w-md"
+      >
+        <i class="bx bx-error-circle text-4xl text-red-500 mb-2"></i>
+        <p class="text-sm text-red-700">{{ errorMessage }}</p>
+        <button
+          type="button"
+          (click)="onGetReporte()"
+          class="mt-4 py-2 px-4 text-sm font-medium rounded-2xl bg-blue-600 text-white hover:bg-blue-700"
+        >
+          Reintentar
+        </button>
+      </div>
+    </div>
+
+    <!-- Botón Filtros + Contador -->
+    <div
+      *ngIf="!loading && !errorMessage"
+      class="flex items-center justify-between mb-4"
+    >
+      <div class="relative">
+        <button
+          type="button"
+          (click)="toggleFiltros()"
+          title="Filtros"
+          class="py-2.5 px-4 inline-flex items-center gap-x-2 text-sm font-medium rounded-2xl border border-gray-300 bg-white hover:bg-gray-50 transition"
+          [class.border-blue-500]="showFiltros"
+          [class.text-blue-600]="showFiltros"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            fill="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path d="M3 5h18v2H3zm2.5 6h13v2h-13zM8 17h8v2H8z"></path>
+          </svg>
+        </button>
+
+        <!-- Panel de filtros flotante -->
+        <div
+          class="absolute left-0 top-full mt-2 z-50 w-[340px] sm:w-[440px] bg-white border border-gray-200 rounded-2xl shadow-xl p-5 transition-all duration-300 ease-out origin-top-left"
+          [ngClass]="
+            showFiltros
+              ? 'opacity-100 scale-100 translate-y-0 visible'
+              : 'opacity-0 scale-95 -translate-y-2 invisible pointer-events-none'
+          "
+        >
+          <p class="text-sm font-semibold text-gray-700 mb-3">Filtros</p>
+
+          <div class="grid grid-cols-2 gap-3">
+            <!-- Rango de fechas: Desde -->
+            <div class="flex flex-col gap-1">
+              <label class="text-xs text-gray-500">Desde</label>
+              <input
+                type="date"
+                [(ngModel)]="fechaDesde"
+                (change)="onFechaChange()"
+                class="py-2 px-3 rounded-xl border border-gray-300 text-sm bg-white"
+              />
+            </div>
+
+            <!-- Rango de fechas: Hasta -->
+            <div class="flex flex-col gap-1">
+              <label class="text-xs text-gray-500">Hasta</label>
+              <input
+                type="date"
+                [(ngModel)]="fechaHasta"
+                (change)="onFechaChange()"
+                class="py-2 px-3 rounded-xl border border-gray-300 text-sm bg-white"
+              />
+            </div>
+
+            <!-- Filtro por Granja -->
+            <div class="flex flex-col gap-1 relative" #granjaContainer>
+              <label class="text-xs text-gray-500">Granja</label>
+              <button
+                type="button"
+                (click)="toggleGranja()"
+                class="w-full flex items-center justify-between px-3 py-2 bg-white border border-gray-300 rounded-xl text-sm text-left"
+              >
+                <span>{{ selectedGranja || "Todos" }}</span>
+                <svg
+                  class="w-4 h-4 text-gray-400"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+
+              <div
+                *ngIf="isGranjaOpen"
+                class="absolute left-0 z-30 w-full bg-white border border-gray-300 rounded-xl shadow-lg top-full mt-1"
+              >
+                <ul class="py-1 max-h-44 overflow-auto">
+                  <li>
+                    <button
+                      type="button"
+                      (click)="selectGranja('')"
+                      class="w-full text-left px-3 py-2 text-sm hover:bg-blue-50"
+                    >
+                      Todos
+                    </button>
+                  </li>
+                  <li *ngFor="let g of granjas">
+                    <button
+                      type="button"
+                      (click)="selectGranja(g)"
+                      class="w-full text-left px-3 py-2 text-sm hover:bg-blue-50"
+                    >
+                      {{ g }}
+                    </button>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Filtro por Máquina -->
+            <div class="flex flex-col gap-1 relative" #maquinaContainer>
+              <label class="text-xs text-gray-500">Máquina</label>
+              <button
+                type="button"
+                (click)="toggleMaquina()"
+                class="w-full flex items-center justify-between px-3 py-2 bg-white border border-gray-300 rounded-xl text-sm text-left"
+              >
+                <span>{{ selectedMaquina || "Todos" }}</span>
+                <svg
+                  class="w-4 h-4 text-gray-400"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+
+              <div
+                *ngIf="isMaquinaOpen"
+                class="absolute left-0 z-30 w-full bg-white border border-gray-300 rounded-xl shadow-lg top-full mt-1"
+              >
+                <ul class="py-1 max-h-44 overflow-auto">
+                  <li>
+                    <button
+                      type="button"
+                      (click)="selectMaquina('')"
+                      class="w-full text-left px-3 py-2 text-sm hover:bg-blue-50"
+                    >
+                      Todos
+                    </button>
+                  </li>
+                  <li *ngFor="let m of maquinas">
+                    <button
+                      type="button"
+                      (click)="selectMaquina(m)"
+                      class="w-full text-left px-3 py-2 text-sm hover:bg-blue-50"
+                    >
+                      {{ m }}
+                    </button>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Error de fecha -->
+          <p *ngIf="fechaError" class="text-xs text-red-500 mt-2">
+            {{ fechaError }}
+          </p>
+
+          <!-- Acciones del panel -->
+          <div
+            class="flex items-center gap-3 mt-4 pt-3 border-t border-gray-200"
+          >
+            <button
+              type="button"
+              (click)="limpiarFiltros()"
+              class="py-2 px-4 text-xs font-medium rounded-xl border border-gray-300 hover:bg-gray-100 transition"
+            >
+              Limpiar filtros
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-sm text-gray-500">
+        {{ filteredRows.length }} resultado{{
+          filteredRows.length !== 1 ? "s" : ""
+        }}
+      </div>
+    </div>
+
+    <!-- Sin datos -->
+    <div
+      *ngIf="!loading && !errorMessage && reporte.length === 0"
+      class="flex flex-col items-center justify-center py-16"
+    >
+      <p class="text-sm text-gray-500">No hay registros para mostrar.</p>
+    </div>
+
+    <!-- Sin resultados filtrados -->
+    <div
+      *ngIf="
+        !loading &&
+        !errorMessage &&
+        reporte.length > 0 &&
+        filteredRows.length === 0
+      "
+      class="flex flex-col items-center justify-center py-16"
+    >
+      <p class="text-sm text-gray-500">
+        No hay registros en el rango de fechas seleccionado.
+      </p>
+    </div>
+
+    <!-- Botones de exportación -->
+    <div
+      *ngIf="!loading && !errorMessage && filteredRows.length > 0"
+      class="d-flex gap-2 mb-3"
+    >
+      <button
+        type="button"
+        class="btn btn-primary d-flex align-items-center gap-2"
+        (click)="exportarExcelResumen()"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          fill="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M14.12 10.46 12 12.59l-2.12-2.13-1.42 1.42L10.59 14l-2.13 2.12 1.42 1.42L12 15.41l2.12 2.13 1.42-1.42L13.41 14l2.13-2.12z"
+          ></path>
+          <path
+            d="m19.94 7.68-.03-.09a.8.8 0 0 0-.2-.29l-5-5c-.09-.09-.19-.15-.29-.2l-.09-.03a.8.8 0 0 0-.26-.05c-.02 0-.04-.01-.06-.01H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-12s-.01-.04-.01-.06c0-.09-.02-.17-.05-.26ZM6 20V4h7v4c0 .55.45 1 1 1h4v11z"
+          ></path>
+        </svg>
+        Exportar excel mensual
+      </button>
+      <button
+        type="button"
+        class="btn btn-primary d-flex align-items-center gap-2"
+        (click)="exportarExcelDetalles()"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          fill="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M14.12 10.46 12 12.59l-2.12-2.13-1.42 1.42L10.59 14l-2.13 2.12 1.42 1.42L12 15.41l2.12 2.13 1.42-1.42L13.41 14l2.13-2.12z"
+          ></path>
+          <path
+            d="m19.94 7.68-.03-.09a.8.8 0 0 0-.2-.29l-5-5c-.09-.09-.19-.15-.29-.2l-.09-.03a.8.8 0 0 0-.26-.05c-.02 0-.04-.01-.06-.01H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-12s-.01-.04-.01-.06c0-.09-.02-.17-.05-.26ZM6 20V4h7v4c0 .55.45 1 1 1h4v11z"
+          ></path>
+        </svg>
+        Exportar excel detalles
+      </button>
+    </div>
+
+    <!-- Tabla -->
+    <div *ngIf="!loading && !errorMessage && filteredRows.length > 0">
+      <div class="overflow-auto" style="max-height: calc(100vh - 280px)">
+        <div class="overflow-x-auto md:overflow-x-visible">
+          <table class="w-full table-auto border-separate border-spacing-y-3">
+            <thead class="bg-gray-50 sticky top-0 z-10">
+              <tr>
+                <th
+                  *ngFor="let h of headersOrdenados"
+                  class="px-3 py-2 md:px-6 md:py-3 text-[11px] md:text-xs font-medium text-gray-500 uppercase border-b text-center"
+                >
+                  {{ headersAlias[h] || (h | uppercase) }}
+                </th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr
+                *ngFor="let fila of filteredRows"
+                (click)="abrirModal(fila)"
+                class="shadow-sm border hover:shadow-lg transition cursor-pointer hover:bg-blue-50/40"
+              >
+                <td
+                  *ngFor="let h of headersOrdenados"
+                  class="px-3 py-2 md:px-6 md:py-3 text-xs md:text-sm whitespace-nowrap text-center"
+                >
+                  {{ formatCelda(h, fila[h]) }}
+                </td>
+              </tr>
+            </tbody>
+
+            <tfoot *ngIf="filteredRows.length > 0">
+              <tr class="table-primary text-center bg-blue-100">
+                <td
+                  colspan="4"
+                  class="px-3 py-2 md:px-6 md:py-3 text-xs md:text-sm font-medium"
+                >
+                  TOTALES
+                </td>
+                <td
+                  *ngFor="let h of headersOrdenados.slice(4)"
+                  class="px-3 py-2 md:px-6 md:py-3 text-xs md:text-sm"
+                >
+                  {{ formatCelda(h, getTotalPromedios()?.[h]) }}
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE DETALLE DEL DÍA -->
+
+<div
+  *ngIf="registroSeleccionado"
+  class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 transition-opacity duration-300 ease-out"
+  [ngClass]="modalVisible ? 'opacity-100' : 'opacity-0'"
+  (click)="cerrarModal()"
+>
+  <div
+    class="relative w-[98%] max-w-8xl bg-white rounded-2xl shadow-2xl overflow-hidden transition-all duration-300 ease-out transform max-h-[90vh] overflow-y-auto"
+    [ngClass]="modalVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'"
+    (click)="$event.stopPropagation()"
+  >
+    <!-- Botón cerrar -->
+    <button
+      type="button"
+      (click)="cerrarModal()"
+      class="absolute top-3 right-3 z-10 w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 transition text-gray-500 hover:text-gray-700"
+    >
+      <svg
+        class="w-4 h-4"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+      >
+        <path d="M6 18L18 6M6 6l12 12"></path>
+      </svg>
+    </button>
+
+    <!-- Contenido del modal -->
+    <div
+      *ngIf="detalleCompleto"
+      class="border border-gray-200 rounded-2xl overflow-hidden bg-white"
+    >
+      <!-- Encabezado -->
+      <div
+        class="px-5 py-3 text-center bg-gradient-to-r from-blue-50 to-blue-100 border-b border-gray-200"
+      >
+        <span
+          class="text-sm font-bold text-gray-800 inline-flex items-center gap-2"
+        >
+          <svg
+            class="w-5 h-5 text-blue-600"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"
+            />
+          </svg>
+          Detalle del día
+        </span>
+      </div>
+
+      <!-- Datos generales: Fecha, Granja, Máquina, Muestras -->
+      <div
+        class="grid grid-cols-2 sm:grid-cols-4 divide-x divide-gray-200 border-b border-gray-200"
+      >
+        <div class="px-4 py-3 text-center">
+          <p class="text-xs font-semibold text-gray-500 mb-1">FECHA</p>
+          <p class="text-sm font-medium text-gray-900">
+            {{ formatFecha(registroSeleccionado.fecha) }}
+          </p>
+        </div>
+        <div class="px-4 py-3 text-center">
+          <p class="text-xs font-semibold text-gray-500 mb-1">GRANJA</p>
+          <p class="text-sm font-medium text-gray-900">
+            {{ detalleCompleto.granja }}
+          </p>
+        </div>
+        <div class="px-4 py-3 text-center">
+          <p class="text-xs font-semibold text-gray-500 mb-1">MÁQUINA</p>
+          <p class="text-sm font-medium text-gray-900">
+            {{ detalleCompleto.maquina_id?.documento || "—" }}
+          </p>
+        </div>
+        <div class="px-4 py-3 text-center">
+          <p class="text-xs font-semibold text-gray-500 mb-1">MUESTRAS</p>
+          <p class="text-sm font-bold text-blue-600">
+            {{ detalleCompleto.muestras?.length || 0 }}
+          </p>
+        </div>
+      </div>
+
+      <!-- Datos adicionales: Encargado y Salmuera -->
+      <div
+        class="grid grid-cols-2 divide-x divide-gray-200 border-b border-gray-200"
+      >
+        <div class="px-4 py-3 text-center">
+          <p class="text-xs font-semibold text-gray-500 mb-1">ENCARGADO</p>
+          <p class="text-sm font-medium text-gray-900">
+            {{ detalleCompleto.encargado?.nombre || "—" }}
+          </p>
+        </div>
+        <div class="px-4 py-3 text-center">
+          <p class="text-xs font-semibold text-gray-500 mb-1">SALMUERA</p>
+          <p class="text-sm font-medium text-gray-900">
+            {{ detalleCompleto.salmuera_de?.descripcion || "—" }}
+          </p>
+        </div>
+      </div>
+
+      <!-- Parámetros de máquina -->
+      <div class="px-5 py-3 border-b border-gray-200 bg-gray-50/50">
+        <div class="flex items-center gap-2 mb-3">
+          <svg
+            class="w-4 h-4 text-blue-600"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M19.14 12.94a7.014 7.014 0 0 0 .06-.94c0-.32-.02-.64-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.3-.06.63-.06.94s.02.64.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"
+            />
+          </svg>
+          <span class="text-sm font-semibold text-gray-700"
+            >Parámetros de máquina</span
+          >
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
+          <div
+            *ngFor="let key of paramsMaquinaKeys"
+            class="bg-white rounded-xl border border-gray-200 px-3 py-2"
+          >
+            <p class="text-[10px] font-medium text-gray-400 uppercase mb-0.5">
+              {{ paramsMaquinaAlias[key] }}
+            </p>
+            <p class="text-sm font-semibold text-gray-800">
+              {{ getParamMaquina(key) }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Promedios del día -->
+      <div class="px-5 py-3 border-b border-gray-200">
+        <div class="flex items-center gap-2 mb-3">
+          <svg
+            class="w-4 h-4 text-blue-600"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"
+            />
+          </svg>
+          <span class="text-sm font-semibold text-gray-700"
+            >Promedios del día</span
+          >
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div class="bg-gray-50 rounded-xl border border-gray-200 px-4 py-3">
+            <p class="text-[10px] font-medium text-gray-400 uppercase mb-1">
+              °C POLLO SALIDA CHILLER
+            </p>
+            <p class="text-base font-semibold text-gray-800">
+              {{
+                formatNumber(
+                  detalleCompleto.totales_dia?.temperatura_pollo_salida_chiller
+                )
+              }}
+            </p>
+          </div>
+          <div class="bg-gray-50 rounded-xl border border-gray-200 px-4 py-3">
+            <p class="text-[10px] font-medium text-gray-400 uppercase mb-1">
+              PESO ESCURRIDO LÍNEA (g)
+            </p>
+            <p class="text-base font-semibold text-gray-800">
+              {{
+                formatInteger(
+                  detalleCompleto.totales_dia?.peso_despues_escurrido
+                )
+              }}
+            </p>
+          </div>
+          <div class="bg-gray-50 rounded-xl border border-gray-200 px-4 py-3">
+            <p class="text-[10px] font-medium text-gray-400 uppercase mb-1">
+              % ESCURRIDO LÍNEA
+            </p>
+            <p class="text-base font-semibold text-gray-800">
+              {{
+                formatNumber(
+                  detalleCompleto.totales_dia?.porcentaje_escurrido_en_linea
+                )
+              }}
+            </p>
+          </div>
+          <div class="bg-gray-50 rounded-xl border border-gray-200 px-4 py-3">
+            <p class="text-[10px] font-medium text-gray-400 uppercase mb-1">
+              PESO MARINADO (g)
+            </p>
+            <p class="text-base font-semibold text-gray-800">
+              {{
+                formatInteger(
+                  detalleCompleto.totales_dia?.peso_producto_marinado
+                )
+              }}
+            </p>
+          </div>
+          <div class="bg-gray-50 rounded-xl border border-gray-200 px-4 py-3">
+            <p class="text-[10px] font-medium text-gray-400 uppercase mb-1">
+              GRAMOS GANADOS INY (g)
+            </p>
+            <p class="text-base font-semibold text-gray-800">
+              {{
+                formatInteger(detalleCompleto.totales_dia?.gramos_ganados_iny)
+              }}
+            </p>
+          </div>
+          <div class="bg-gray-50 rounded-xl border border-gray-200 px-4 py-3">
+            <p class="text-[10px] font-medium text-gray-400 uppercase mb-1">
+              °C PRODUCTO MARINADO
+            </p>
+            <p class="text-base font-semibold text-gray-800">
+              {{
+                formatNumber(
+                  detalleCompleto.totales_dia?.temperatura_producto_marinado
+                )
+              }}
+            </p>
+          </div>
+          <div class="bg-gray-50 rounded-xl border border-gray-200 px-4 py-3">
+            <p class="text-[10px] font-medium text-gray-400 uppercase mb-1">
+              % MARINADO INICIAL
+            </p>
+            <p class="text-base font-semibold text-gray-800">
+              {{
+                formatNumber(
+                  detalleCompleto.totales_dia?.porcentaje_marinado_inicial
+                )
+              }}
+            </p>
+          </div>
+          <div class="bg-gray-50 rounded-xl border border-gray-200 px-4 py-3">
+            <p class="text-[10px] font-medium text-gray-400 uppercase mb-1">
+              PESO CONGELADO (g)
+            </p>
+            <p class="text-base font-semibold text-gray-800">
+              {{
+                formatInteger(
+                  detalleCompleto.totales_dia?.peso_producto_congelado
+                )
+              }}
+            </p>
+          </div>
+          <div class="bg-gray-50 rounded-xl border border-gray-200 px-4 py-3">
+            <p class="text-[10px] font-medium text-gray-400 uppercase mb-1">
+              GRAMOS PERDIDOS ESCURRIDO (g)
+            </p>
+            <p class="text-base font-semibold text-gray-800">
+              {{
+                format1Decimal(
+                  detalleCompleto.totales_dia?.gramos_perdidos_escurrido
+                )
+              }}
+            </p>
+          </div>
+          <div class="bg-gray-50 rounded-xl border border-gray-200 px-4 py-3">
+            <p class="text-[10px] font-medium text-gray-400 uppercase mb-1">
+              % TOTAL INY. (40%)
+            </p>
+            <p class="text-base font-semibold text-gray-800">
+              {{
+                formatNumber(
+                  detalleCompleto.totales_dia
+                    ?.porcentaje_total_de_inyeccion_cuarenta
+                )
+              }}
+            </p>
+          </div>
+          <div class="bg-gray-50 rounded-xl border border-gray-200 px-4 py-3">
+            <p class="text-[10px] font-medium text-gray-400 uppercase mb-1">
+              MERMA INYECCIÓN TOTAL (g)
+            </p>
+            <p class="text-base font-semibold text-gray-800">
+              {{
+                formatNumber(detalleCompleto.totales_dia?.merma_inyeccion_total)
+              }}
+            </p>
+          </div>
+          <div class="bg-gray-50 rounded-xl border border-gray-200 px-4 py-3">
+            <p class="text-[10px] font-medium text-gray-400 uppercase mb-1">
+              % RETENCIÓN INY. TECNAS
+            </p>
+            <p class="text-base font-semibold text-gray-800">
+              {{
+                formatNumber(
+                  detalleCompleto.totales_dia
+                    ?.porcentaje_retencion_de_inyeccion_tecnas
+                )
+              }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla de muestras individuales -->
+      <div class="px-5 py-3">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <svg
+              class="w-4 h-4 text-blue-600"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path d="M3 4h18v2H3zM3 9h18v2H3zM3 14h18v2H3zM3 19h18v2H3z" />
+            </svg>
+            <span class="text-sm font-semibold text-gray-700"
+              >Muestras individuales</span
+            >
+          </div>
+          <span class="text-xs text-gray-400">
+            {{ getNumeroMuestras() }} registros
+          </span>
+        </div>
+
+        <div class="overflow-x-auto border border-gray-200 rounded-xl">
+          <table class="w-full text-center text-xs">
+            <thead class="bg-gray-50 text-gray-600 uppercase">
+              <tr>
+                <th class="px-3 py-2 whitespace-nowrap">Muestra</th>
+                <th class="px-3 py-2 whitespace-nowrap">°C Salida Chiller</th>
+                <th class="px-3 py-2 whitespace-nowrap">Peso Inicial (g)</th>
+                <th class="px-3 py-2 whitespace-nowrap">Peso Escurrido (g)</th>
+                <th class="px-3 py-2 whitespace-nowrap">% Escurrido</th>
+                <th class="px-3 py-2 whitespace-nowrap">Peso Marinado (g)</th>
+                <th class="px-3 py-2 whitespace-nowrap">Gramos Ganados (g)</th>
+                <th class="px-3 py-2 whitespace-nowrap">°C Marinado</th>
+                <th class="px-3 py-2 whitespace-nowrap">% Marinado</th>
+                <th class="px-3 py-2 whitespace-nowrap">Peso Congelado (g)</th>
+                <th class="px-3 py-2 whitespace-nowrap">Gramos Perdidos (g)</th>
+                <th class="px-3 py-2 whitespace-nowrap">% Total Iny (40%)</th>
+                <th class="px-3 py-2 whitespace-nowrap">Merma Iny (g)</th>
+                <th class="px-3 py-2 whitespace-nowrap">% Retención Iny</th>
+              </tr>
+            </thead>
+            <tbody *ngIf="detalleCompleto.muestras?.length">
+              <tr
+                *ngFor="let muestra of detalleCompleto.muestras"
+                class="border-t border-gray-100 hover:bg-blue-50/30 transition"
+              >
+                <td class="px-3 py-2 whitespace-nowrap">
+                  {{ muestra.muestra }}
+                </td>
+                <td class="px-3 py-2 whitespace-nowrap">
+                  {{ formatNumber(muestra.temperatura_pollo_salida_chiller) }}
+                </td>
+                <td class="px-3 py-2 whitespace-nowrap">
+                  {{ formatInteger(muestra.peso_inicial_salida_chiller) }}
+                </td>
+                <td class="px-3 py-2 whitespace-nowrap">
+                  {{ formatInteger(muestra.peso_despues_escurrido) }}
+                </td>
+                <td class="px-3 py-2 whitespace-nowrap">
+                  {{ formatNumber(muestra.porcentaje_escurrido_en_linea) }}
+                </td>
+                <td class="px-3 py-2 whitespace-nowrap">
+                  {{ formatInteger(muestra.peso_producto_marinado) }}
+                </td>
+                <td class="px-3 py-2 whitespace-nowrap">
+                  {{ formatInteger(muestra.gramos_ganados_iny) }}
+                </td>
+                <td class="px-3 py-2 whitespace-nowrap">
+                  {{ formatNumber(muestra.temperatura_producto_marinado) }}
+                </td>
+                <td class="px-3 py-2 whitespace-nowrap">
+                  {{ formatNumber(muestra.porcentaje_marinado_inicial) }}
+                </td>
+                <td class="px-3 py-2 whitespace-nowrap">
+                  {{ formatInteger(muestra.peso_producto_congelado) }}
+                </td>
+                <td class="px-3 py-2 whitespace-nowrap">
+                  {{ formatInteger(muestra.gramos_perdidos_escurrido) }}
+                </td>
+                <td class="px-3 py-2 whitespace-nowrap">
+                  {{
+                    formatNumber(muestra.porcentaje_total_de_inyeccion_cuarenta)
+                  }}
+                </td>
+                <td class="px-3 py-2 whitespace-nowrap">
+                  {{ formatNumber(muestra.merma_inyeccion_total) }}
+                </td>
+                <td class="px-3 py-2 whitespace-nowrap">
+                  {{
+                    formatNumber(
+                      muestra.porcentaje_retencion_de_inyeccion_tecnas
+                    )
+                  }}
+                </td>
+              </tr>
+            </tbody>
+            <tbody *ngIf="!detalleCompleto.muestras?.length">
+              <tr>
+                <td colspan="14" class="px-3 py-6 text-gray-400">
+                  No hay muestras registradas
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Error al cargar detalle -->
+    <div
+      *ngIf="!detalleCompleto"
+      class="flex flex-col items-center justify-center py-16"
+    >
+      <p class="text-sm text-red-500">
+        No se pudo cargar el detalle del registro.
+      </p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,214 @@
+<section>
+
+  <!-- OVERLAY MOBILE (RESPONSIVE) -->
+  <div *ngIf="sidebarOpen && isMobile" class="fixed inset-0 bg-black/40 z-30" (click)="sidebarOpen = false">
+  </div>
+
+  <aside class="fixed top-0 left-0 h-screen bg-white z-40 shadow-xl
+          transition-all duration-300 ease-in-out
+          overflow-hidden border border-gray-200" [ngClass]="{
+      'w-52 translate-x-0': sidebarOpen,
+      'w-20 translate-x-0': !sidebarOpen && !isMobile,
+      '-translate-x-full': !sidebarOpen && isMobile
+    }">
+
+    <!-- LOGO + NOMBRE -->
+    <div class="h-20 flex items-center justify-center px-3">
+      <div class="flex items-center w-full" [ngClass]="{
+          'justify-center': !sidebarOpen && !isMobile,
+          'justify-start gap-3': sidebarOpen
+        }">
+
+        <img src="assets/img/logocem.png" alt="Logo" class="w-16 transition-all duration-300 item relative -top-2" />
+
+        <h2 *ngIf="sidebarOpen"
+          class="text-xl font-semibold whitespace-nowrap transition-all duration-300 relative -top-2 right-3">
+          Producción
+        </h2>
+      </div>
+    </div>
+
+    <!-- SEPARADOR -->
+    <hr class="transition-all duration-300 mx-auto mb-6 relative -top-[1.1rem]" [ngClass]="{
+        'w-64': sidebarOpen,
+        'w-[70px]': !sidebarOpen
+      }" />
+
+    <!-- MENÚ -->
+    <div class="flex flex-col h-full justify-between py-6 -top-4 relative">
+
+      <!-- Menú principal -->
+      <ul class="space-y-1 px-3">
+
+        <!-- Dashboard -->
+        <li>
+          <a routerLink="dashboard" routerLinkActive="bg-[#E98B09] text-white rounded-xl" class="flex items-center h-10 rounded-xl
+                  hover:bg-[#2563EB] hover:text-white transition-all font-medium" [ngClass]="{
+              'px-5 gap-4 justify-start': sidebarOpen,
+              'justify-center': !sidebarOpen && !isMobile
+            }">
+
+            <i class="bx bx-dashboard-alt text-2xl min-w-[24px] text-center"
+              [ngClass]="{ 'relative right-7': sidebarOpen }">
+            </i>
+
+            <span *ngIf="sidebarOpen" class="text-base whitespace-nowrap"
+              [ngClass]="{ 'relative right-7': sidebarOpen }">
+              Dashboard
+            </span>
+          </a>
+        </li>
+
+        <!-- Inyectoras -->
+        <li>
+          <a routerLink="inyectoras" routerLinkActive="bg-[#E98B09] text-white rounded-xl" class="flex items-center h-10 rounded-xl
+                  hover:bg-[#2563EB] hover:text-white transition-all font-medium" [ngClass]="{
+              'px-5 gap-4 justify-start': sidebarOpen,
+              'justify-center': !sidebarOpen && !isMobile
+            }">
+
+            <i class="bx bx-syringe text-2xl min-w-[24px] text-center" [ngClass]="{ 'relative right-7': sidebarOpen }">
+            </i>
+
+            <span *ngIf="sidebarOpen" class="text-base whitespace-nowrap"
+              [ngClass]="{ 'relative right-7': sidebarOpen }">
+              C. Marinado
+            </span>
+          </a>
+        </li>
+        <!-- Defectos canales -->
+        <li>
+          <a routerLink="defectos-canales" routerLinkActive="bg-[#E98B09] text-white rounded-xl" class="flex items-center h-10 rounded-xl
+                  hover:bg-[#2563EB] hover:text-white transition-all font-medium" [ngClass]="{
+              'px-5 gap-4 justify-start': sidebarOpen,
+              'justify-center': !sidebarOpen && !isMobile
+            }">
+            <i class="bx bx-virus-slash text-2xl min-w-[24px] text-center"
+              [ngClass]="{ 'relative right-7': sidebarOpen }">
+            </i>
+            <span *ngIf="sidebarOpen" class="text-base whitespace-nowrap"
+              [ngClass]="{ 'relative right-7': sidebarOpen }">
+              Def. Canales
+            </span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="control-hidratacion" routerLinkActive="bg-[#E98B09] text-white rounded-xl" class="flex items-center h-10 rounded-xl
+                  hover:bg-[#2563EB] hover:text-white transition-all font-medium" [ngClass]="{
+              'px-5 gap-4 justify-start': sidebarOpen,
+              'justify-center': !sidebarOpen && !isMobile
+            }">
+            <svg class="w-6 h-6 min-w-[24px] text-center" [ngClass]="{ 'relative right-7': sidebarOpen }"
+              xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M12.5 2.13a.98.98 0 0 0-.99 0C11.2 2.3 4.01 6.5 4.01 14c0 4.41 3.59 8 8 8s8-3.59 8-8c0-7.49-7.2-11.69-7.5-11.87ZM12 4.18c1.34.91 4.99 3.74 5.82 8.05l-.19.11c-1.6.91-3.55.85-5.08-.17a6.79 6.79 0 0 0-6.19-.71C7.45 7.6 10.74 5.04 12 4.18" />
+            </svg>
+            <span *ngIf="sidebarOpen" class="text-base whitespace-nowrap"
+              [ngClass]="{ 'relative right-7': sidebarOpen }">
+              C. Hidratación
+            </span>
+          </a>
+        </li>
+
+        <!-- Retención despresado -->
+        <li>
+          <a routerLink="retencion-despresado" routerLinkActive="bg-[#E98B09] text-white rounded-xl" class="flex items-center h-10 rounded-xl
+                  hover:bg-[#2463EB] hover:text-white transition-all font-medium" [ngClass]="{
+              'px-5 gap-4 justify-start': sidebarOpen,
+              'justify-center': !sidebarOpen && !isMobile
+            }">
+
+            <svg class="w-6 h-6 min-w-[24px] text-center" [ngClass]="{ 'relative right-7': sidebarOpen }"
+              xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m10 15.845l-3.314 3.314c.772.55.876 1.707.2 2.383a1.565 1.565 0 0 1-2.214 0c-.482-.482-.647-1.263-.369-1.845c-.582.278-1.363.113-1.845-.369a1.565 1.565 0 0 1 0-2.213c.676-.676 1.833-.573 2.383.2L8.155 14"/>
+              <path d="M12.537 3.682c2.334-2.334 5.632-2.149 7.781 0c1.715 1.715 2.18 4.162 1.11 6.267c-1.775-2.354-5.77-.55-5.023 2.407c-1.648-.686-3.062 1.433-1.927 2.707c-2.38.969-4.748 1.375-5.832.29c-2.149-2.148 1.556-9.337 3.89-11.671Z"/>
+            </svg>
+
+            <span *ngIf="sidebarOpen" class="text-base whitespace-nowrap"
+              [ngClass]="{ 'relative right-7': sidebarOpen }">
+              Ret. Despresado
+            </span>
+          </a>
+        </li>
+
+                <!-- Retención Entero -->
+        <li>
+          <a routerLink="retencion-entero" routerLinkActive="bg-[#E98B09] text-white rounded-xl" class="flex items-center h-10 rounded-xl
+                  hover:bg-[#2463EB] hover:text-white transition-all font-medium" [ngClass]="{
+              'px-5 gap-4 justify-start': sidebarOpen,
+              'justify-center': !sidebarOpen && !isMobile
+            }">
+
+            <svg class="w-6 h-6 min-w-[24px] text-center" [ngClass]="{ 'relative right-7': sidebarOpen }"
+              xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 25,35 Q 15,40 12,50 Q 10,58 15,65 L 20,75 Q 22,80 18,85 Q 16,88 20,90 Q 24,92 26,88 L 32,70 Q 35,60 40,50 Z" fill="currentColor" stroke="currentColor" stroke-width="3"/>
+              <path d="M 75,35 Q 85,40 88,50 Q 90,58 85,65 L 80,75 Q 78,80 82,85 Q 84,88 80,90 Q 76,92 74,88 L 68,70 Q 65,60 60,50 Z" fill="currentColor" stroke="currentColor" stroke-width="3"/>
+              <ellipse cx="28" cy="22" rx="10" ry="12" fill="currentColor" stroke="currentColor" stroke-width="3"/>
+              <ellipse cx="72" cy="22" rx="10" ry="12" fill="currentColor" stroke="currentColor" stroke-width="3"/>
+              <path d="M 35,15 Q 40,10 50,10 Q 60,10 65,15 Q 70,20 72,30 Q 73,40 70,55 Q 68,65 62,75 Q 58,82 50,85 Q 42,82 38,75 Q 32,65 30,55 Q 27,40 28,30 Q 30,20 35,15 Z" fill="currentColor" stroke="currentColor" stroke-width="3"/>
+              <ellipse cx="50" cy="45" rx="12" ry="20" fill="none" stroke="currentColor" stroke-width="2" opacity="0.3"/>
+            </svg>
+
+            <span *ngIf="sidebarOpen" class="text-base whitespace-nowrap"
+              [ngClass]="{ 'relative right-7': sidebarOpen }">
+              Ret. Entero
+            </span>
+          </a>
+        </li>
+
+        <!-- Usuarios -->
+        <li>
+          <a routerLink="usuarios" routerLinkActive="bg-[#E98B09] text-white rounded-xl" class="flex items-center h-10 rounded-xl
+                  hover:bg-[#2463EB] hover:text-white transition-all font-medium" [ngClass]="{
+              'px-5 gap-4 justify-start': sidebarOpen,
+              'justify-center': !sidebarOpen && !isMobile
+            }">
+
+            <i class="bx bx-user text-2xl min-w-[24px] text-center" [ngClass]="{ 'relative right-7': sidebarOpen }">
+            </i>
+
+            <span *ngIf="sidebarOpen" class="text-base whitespace-nowrap"
+              [ngClass]="{ 'relative right-7': sidebarOpen }">
+              Usuarios
+            </span>
+          </a>
+        </li>
+        <!-- Esto de procesos se debe eliminar al momento que ya no se usa  -->
+        <!-- Procesos -->
+        <li>
+          <a routerLink="proceso" routerLinkActive="bg-[#E98B09] text-white rounded-xl" class="flex items-center h-10 rounded-xl
+                  hover:bg-[#2563EB] hover:text-white transition-all font-medium" [ngClass]="{
+              'px-5 gap-4 justify-start': sidebarOpen,
+              'justify-center': !sidebarOpen && !isMobile
+            }">
+            <i class="bx bx-layers-down-left text-2xl min-w-[24px] text-center"
+              [ngClass]="{ 'relative right-7': sidebarOpen }">
+            </i>
+            <span *ngIf="sidebarOpen" class="text-base whitespace-nowrap"
+              [ngClass]="{ 'relative right-7': sidebarOpen }">
+              Procesos
+            </span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- boton de cerrar sesion este se encarga de eliminar todos los datas del usuario del localstorage -->
+      <div class="relative -top-[70px]">
+        <a (click)="onLogout()" class="flex items-center h-10 rounded-xl 
+                hover:bg-[#2563EB] hover:text-white transition-all font-medium" [ngClass]="{
+            'px-5 gap-4 justify-start': sidebarOpen,
+            'justify-center': !sidebarOpen && !isMobile
+          }">
+
+          <i class="bx bx-door text-2xl min-w-[24px] text-center" [ngClass]="{ 'relative right-7': sidebarOpen }">
+          </i>
+          <span *ngIf="sidebarOpen" class="text-base whitespace-nowrap" [ngClass]="{ 'relative right-7': sidebarOpen }">
+            Cerrar Sesión
+          </span>
+
+        </a>
+      </div>
+
+    </div>
+  </aside>
+</section>

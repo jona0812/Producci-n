@@ -1,0 +1,2 @@
+Desarrollo: corre directamente src/index.js (rápido). npm run dev
+Producción: npm run build y luego npm start sobre dist/index.js.

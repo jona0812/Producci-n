@@ -1,0 +1,339 @@
+<!-- TITLE -->
+<div class="pt-24 px-4 sm:px-6 text-center">
+  <h1 class="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-wide text-blue-600">
+    Dashboard
+  </h1>
+  <div class="mt-2 w-24 h-1 mx-auto bg-blue-600 rounded-full"></div>
+</div>
+
+<!-- FILTRO DE FECHAS -->
+<div class="px-4 sm:px-6 lg:px-10 mt-6">
+  <div class="bg-white rounded-2xl shadow-lg p-4 md:p-6">
+    <h2 class="text-lg font-semibold text-gray-700 mb-4 text-center md:text-left">
+      Seleccionar fecha
+    </h2>  
+    
+    <div class="flex flex-col md:flex-row gap-4 items-center md:items-end">
+      <!-- Selector de Mes -->
+      <div class="w-full md:w-auto flex-1">
+        <label for="filterMonth" class="block text-sm font-medium text-gray-700 mb-2">
+          Mes
+        </label>
+        <select 
+          id="filterMonth" 
+          [(ngModel)]="selectedMonth"
+          (ngModelChange)="onFiltroChange()"
+          class="w-full md:w-48 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+          <option [ngValue]="null">Todos los meses</option>
+          <option [value]="1">Enero</option>
+          <option [value]="2">Febrero</option>
+          <option [value]="3">Marzo</option>
+          <option [value]="4">Abril</option>
+          <option [value]="5">Mayo</option>
+          <option [value]="6">Junio</option>
+          <option [value]="7">Julio</option>
+          <option [value]="8">Agosto</option>
+          <option [value]="9">Septiembre</option>
+          <option [value]="10">Octubre</option>
+          <option [value]="11">Noviembre</option>
+          <option [value]="12">Diciembre</option>
+        </select>
+      </div>
+
+      <!-- Selector de Año -->
+      <div class="w-full md:w-auto flex-1">
+        <label for="filterYear" class="block text-sm font-medium text-gray-700 mb-2">
+          Año
+        </label>
+        <select 
+          id="filterYear" 
+          [(ngModel)]="selectedYear"
+          (ngModelChange)="onFiltroChange()"
+          class="w-full md:w-48 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+          <option *ngFor="let year of availableYears" [value]="year">
+            {{ year }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Botón de limpiar -->
+      <div class="w-full md:w-auto">
+        <button 
+          (click)="limpiarFiltro()" 
+          class="w-full md:w-auto px-6 py-2 bg-gray-500 text-white font-medium rounded-lg hover:bg-gray-600 active:bg-gray-700 transition duration-200 shadow-md hover:shadow-lg">
+          Limpiar Filtro
+        </button>
+      </div>
+    </div>
+
+    <!-- Indicador de filtro activo -->
+    <div *ngIf="filtroActivo" class="mt-3 text-sm text-blue-600 font-medium text-center md:text-left">
+      <span class="inline-flex items-center">
+        <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+        </svg>
+        Mostrando datos de {{ obtenerTextoFiltro() }}
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- Tabla + Graficos -->
+<section class="px-4 sm:px-6 lg:px-10 mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 relative">
+
+  <!-- Spinner general para todas las gráficas -->
+  <div *ngIf="!graficasListas && !noHayDatos" 
+       class="absolute inset-0 bg-white/80 backdrop-blur-sm rounded-2xl flex flex-col items-center justify-center z-10">
+    <div class="animate-spin rounded-full h-16 w-16 border-b-4 border-blue-600"></div>
+    <p class="mt-4 text-lg font-medium text-gray-700">Cargando gráficas...</p>
+  </div>
+
+  <!-- TABLA INYECCIÓN -->
+  <div class="rounded-2xl bg-white shadow-lg mt-8 p-4">
+
+    <h1 class="text-center text-xl text-blue-600">
+      <strong> % INYECCIÓN-POR MÁQUINA</strong>
+    </h1>
+
+    <div *ngIf="rows && rows.length > 0; else noData" class="overflow-x-auto">
+      <table class="w-full text-center border-collapse text-xs sm:text-sm">
+
+        <thead class="bg-gray-100">
+          <tr>
+            <th class="px-2 py-2 font-semibold text-gray-700">Mes/Año</th>
+            <th class="px-2 py-2 font-semibold text-gray-700">IMAX</th>
+            <th class="px-2 py-2 font-semibold text-gray-700">HENNEKEN</th>
+            <th class="px-2 py-2 font-semibold text-gray-700">BELAN</th>
+          </tr>
+        </thead>
+
+        <tbody class="divide-y divide-gray-200">
+
+          <tr *ngFor="let row of rows; trackBy: trackByMes">
+            <td class="px-2 py-2 font-medium">{{ row.mesAnio }}</td>
+            <td class="px-2 py-2 font-medium">{{ row.IMAX | number:'1.2-2' }}%</td>
+            <td class="px-2 py-2 font-medium">{{ row.HENNEKEN | number:'1.2-2' }}%</td>
+            <td class="px-2 py-2 font-medium">{{ row.BELAN | number:'1.2-2' }}%</td>
+          </tr>
+
+        </tbody>
+
+      </table>
+    </div>
+
+    <ng-template #noData>
+      <div class="py-8 flex flex-col items-center justify-center">
+        <div *ngIf="noHayDatos" class="text-red-500 text-center">
+          <svg class="w-16 h-16 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+          </svg>
+          <p class="font-medium text-lg">No hay información para mostrar</p>
+          <p class="text-sm text-gray-500 mt-1">No se encontraron datos para {{ obtenerTextoFiltro() }}</p>
+        </div>
+        <div *ngIf="!noHayDatos" class="text-gray-400 text-center">
+          <p>Cargando dashboard...</p>
+        </div>
+      </div>
+    </ng-template>
+  </div>
+
+  <!-- GRAFICO MAQUINAS -->
+  <div class="rounded-2xl bg-white shadow-lg p-2 mt-8
+              transition-all duration-500"
+       [class.opacity-0]="!graficasListas"
+       [class.opacity-100]="graficasListas"
+       [class.translate-y-4]="!graficasListas"
+       [class.translate-y-0]="graficasListas">
+
+    <h1 class="text-center text-base text-blue-600 mb-2">
+      <strong>REPORTE GRÁFICO POR MÁQUINA </strong>
+    </h1>
+
+    <div *ngIf="rows && rows.length > 0; else noDataGrafico" class="relative w-full" style="height: 240px;">
+      <canvas id="graficoMaquinas"></canvas>
+    </div>
+
+    <ng-template #noDataGrafico>
+      <div class="py-8 flex flex-col items-center justify-center" style="height: 240px;">
+        <div *ngIf="noHayDatos" class="text-red-500 text-center">
+          <svg class="w-12 h-12 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+          </svg>
+          <p class="font-medium">No hay información</p>
+          <p class="text-xs text-gray-500 mt-1">No se encontraron datos para {{ obtenerTextoFiltro() }}</p>
+        </div>
+        <div *ngIf="!noHayDatos" class="text-gray-400 text-center">
+          <p>Cargando...</p>
+        </div>
+      </div>
+    </ng-template>
+  </div>
+
+  <!-- GRAFICO DEFECTOS CANALES -->
+  <div class="rounded-2xl bg-white shadow-lg p-2 mt-8
+              transition-all duration-500"
+       [class.opacity-0]="!graficasListas"
+       [class.opacity-100]="graficasListas"
+       [class.translate-y-4]="!graficasListas"
+       [class.translate-y-0]="graficasListas">
+
+    <h1 class="text-center text-base text-blue-600 mb-2">
+      <strong> GRÁFICO DEFECTOS CANALES</strong>
+    </h1>
+
+    <div *ngIf="defectosResumenMensual && defectosResumenMensual.length > 0; else noDataDefectos" class="relative w-full" style="height: 240px;">
+      <canvas id="graficoTotalesDefectos"></canvas>
+    </div>
+
+    <ng-template #noDataDefectos>
+      <div class="py-8 flex flex-col items-center justify-center" style="height: 240px;">
+        <div *ngIf="graficasListas" class="text-red-500 text-center">
+          <svg class="w-12 h-12 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+          </svg>
+          <p class="font-medium">No hay información</p>
+          <p class="text-xs text-gray-500 mt-1">No se encontraron datos para {{ obtenerTextoFiltro() }}</p>
+        </div>
+        <div *ngIf="!graficasListas" class="text-gray-400 text-center">
+          <p>Cargando...</p>
+        </div>
+      </div>
+    </ng-template>
+  </div>
+
+  <!-- TABLA HIDRATACIÓN -->
+  <div class="rounded-2xl bg-white shadow-lg mt-8 p-4">
+
+    <h1 class="text-center text-xl text-blue-600">
+      <strong>% HIDRATACIÓN</strong>
+    </h1>
+
+    <div *ngIf="rowsHidratacion && rowsHidratacion.length > 0; else noDataHidratacion" class="overflow-x-auto">
+      <table class="w-full text-center border-collapse text-xs sm:text-sm">
+
+        <thead class="bg-gray-100">
+          <tr>
+            <th class="px-2 py-2 font-semibold text-gray-700">Mes/Año</th>
+            <th class="px-2 py-2 font-semibold text-gray-700">Hidratación</th>
+          </tr>
+        </thead>
+
+        <tbody class="divide-y divide-gray-200">
+
+          <tr *ngFor="let row of rowsHidratacion; trackBy: trackByMes">
+            <td class="px-2 py-2 font-medium">{{ row.mesAnio }}</td>
+            <td class="px-2 py-2 font-medium">{{ row.promedio_hidratacion | number:'1.2-2' }}%</td>
+          </tr>
+
+        </tbody>
+
+      </table>
+    </div>
+
+    <ng-template #noDataHidratacion>
+      <div class="py-8 flex flex-col items-center justify-center">
+        <div *ngIf="graficasListas" class="text-red-500 text-center">
+          <svg class="w-16 h-16 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+          </svg>
+          <p class="font-medium text-lg">No hay información para mostrar</p>
+          <p class="text-sm text-gray-500 mt-1">No se encontraron datos para {{ obtenerTextoFiltro() }}</p>
+        </div>
+        <div *ngIf="!graficasListas" class="text-gray-400 text-center">
+          <p>Cargando dashboard...</p>
+        </div>
+      </div>
+    </ng-template>
+  </div>
+
+  <!-- TABLA RETENCIÓN ENTERO -->
+  <div class="rounded-2xl bg-white shadow-lg mt-8 p-4">
+
+    <h1 class="text-center text-xl text-blue-600">
+      <strong>% RETENCIÓN POLLO ENTERO</strong>
+    </h1>
+
+    <div *ngIf="rowsRetencionEntero && rowsRetencionEntero.length > 0; else noDataRetencion" class="overflow-x-auto">
+      <table class="w-full text-center border-collapse text-xs sm:text-sm">
+
+        <thead class="bg-gray-100">
+          <tr>
+            <th class="px-2 py-2 font-semibold text-gray-700">Mes/Año</th>
+            <th class="px-2 py-2 font-semibold text-gray-700">% RETENCIÓN INY. TECNAS</th>
+          </tr>
+        </thead>
+
+        <tbody class="divide-y divide-gray-200">
+
+          <tr *ngFor="let row of rowsRetencionEntero; trackBy: trackByMes">
+            <td class="px-2 py-2 font-medium">{{ row.mesAnio }}</td>
+            <td class="px-2 py-2 font-medium">{{ row.promedio_retencion | number:'1.2-2' }}%</td>
+          </tr>
+
+        </tbody>
+
+      </table>
+    </div>
+
+    <ng-template #noDataRetencion>
+      <div class="py-8 flex flex-col items-center justify-center">
+        <div *ngIf="graficasListas" class="text-red-500 text-center">
+          <svg class="w-16 h-16 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+          </svg>
+          <p class="font-medium text-lg">No hay información para mostrar</p>
+          <p class="text-sm text-gray-500 mt-1">No se encontraron datos para {{ obtenerTextoFiltro() }}</p>
+        </div>
+        <div *ngIf="!graficasListas" class="text-gray-400 text-center">
+          <p>Cargando dashboard...</p>
+        </div>
+      </div>
+    </ng-template>
+  </div>
+
+  <!-- TABLA RETENCIÓN DESPRESADO -->
+  <div class="rounded-2xl bg-white shadow-lg mt-8 p-4">
+
+    <h1 class="text-center text-xl text-blue-600">
+      <strong>% RETENCIÓN DESPRESADO</strong>
+    </h1>
+
+    <div *ngIf="rowsRetencionDespresado && rowsRetencionDespresado.length > 0; else noDataRetencionDespresado" class="overflow-x-auto">
+      <table class="w-full text-center border-collapse text-xs sm:text-sm">
+
+        <thead class="bg-gray-100">
+          <tr>
+            <th class="px-2 py-2 font-semibold text-gray-700">Mes/Año</th>
+            <th class="px-2 py-2 font-semibold text-gray-700">% RETENCIÓN INY. TECNAS</th>
+          </tr>
+        </thead>
+
+        <tbody class="divide-y divide-gray-200">
+
+          <tr *ngFor="let row of rowsRetencionDespresado; trackBy: trackByMes">
+            <td class="px-2 py-2 font-medium">{{ row.mesAnio }}</td>
+            <td class="px-2 py-2 font-medium">{{ row.promedio_retencion | number:'1.2-2' }}%</td>
+          </tr>
+
+        </tbody>
+
+      </table>
+    </div>
+
+    <ng-template #noDataRetencionDespresado>
+      <div class="py-8 flex flex-col items-center justify-center">
+        <div *ngIf="graficasListas" class="text-red-500 text-center">
+          <svg class="w-16 h-16 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+          </svg>
+          <p class="font-medium text-lg">No hay información para mostrar</p>
+          <p class="text-sm text-gray-500 mt-1">No se encontraron datos para {{ obtenerTextoFiltro() }}</p>
+        </div>
+        <div *ngIf="!graficasListas" class="text-gray-400 text-center">
+          <p>Cargando dashboard...</p>
+        </div>
+      </div>
+    </ng-template>
+  </div>
+
+</section>

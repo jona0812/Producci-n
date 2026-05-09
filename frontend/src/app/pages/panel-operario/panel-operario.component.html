@@ -1,0 +1,3250 @@
+<!-- Dashboard Operario con diseño moderno -->
+<div
+  class="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-indigo-100 py-20 px-4 sm:px-6 lg:px-8"
+>
+  <div class="max-w-7xl mx-auto">
+    <!-- Header del Dashboard -->
+    <div class="text-center mb-12">
+      <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
+        Panel de <span class="text-blue-600">control</span>
+      </h1>
+      <p class="text-gray-600 text-lg">Bienvenido, {{ nombreOperario }}</p>
+      <div class="mt-10 text-center">
+        <div
+          class="inline-flex items-center gap-6 px-6 py-3 bg-white rounded-full shadow-md"
+        >
+          <div class="flex items-center gap-2">
+            <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+            <span class="text-sm text-gray-600">Sistema operativo</span>
+          </div>
+          <div class="w-px h-6 bg-gray-300"></div>
+          <div class="flex items-center gap-2">
+            <svg
+              class="w-4 h-4 text-gray-500"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
+            <span class="text-sm text-gray-600">{{
+              currentTime | date: "hh:mm a" | lowercase
+            }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Título: Módulos Favoritos -->
+    <div class="flex items-center gap-3 mb-8">
+      <i class="bx bxs-star text-2xl text-yellow-400"></i>
+      <h2 class="text-2xl font-bold text-gray-800">Módulos favoritos</h2>
+    </div>
+
+    <!-- Grid de Módulos -->
+    <div class="grid md:grid-cols-3 gap-12 max-w-7xl mx-auto mb-20">
+      <!-- Tarjeta Marinado -->
+      <div
+        class="group relative bg-white/40 backdrop-blur-sm rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden transform hover:-translate-y-2 border-2 border-blue-500 hover:border-blue-400 hover:shadow-blue-200 ring-0 hover:ring-2 hover:ring-blue-300 hover:ring-opacity-50"
+      >
+        <!-- Contenido -->
+        <div class="relative p-10">
+          <!-- Icono -->
+          <div class="mb-8 relative">
+            <div
+              class="w-20 h-20 mx-auto bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center shadow-lg transform group-hover:scale-110 group-hover:rotate-3 transition-all duration-300"
+            >
+              <i class="bx bx-syringe text-4xl text-white"></i>
+            </div>
+          </div>
+
+          <!-- Título y descripción -->
+          <h2
+            class="text-2xl font-bold text-gray-800 mb-4 text-center group-hover:text-blue-600 transition-colors"
+          >
+            Control de marinado
+          </h2>
+          <p class="text-gray-600 text-center mb-8 text-sm leading-relaxed">
+            Control y monitoreo de temperatura, presión y otros parámetros de
+            marinado
+          </p>
+
+          <!-- Botón -->
+          <button
+            (click)="openModal()"
+            class="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 shadow-md hover:shadow-xl flex items-center justify-center gap-2 group/btn"
+          >
+            <span>Abrir Módulo</span>
+            <svg
+              class="w-5 h-5 transform group-hover/btn:translate-x-1 transition-transform"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M13 7l5 5m0 0l-5 5m5-5H6"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tarjeta Defectos-canales -->
+      <div
+        class="group relative bg-white/40 backdrop-blur-sm rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden transform hover:-translate-y-2 border-2 border-purple-500 hover:border-purple-400 hover:shadow-purple-200 ring-0 hover:ring-2 hover:ring-purple-300 hover:ring-opacity-50"
+      >
+        <!-- Contenido -->
+        <div class="relative p-10">
+          <!-- Icono -->
+          <div class="mb-8 relative">
+            <div
+              class="w-20 h-20 mx-auto bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg transform group-hover:scale-110 group-hover:rotate-3 transition-all duration-300"
+            >
+              <i class="bx bx-virus-slash text-5xl text-white"></i>
+            </div>
+          </div>
+
+          <!-- Título y descripción -->
+          <h2
+            class="text-2xl font-bold text-gray-800 mb-4 text-center group-hover:text-indigo-600 transition-colors"
+          >
+            Defectos canales
+          </h2>
+          <p class="text-gray-600 text-center mb-8 text-sm leading-relaxed">
+            Registro y seguimiento de defectos en canales, incluyendo defectos
+            de granja y proceso
+          </p>
+
+          <!-- Botón -->
+          <button
+            (click)="openDefectosModal()"
+            class="w-full bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 shadow-md hover:shadow-xl flex items-center justify-center gap-2 group/btn"
+          >
+            <span>Abrir Módulo</span>
+            <svg
+              class="w-5 h-5 transform group-hover/btn:translate-x-1 transition-transform"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M13 7l5 5m0 0l-5 5m5-5H6"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tarjeta Control de hidratación -->
+      <div
+        class="group relative bg-white/40 backdrop-blur-sm rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden transform hover:-translate-y-2 border-2 border-[oklch(71.5%_0.143_215.221)] hover:border-[oklch(71.5%_0.143_215.221)] hover:shadow-cyan-200"
+      >
+        <!-- Contenido -->
+        <div class="relative p-10">
+          <!-- Icono -->
+          <div class="mb-8 relative">
+            <div
+              class="w-20 h-20 mx-auto bg-gradient-to-br from-[oklch(71.5%_0.143_215.221)] to-[oklch(71.5%_0.143_215.221)] rounded-2xl flex items-center justify-center shadow-lg transform group-hover:scale-110 group-hover:rotate-3 transition-all duration-300"
+            >
+              <svg
+                class="w-10 h-10 text-white"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12.5 2.13a.98.98 0 0 0-.99 0C11.2 2.3 4.01 6.5 4.01 14c0 4.41 3.59 8 8 8s8-3.59 8-8c0-7.49-7.2-11.69-7.5-11.87ZM12 4.18c1.34.91 4.99 3.74 5.82 8.05l-.19.11c-1.6.91-3.55.85-5.08-.17a6.79 6.79 0 0 0-6.19-.71C7.45 7.6 10.74 5.04 12 4.18"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Título y descripción -->
+          <h2
+            class="text-2xl font-bold text-gray-800 mb-4 text-center group-hover:text-[oklch(71.5%_0.143_215.221)] transition-colors"
+          >
+            Control de hidratación
+          </h2>
+          <p class="text-gray-600 text-center mb-8 text-sm leading-relaxed">
+            Monitoreo y control de hidratación en diferentes etapas del proceso
+            de producción
+          </p>
+
+          <!-- Botón -->
+          <button
+            (click)="openHidratacionModal()"
+            class="w-full bg-gradient-to-r from-[oklch(71.5%_0.143_215.221)] to-[oklch(71.5%_0.143_215.221)] hover:from-[oklch(71.5%_0.143_215.221)] hover:to-[oklch(71.5%_0.143_215.221)] text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 shadow-md hover:shadow-xl flex items-center justify-center gap-2 group/btn"
+          >
+            <span>Abrir Módulo</span>
+            <svg
+              class="w-5 h-5 transform group-hover/btn:translate-x-1 transition-transform"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M13 7l5 5m0 0l-5 5m5-5H6"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nueva fila: Módulos adicionales (centrados) -->
+    <div class="max-w-7xl mx-auto mb-20">
+      <div class="grid md:grid-cols-3 gap-12">
+        <div class="col-span-3 flex flex-col md:flex-row justify-center gap-12">
+          <!-- Entero (card) -->
+          <div
+            class="group relative bg-white/40 backdrop-blur-sm rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden transform hover:-translate-y-2 border-2 border-amber-500 hover:border-amber-400 hover:shadow-amber-200 ring-0 hover:ring-2 hover:ring-amber-300 hover:ring-opacity-50"
+          >
+            <div class="relative p-10">
+              <div class="mb-8 relative">
+                <div class="w-20 h-20 mx-auto bg-gradient-to-br from-amber-500 to-amber-600 rounded-2xl flex items-center justify-center shadow-lg transform group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                  <svg class="w-12 h-12 text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M 25,35 Q 15,40 12,50 Q 10,58 15,65 L 20,75 Q 22,80 18,85 Q 16,88 20,90 Q 24,92 26,88 L 32,70 Q 35,60 40,50 Z" fill="currentColor" stroke="currentColor" stroke-width="3"/>
+                    <path d="M 75,35 Q 85,40 88,50 Q 90,58 85,65 L 80,75 Q 78,80 82,85 Q 84,88 80,90 Q 76,92 74,88 L 68,70 Q 65,60 60,50 Z" fill="currentColor" stroke="currentColor" stroke-width="3"/>
+                    <ellipse cx="28" cy="22" rx="10" ry="12" fill="currentColor" stroke="currentColor" stroke-width="3"/>
+                    <ellipse cx="72" cy="22" rx="10" ry="12" fill="currentColor" stroke="currentColor" stroke-width="3"/>
+                    <path d="M 35,15 Q 40,10 50,10 Q 60,10 65,15 Q 70,20 72,30 Q 73,40 70,55 Q 68,65 62,75 Q 58,82 50,85 Q 42,82 38,75 Q 32,65 30,55 Q 27,40 28,30 Q 30,20 35,15 Z" fill="white" stroke="currentColor" stroke-width="3"/>
+                    <ellipse cx="50" cy="45" rx="12" ry="20" fill="none" stroke="currentColor" stroke-width="2" opacity="0.3"/>
+                  </svg>
+                </div>
+              </div>
+              <h2 class="text-2xl font-bold text-gray-800 mb-4 text-center group-hover:text-amber-600 transition-colors">Entero</h2>
+              <p class="text-gray-600 text-center mb-8 text-sm leading-relaxed">Monitoreo y registro del proceso para piezas enteras</p>
+              <button (click)="openEnteroModal()" class="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 shadow-md hover:shadow-xl flex items-center justify-center gap-2 group/btn">
+                <span>Abrir Módulo</span>
+                <svg class="w-5 h-5 transform group-hover/btn:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Despresado (card) -->
+          <div
+            class="group relative bg-white/40 backdrop-blur-sm rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden transform hover:-translate-y-2 border-2 border-[oklch(45.5%_0.188_13.697)] hover:border-[oklch(45.5%_0.188_13.697)] hover:shadow-rose-200"
+          >
+            <div class="relative p-10">
+              <div class="mb-8 relative">
+                <div class="w-20 h-20 mx-auto bg-gradient-to-br from-[oklch(45.5%_0.188_13.697)] to-[oklch(45.5%_0.188_13.697)] rounded-2xl flex items-center justify-center shadow-lg transform group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                  <svg class="w-10 h-10 text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m10 15.845l-3.314 3.314c.772.55.876 1.707.2 2.383a1.565 1.565 0 0 1-2.214 0c-.482-.482-.647-1.263-.369-1.845c-.582.278-1.363.113-1.845-.369a1.565 1.565 0 0 1 0-2.213c.676-.676 1.833-.573 2.383.2L8.155 14"/>
+                    <path d="M12.537 3.682c2.334-2.334 5.632-2.149 7.781 0c1.715 1.715 2.18 4.162 1.11 6.267c-1.775-2.354-5.77-.55-5.023 2.407c-1.648-.686-3.062 1.433-1.927 2.707c-2.38.969-4.748 1.375-5.832.29c-2.149-2.148 1.556-9.337 3.89-11.671Z"/>
+                  </svg>
+                </div>
+              </div>
+              <h2 class="text-2xl font-bold text-gray-800 mb-4 text-center group-hover:text-[oklch(45.5%_0.188_13.697)] transition-colors">Despresado</h2>
+              <p class="text-gray-600 text-center mb-8 text-sm leading-relaxed">Monitoreo y registro del proceso de despresado </p>
+              <button (click)="openDespresadoModal()" class="w-full bg-gradient-to-r from-[oklch(45.5%_0.188_13.697)] to-[oklch(45.5%_0.188_13.697)] hover:from-[oklch(45.5%_0.188_13.697)] hover:to-[oklch(45.5%_0.188_13.697)] text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 shadow-md hover:shadow-xl flex items-center justify-center gap-2 group/btn">
+                <span>Abrir Módulo</span>
+                <svg class="w-5 h-5 transform group-hover/btn:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+<ng-template> <!-- RETIRAR CUANDO SE VALLAN A IMPLEMENTAR LOS MODULOS FAVORITOS -->
+<!-- Sección: Todos los módulos -->
+  <div class="mt-32 mb-20">
+      <!-- Título de la sección -->
+      <div class="flex items-center gap-3 mb-8">
+        <i class="bx bx-grid-alt text-3xl text-gray-700"></i>
+        <h2 class="text-2xl font-bold text-gray-800">Todos los módulos</h2>
+      </div>
+
+      <!-- Barra de búsqueda -->
+      <div class="mb-8 max-w-md">
+        <div class="relative">
+          <input
+            type="text"
+            placeholder="Buscar módulo..."
+            class="w-full px-4 py-3 pl-10 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent shadow-sm"
+          />
+          <i
+            class="bx bx-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xl"
+          ></i>
+        </div>
+      </div>
+
+      <!-- Grid de módulos pequeños -->
+      <div
+        class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4"
+      >
+        <!-- Módulo: Inventarios -->
+        <div
+          class="relative bg-white rounded-xl p-4 shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer group"
+        >
+          <button
+            (click)="toggleEstrella('Inventarios'); $event.stopPropagation()"
+            class="absolute top-2 right-2 transition-colors"
+            [ngClass]="
+              estrellas['Inventarios']
+                ? 'text-yellow-400 hover:text-yellow-500'
+                : 'text-gray-300 hover:text-yellow-400'
+            "
+          >
+            <i
+              class="text-xl"
+              [ngClass]="estrellas['Inventarios'] ? 'bxs-star' : 'bx-star'"
+            ></i>
+          </button>
+          <div class="flex flex-col items-center gap-3">
+            <div
+              class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center"
+            >
+              <i class="bx bx-box text-2xl text-blue-600"></i>
+            </div>
+            <span class="text-sm font-medium text-gray-700 text-center"
+              >Inventarios</span
+            >
+          </div>
+        </div>
+
+        <!-- Módulo: Laboratorio (favorito) -->
+        <div
+          class="relative bg-white rounded-xl p-4 shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer group"
+        >
+          <button
+            (click)="toggleEstrella('Laboratorio'); $event.stopPropagation()"
+            class="absolute top-2 right-2 transition-colors"
+            [ngClass]="
+              estrellas['Laboratorio']
+                ? 'text-yellow-400 hover:text-yellow-500'
+                : 'text-gray-300 hover:text-yellow-400'
+            "
+          >
+            <i
+              class="text-xl"
+              [ngClass]="estrellas['Laboratorio'] ? 'bxs-star' : 'bx-star'"
+            ></i>
+          </button>
+          <div class="flex flex-col items-center gap-3">
+            <div
+              class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center"
+            >
+              <i class="bx bx-test-tube text-2xl text-purple-600"></i>
+            </div>
+            <span class="text-sm font-medium text-gray-700 text-center"
+              >Laboratorio</span
+            >
+          </div>
+        </div>
+
+        <!-- Módulo: Logística -->
+        <div
+          class="relative bg-white rounded-xl p-4 shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer group"
+        >
+          <button
+            (click)="toggleEstrella('Logística'); $event.stopPropagation()"
+            class="absolute top-2 right-2 transition-colors"
+            [ngClass]="
+              estrellas['Logística']
+                ? 'text-yellow-400 hover:text-yellow-500'
+                : 'text-gray-300 hover:text-yellow-400'
+            "
+          >
+            <i
+              class="text-xl"
+              [ngClass]="estrellas['Logística'] ? 'bxs-star' : 'bx-star'"
+            ></i>
+          </button>
+          <div class="flex flex-col items-center gap-3">
+            <div
+              class="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center"
+            >
+              <i class="bx bx-package text-2xl text-amber-600"></i>
+            </div>
+            <span class="text-sm font-medium text-gray-700 text-center"
+              >Logística</span
+            >
+          </div>
+        </div>
+
+        <!-- Módulo: Calidad (favorito) -->
+        <div
+          class="relative bg-white rounded-xl p-4 shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer group"
+        >
+          <button
+            (click)="toggleEstrella('Calidad'); $event.stopPropagation()"
+            class="absolute top-2 right-2 transition-colors"
+            [ngClass]="
+              estrellas['Calidad']
+                ? 'text-yellow-400 hover:text-yellow-500'
+                : 'text-gray-300 hover:text-yellow-400'
+            "
+          >
+            <i
+              class="text-xl"
+              [ngClass]="estrellas['Calidad'] ? 'bxs-star' : 'bx-star'"
+            ></i>
+          </button>
+          <div class="flex flex-col items-center gap-3">
+            <div
+              class="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center"
+            >
+              <i class="bx bx-check-circle text-2xl text-emerald-600"></i>
+            </div>
+            <span class="text-sm font-medium text-gray-700 text-center"
+              >Calidad</span
+            >
+          </div>
+        </div>
+
+        <!-- Módulo: Mermas -->
+        <div
+          class="relative bg-white rounded-xl p-4 shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer group"
+        >
+          <button
+            (click)="toggleEstrella('Mermas'); $event.stopPropagation()"
+            class="absolute top-2 right-2 transition-colors"
+            [ngClass]="
+              estrellas['Mermas']
+                ? 'text-yellow-400 hover:text-yellow-500'
+                : 'text-gray-300 hover:text-yellow-400'
+            "
+          >
+            <i
+              class="text-xl"
+              [ngClass]="estrellas['Mermas'] ? 'bxs-star' : 'bx-star'"
+            ></i>
+          </button>
+          <div class="flex flex-col items-center gap-3">
+            <div
+              class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center"
+            >
+              <i class="bx bx-error-circle text-2xl text-red-600"></i>
+            </div>
+            <span class="text-sm font-medium text-gray-700 text-center"
+              >Mermas</span
+            >
+          </div>
+        </div>
+
+        <!-- Módulo: Conejo-->
+        <div
+          class="relative bg-white rounded-xl p-4 shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer group"
+        >
+          <button
+            (click)="toggleEstrella('Conejo'); $event.stopPropagation()"
+            class="absolute top-2 right-2 transition-colors"
+            [ngClass]="
+              estrellas['Conejo']
+                ? 'text-yellow-400 hover:text-yellow-500'
+                : 'text-gray-300 hover:text-yellow-400'
+            "
+          >
+            <i
+              class="text-xl"
+              [ngClass]="estrellas['Conejo'] ? 'bxs-star' : 'bx-star'"
+            ></i>
+          </button>
+          <div class="flex flex-col items-center gap-3">
+            <div
+              class="w-12 h-12 bg-cyan-100 rounded-lg flex items-center justify-center"
+            >
+              <i class="bx bx-line-chart text-2xl text-cyan-600"></i>
+            </div>
+            <span class="text-sm font-medium text-gray-700 text-center"
+              >Conejo</span
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+</ng-template> <!-- RETIRAR CUANDO SE VALLAN A IMPLEMENTAR LOS MODULOS FAVORITOS -->
+  </div>
+</div>
+
+<!-- MODAL CON ANIMACIÓN FADE -->
+<div
+  *ngIf="isModalOpen"
+  class="size-full fixed top-0 left-0 z-[80] flex items-center justify-center overflow-x-hidden overflow-y-auto"
+  role="dialog"
+  tabindex="-1"
+>
+  <!-- Fondo oscurecido -->
+  <div
+    (click)="closeModal()"
+    class="fixed inset-0 bg-blue-600 transition-opacity duration-500"
+    [class.opacity-0]="!showAnimation"
+    [class.opacity-90]="showAnimation"
+  ></div>
+
+  <!-- Contenedor del modal -->
+  <div
+    class="relative w-full max-w-lg sm:max-w-2xl m-3 sm:m-6 transition-all duration-500"
+    [class.opacity-0]="!showAnimation"
+    [class.scale-95]="!showAnimation"
+    [class.opacity-100]="showAnimation"
+    [class.scale-100]="showAnimation"
+  >
+    <div
+      class="flex flex-col bg-white border-3 border-blue-600 shadow-lg rounded-xl"
+      (click)="$event.stopPropagation()"
+    >
+      <div
+        class="flex justify-between items-center py-3 px-3 sm:px-4 border-b border-gray-200"
+      >
+        <h3 class="text-lg sm:text-xl font-bold text-gray-800">Control de marinado</h3>
+        <button
+          (click)="closeModal()"
+          class="size-8 inline-flex justify-center items-center gap-x-2 rounded-full border border-transparent bg-gray-100 text-gray-800 hover:bg-gray-200 focus:outline-none focus:bg-gray-200"
+          aria-label="Close"
+        >
+          <span class="sr-only">Close</span>
+          <svg
+            class="shrink-0 size-4"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div
+        class="p-3 sm:p-5 overflow-y-auto max-h-[65vh] sm:max-h-[70vh] space-y-5 modal-marinado-scroll"
+      >
+        <!-- SECCIÓN: TEMPERATURA SALMUERA -->
+        <div
+          class="bg-gray-50 border-2 border-blue-500 rounded-lg shadow-sm p-3 sm:p-4"
+        >
+          <h3
+            class="text-base sm:text-lg font-semibold text-gray-800 mb-3 flex items-center gap-2"
+          >
+            <svg
+              class="w-5 h-5 text-blue-600"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M14 14.76V3a2 2 0 1 0-4 0v11.76a4 4 0 1 0 4 0Z" />
+              <path d="M12 6v.01" />
+            </svg>
+            <span class="border-l-4 border-blue-500 pl-2"
+              >Temperatura salmuera</span
+            >
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
+            <label class="flex flex-col gap-1 text-sm text-gray-700">
+              °C sal mtq inyección
+              <input
+                type="number"
+                step="0.01"
+                [(ngModel)]="formData.csalmtqinyeccion"
+                class="border rounded-lg px-3 py-2 w-full"
+                placeholder="0.00"
+              />
+            </label>
+            <label class="flex flex-col gap-1 text-sm text-gray-700">
+              °C sal retorno
+              <input
+                type="number"
+                step="0.01"
+                [(ngModel)]="formData.csalmretorno"
+                class="border rounded-lg px-3 py-2 w-full"
+                placeholder="0.00"
+              />
+            </label>
+            <label class="flex flex-col gap-1 text-sm text-gray-700">
+              °C enfriador de placas
+              <input
+                type="number"
+                step="0.01"
+                [(ngModel)]="formData.cenfriadordeplacas"
+                class="border rounded-lg px-3 py-2 w-full"
+                placeholder="0.00"
+              />
+            </label>
+          </div>
+        </div>
+
+        <!-- SECCIÓN: TEMPERATURA Y PESO PRESAS -->
+        <div
+          class="bg-gray-50 border-2 border-indigo-500 rounded-lg shadow-sm p-3 sm:p-4"
+        >
+          <h3
+            class="text-base sm:text-lg font-semibold text-gray-800 mb-3 flex items-center gap-2"
+          >
+            <svg
+              class="w-5 h-5 text-indigo-600"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M12 5v14" />
+              <path d="M5 12h14" />
+            </svg>
+            <span class="border-l-4 border-indigo-500 pl-2"
+              >Temperatura y peso presas</span
+            >
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+            <label class="flex flex-col gap-1 text-sm text-gray-700">
+              °C inicial sin marinar
+              <input
+                type="number"
+                step="0.01"
+                [(ngModel)]="formData.cinicialsinmarinar"
+                class="border rounded-lg px-3 py-2 w-full"
+                placeholder="0.00"
+              />
+            </label>
+            <label class="flex flex-col gap-1 text-sm text-gray-700">
+              Peso inicial
+              <input
+                type="number"
+                step="0.01"
+                [(ngModel)]="formData.pesoinicial"
+                (input)="onPesoChange()"
+                class="border rounded-lg px-3 py-2"
+                placeholder="0"
+              />
+            </label>
+            <label class="flex flex-col gap-1 text-sm text-gray-700">
+              °C de marinado
+              <input
+                type="number"
+                step="0.01"
+                [(ngModel)]="formData.ctemperaturademarinado"
+                class="border rounded-lg px-3 py-2 w-full"
+                placeholder="0.00"
+              />
+            </label>
+            <label class="flex flex-col gap-1 text-sm text-gray-700">
+              Peso final
+              <input
+                type="number"
+                step="0.01"
+                [(ngModel)]="formData.pesofinal"
+                (input)="onPesoChange()"
+                class="border rounded-lg px-3 py-2"
+                placeholder="0"
+              />
+            </label>
+          </div>
+        </div>
+
+        <!-- SECCIÓN: MÁQUINA -->
+        <div
+          class="bg-gray-50 border-2 border-violet-500 rounded-lg shadow-sm p-3 sm:p-4"
+        >
+          <h3
+            class="text-base sm:text-lg font-semibold text-gray-800 mb-3 flex items-center gap-2"
+          >
+            <svg
+              class="w-5 h-5 text-violet-600"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M10 2v4" />
+              <path d="M14 2v4" />
+              <rect x="4" y="6" width="16" height="14" rx="2" />
+            </svg>
+            <span class="border-l-4 border-violet-500 pl-2">Máquina</span>
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
+            <label class="flex flex-col gap-1 text-sm text-gray-700">
+              Avance
+              <input
+                type="number"
+                step="0.01"
+                [(ngModel)]="formData.avance"
+                class="border rounded-lg px-3 py-2"
+                placeholder="0.00"
+              />
+            </label>
+            <label class="flex flex-col gap-1 text-sm text-gray-700">
+              Presión
+              <input
+                type="number"
+                step="0.01"
+                [(ngModel)]="formData.presion"
+                class="border rounded-lg px-3 py-2"
+                placeholder="0.00"
+              />
+            </label>
+            <label class="flex flex-col gap-1 text-sm text-gray-700">
+              Porcentaje de inyección
+              <div class="relative">
+                <input
+                  type="number"
+                  step="0.01"
+                  [value]="formData.porcentajeinyeccion"
+                  class="border rounded-lg px-3 py-2 pr-10 w-full bg-gray-100 cursor-not-allowed"
+                  placeholder="0.00"
+                  readonly
+                />
+                <span
+                  class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-500"
+                  >%</span
+                >
+              </div>
+            </label>
+          </div>
+
+          <!-- Selector de Máquina (debajo de los campos de la sección) -->
+          <div class="mt-3">
+            <label class="text-sm text-gray-700">Maquina</label>
+            <div class="w-full">
+              <button
+                (click)="toggleEquipo()"
+                type="button"
+                class="w-full flex items-center justify-between px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm hover:border-blue-400 transition-all duration-200"
+              >
+                <span
+                  [ngClass]="{
+                    'text-gray-400': selectedEquipo === 'Selecciona un equipo',
+                    'text-gray-800': selectedEquipo !== 'Selecciona un equipo',
+                  }"
+                  >{{ selectedEquipo }}</span
+                >
+                <svg
+                  class="w-4 h-4 text-gray-600 transition-transform duration-300"
+                  [class.rotate-180]="isEquipoOpen"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M19 14l-7 7m0 0l-7-7m7 7V3"
+                  ></path>
+                </svg>
+              </button>
+              <div
+                *ngIf="isEquipoOpen"
+                class="w-full mt-1 bg-white border border-gray-300 rounded-lg shadow-lg overflow-hidden transition-all duration-200"
+                [class.max-h-0]="!isEquipoOpen"
+                [class.max-h-40]="isEquipoOpen"
+                [class.opacity-0]="!isEquipoOpen"
+                [class.opacity-100]="isEquipoOpen"
+              >
+                <div class="py-1">
+                  <button
+                    *ngFor="let equipo of equipos; let i = index"
+                    type="button"
+                    (click)="selectEquipo(equipo)"
+                    class="w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-150"
+                  >
+                    {{ equipo }}
+                  </button>
+                </div>
+              </div>
+            </div>
+            <!-- Campo de Enfriamiento debajo del selector de máquina -->
+            <div class="mt-4">
+              <label class="text-sm text-gray-700">Estado de frio</label>
+              <div class="w-full flex flex-col gap-2">
+                <div class="relative">
+                  <button
+                    (click)="toggleEnfriamiento()"
+                    type="button"
+                    class="w-full flex items-center justify-between px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm hover:border-blue-400 transition-all duration-200"
+                    [disabled]="enfriamientoLocked"
+                  >
+                    <span
+                      [ngClass]="{
+                        'text-gray-400': !formData.tipo,
+                        'text-gray-800': formData.tipo,
+                      }"
+                      >{{ formData.tipo || "Selecciona una opción" }}</span
+                    >
+                    <svg
+                      class="w-4 h-4 text-gray-600 transition-transform duration-300"
+                      [class.rotate-180]="isEnfriamientoOpen"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M19 14l-7 7m0 0l-7-7m7 7V3"
+                      ></path>
+                    </svg>
+                  </button>
+                  <div
+                    *ngIf="isEnfriamientoOpen"
+                    class="w-full mt-1 bg-white border border-gray-300 rounded-lg shadow-lg overflow-hidden transition-all duration-200"
+                    [class.max-h-0]="!isEnfriamientoOpen"
+                    [class.max-h-40]="isEnfriamientoOpen"
+                    [class.opacity-0]="!isEnfriamientoOpen"
+                    [class.opacity-100]="isEnfriamientoOpen"
+                  >
+                    <div class="py-1">
+                      <button
+                        type="button"
+                        (click)="selectEnfriamiento('Congelado')"
+                        class="w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-150"
+                      >
+                        Congelado
+                      </button>
+                      <button
+                        type="button"
+                        (click)="selectEnfriamiento('Refrigerado')"
+                        class="w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-150"
+                      >
+                        Refrigerado
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <button
+                  *ngIf="enfriamientoLocked"
+                  (click)="unlockEnfriamiento()"
+                  type="button"
+                  class="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 rounded-lg hover:from-blue-700 hover:to-indigo-700 shadow-md hover:shadow-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                >
+                  <i class="bx bx-refresh" style="font-size: 16px"></i>
+                  Cambiar estado de frio
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECCIÓN: ENFRIAMIENTO DE SALMUERA -->
+        <div
+          class="bg-gray-50 border-2 border-sky-500 rounded-lg shadow-sm p-3 sm:p-4"
+        >
+          <h3
+            class="text-base sm:text-lg font-semibold text-gray-800 mb-3 flex items-center gap-2"
+          >
+            <svg
+              class="w-5 h-5 text-sky-600"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="12" y1="2" x2="12" y2="6"></line>
+              <line x1="12" y1="18" x2="12" y2="22"></line>
+              <line x1="2" y1="12" x2="6" y2="12"></line>
+              <line x1="18" y1="12" x2="22" y2="12"></line>
+              <line x1="4.22" y1="4.22" x2="6.99" y2="6.99"></line>
+              <line x1="17.01" y1="17.01" x2="19.78" y2="19.78"></line>
+              <line x1="4.22" y1="19.78" x2="6.99" y2="17.01"></line>
+              <line x1="17.01" y1="6.99" x2="19.78" y2="4.22"></line>
+              <circle cx="12" cy="12" r="2"></circle>
+            </svg>
+            <span class="border-l-4 border-sky-500 pl-2"
+              >Enfriamiento de salmuera</span
+            >
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+            <label class="flex flex-col gap-1 text-sm text-gray-700">
+              °C tanque pulmón
+              <input
+                type="number"
+                step="0.01"
+                [(ngModel)]="formData.ctanquepulmon"
+                class="border rounded-lg px-3 py-2 w-full"
+                placeholder="0.00"
+              />
+            </label>
+          </div>
+        </div>
+
+        <!-- SECCIÓN: OBSERVACIONES -->
+        <div class="mb-2 sm:mb-3"></div>
+        <div
+          class="bg-gray-50 border-2 border-green-500 rounded-lg shadow-sm p-3 sm:p-4"
+        >
+          <h3
+            class="text-base sm:text-lg font-semibold text-gray-800 mb-3 flex items-center gap-2"
+          >
+            <svg
+              class="w-5 h-5 text-green-600"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M9 21h6"></path>
+              <path d="M10 22h4"></path>
+              <path
+                d="M12 2a7 7 0 0 0-7 7c0 3 2 5 3 6h8c1-1 3-3 3-6a7 7 0 0 0-7-7Z"
+              ></path>
+            </svg>
+            <span class="border-l-4 border-green-500 pl-2">Observaciones</span>
+          </h3>
+          <div class="grid grid-cols-1 gap-4">
+            <label class="flex flex-col gap-1 text-sm text-gray-700">
+              Descripción
+              <textarea
+                rows="3"
+                [(ngModel)]="formData.observaciones"
+                class="border rounded-lg px-3 py-2"
+                placeholder="Escribe observaciones"
+              ></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div
+        class="flex justify-end items-center gap-x-2 py-3 px-4 border-t border-gray-200"
+      >
+        <button
+          (click)="closeModal()"
+          class="py-2 px-3 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-gray-200 bg-white text-gray-800 shadow-sm hover:bg-gray-50 focus:outline-none focus:bg-gray-50"
+        >
+          Cerrar
+        </button>
+        <button
+          (click)="guardarInyectora()"
+          [disabled]="guardando || selectedEquipo === 'Selecciona un equipo'"
+          class="py-2 px-3 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-transparent bg-blue-600 text-white hover:bg-blue-700 focus:outline-none focus:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          <span *ngIf="!guardando">Guardar</span>
+          <span *ngIf="guardando">Guardando...</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DEFECTOS-CANALES CON ANIMACIÓN FADE -->
+<div
+  *ngIf="isDefectosModalOpen"
+  class="size-full fixed top-0 left-0 z-[80] flex items-center justify-center overflow-x-hidden overflow-y-auto"
+  role="dialog"
+  tabindex="-1"
+>
+  <!-- Fondo oscurecido -->
+  <div
+    (click)="closeDefectosModal()"
+    class="fixed inset-0 bg-blue-600 transition-opacity duration-500"
+    [class.opacity-0]="!showDefectosAnimation"
+    [class.opacity-90]="showDefectosAnimation"
+  ></div>
+
+  <!-- Contenedor del modal -->
+  <div
+    class="relative w-full max-w-lg sm:max-w-2xl m-3 sm:m-6 transition-all duration-500"
+    [class.opacity-0]="!showDefectosAnimation"
+    [class.scale-95]="!showDefectosAnimation"
+    [class.opacity-100]="showDefectosAnimation"
+    [class.scale-100]="showDefectosAnimation"
+  >
+    <div
+      class="flex flex-col bg-white border-3 border-blue-600 shadow-lg rounded-xl"
+      (click)="$event.stopPropagation()"
+    >
+      <div
+        class="flex justify-between items-center py-3 px-3 sm:px-4 border-b border-gray-200"
+      >
+        <h3 class="text-lg sm:text-xl font-bold text-gray-800">
+          Defectos canales
+        </h3>
+        <button
+          (click)="closeDefectosModal()"
+          class="size-8 inline-flex justify-center items-center gap-x-2 rounded-full border border-transparent bg-gray-100 text-gray-800 hover:bg-gray-200 focus:outline-none focus:bg-gray-200"
+          aria-label="Close"
+        >
+          <span class="sr-only">Close</span>
+          <svg
+            class="shrink-0 size-4"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div
+        class="p-3 sm:p-5 overflow-y-auto max-h-[65vh] sm:max-h-[70vh] space-y-5"
+      >
+        <!-- SECCIÓN: SELECCIONAR GRANJA -->
+        <div
+          class="bg-gray-50 border-2 border-slate-500 rounded-lg shadow-sm p-3 sm:p-4"
+        >
+          <h3
+            class="text-base sm:text-lg font-semibold text-gray-800 mb-3 flex items-center gap-2"
+          >
+            <svg
+              class="w-5 h-5 text-slate-600"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span class="border-l-4 border-slate-500 pl-2"
+              >Seleccione la granja</span
+            >
+          </h3>
+          <div>
+            <div class="relative">
+              <input
+                type="text"
+                [(ngModel)]="filtroGranja"
+                (focus)="openGranjaDropdown()"
+                (input)="openGranjaDropdown()"
+                [placeholder]="
+                  selectedGranja === 'Selecciona una granja'
+                    ? 'Buscar o seleccionar granja...'
+                    : selectedGranja
+                "
+                [disabled]="granjaLocked"
+                class="w-full px-4 py-3 bg-white border rounded-lg font-medium text-gray-700 hover:border-slate-400 focus:outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200 transition shadow-sm disabled:bg-gray-100 disabled:text-gray-500"
+              />
+              <svg
+                class="absolute right-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none transition-transform"
+                [class.rotate-180]="isGranjaDropdownOpen"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+
+            <!-- Dropdown menu -->
+            <div
+              *ngIf="
+                !granjaLocked &&
+                isGranjaDropdownOpen &&
+                granjasFiltradas.length > 0
+              "
+              class="mt-2 bg-white border border-gray-200 rounded-lg shadow-xl max-h-60 overflow-y-auto"
+            >
+              <button
+                *ngFor="let granja of granjasFiltradas"
+                (click)="selectGranja(granja)"
+                class="w-full text-left px-4 py-3 hover:bg-slate-50 text-gray-700 font-medium border-b last:border-b-0"
+              >
+                {{ granja.text }}
+              </button>
+            </div>
+            <div
+              *ngIf="
+                !granjaLocked &&
+                isGranjaDropdownOpen &&
+                granjasFiltradas.length === 0
+              "
+              class="mt-2 bg-white border border-gray-200 rounded-lg shadow-xl"
+            >
+              <div class="px-4 py-3 text-center text-gray-500 text-sm">
+                No se encontraron granjas
+              </div>
+            </div>
+            
+            <!-- Mensaje de granja bloqueada -->
+            <div
+              *ngIf="
+                selectedGranja !== 'Selecciona una granja' && !canalLimitReached
+              "
+              class="mt-2 text-sm text-gray-600 bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-lg px-4 py-3 shadow-sm"
+            >
+              <div
+                class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+              >
+                <span class="flex items-center gap-2">
+                  <i
+                    class="bx bx-lock-alt text-blue-600"
+                    style="font-size: 18px"
+                  ></i>
+                  <span class="text-gray-700"
+                    >Granja bloqueada durante 12 horas desde la selección:
+                    <strong class="text-blue-700">{{
+                      selectedGranja
+                    }}</strong></span
+                  >
+                </span>
+                <button
+                  (click)="overrideGranjaLock()"
+                  class="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 rounded-lg hover:from-blue-700 hover:to-indigo-700 shadow-md hover:shadow-lg transition-all duration-200 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed whitespace-nowrap"
+                >
+                  <i class="bx bx-refresh" style="font-size: 16px"></i>
+                  Cambiar granja
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECCIÓN: TIPO DE DEFECTO -->
+        <div
+          *ngIf="selectedGranja !== 'Selecciona una granja'"
+          class="bg-gray-50 border-2 border-blue-500 rounded-lg shadow-sm p-3 sm:p-4"
+        >
+          <h3
+            class="text-base sm:text-lg font-semibold text-gray-800 mb-3 flex items-center gap-2"
+          >
+            <i
+              class="bx bx-list-ul"
+              style="color: #2563eb; font-size: 20px"
+            ></i>
+            <span class="border-l-4 border-blue-500 pl-2">Tipo de defecto</span>
+          </h3>
+          <div class="relative">
+            <button
+              (click)="toggleDefectoDropdown()"
+              class="w-full px-4 py-3 bg-white border rounded-lg text-left font-medium text-gray-700 hover:border-blue-400 focus:outline-none focus:border-blue-500 transition flex justify-between items-center shadow-sm"
+            >
+              <span
+                [class.text-gray-400]="
+                  selectedDefecto === 'Selecciona un defecto'
+                "
+                >{{ selectedDefecto }}</span
+              >
+              <svg
+                class="w-5 h-5 text-gray-400 transition-transform"
+                [class.rotate-180]="isDefectosDropdownOpen"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <!-- Dropdown menu -->
+            <div
+              *ngIf="isDefectosDropdownOpen"
+              class="mt-2 bg-white border border-gray-200 rounded-lg shadow-xl"
+            >
+              <button
+                *ngFor="let defecto of defectos"
+                (click)="selectDefecto(defecto)"
+                class="w-full px-4 py-3 text-left hover:bg-blue-50 text-gray-700 font-medium transition first:rounded-t-lg last:rounded-b-lg border-b last:border-b-0 border-gray-100"
+                [class.bg-blue-50]="selectedDefecto === defecto"
+                [class.text-blue-700]="selectedDefecto === defecto"
+              >
+                {{ defecto }}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECCIÓN: DEFECTO ESPECÍFICO DE GRANJA -->
+        <div
+          *ngIf="selectedDefecto === 'Defecto de granja'"
+          class="bg-gray-50 border-2 border-indigo-500 rounded-lg shadow-sm p-3 sm:p-4"
+        >
+          <h3
+            class="text-base sm:text-lg font-semibold text-gray-800 mb-3 flex items-center gap-2"
+          >
+            <i class="bx bxs-virus" style="color: #6366f1; font-size: 21px"></i>
+            <span class="border-l-4 border-indigo-500 pl-2"
+              >Defecto de granja</span
+            >
+          </h3>
+          <div class="relative">
+            <button
+              (click)="toggleDefectoGranjaDropdown()"
+              class="w-full px-4 py-3 bg-white border rounded-lg text-left font-medium text-gray-700 hover:border-indigo-400 focus:outline-none focus:border-indigo-500 transition flex justify-between items-center shadow-sm"
+            >
+              <span [class.text-gray-400]="!selectedDefectoGranja">{{
+                selectedDefectoGranja?.descripcion ||
+                  "Selecciona un defecto de granja"
+              }}</span>
+              <svg
+                class="w-5 h-5 text-gray-400 transition-transform"
+                [class.rotate-180]="isDefectoGranjaDropdownOpen"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <!-- Dropdown menu defectos de granja -->
+            <div
+              *ngIf="isDefectoGranjaDropdownOpen"
+              class="mt-2 bg-white border border-gray-200 rounded-lg shadow-xl max-h-72 overflow-y-auto"
+            >
+              <button
+                *ngFor="let defecto of defectosGranja"
+                (click)="selectDefectoGranja(defecto)"
+                class="w-full px-4 py-3 text-sm text-left hover:bg-indigo-50 text-gray-700 font-medium transition first:rounded-t-lg last:rounded-b-lg border-b last:border-b-0 border-gray-100"
+                [class.bg-indigo-50]="
+                  selectedDefectoGranja?._id === defecto._id
+                "
+                [class.text-indigo-700]="
+                  selectedDefectoGranja?._id === defecto._id
+                "
+              >
+                {{ defecto.descripcion }}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECCIÓN: DEFECTO ESPECÍFICO DE PROCESO -->
+        <div
+          *ngIf="selectedDefecto === 'Defecto de proceso'"
+          class="bg-gray-50 border-2 border-violet-500 rounded-lg shadow-sm p-3 sm:p-4"
+        >
+          <h3
+            class="text-base sm:text-lg font-semibold text-gray-800 mb-3 flex items-center gap-2"
+          >
+            <i class="bx bx-cog w-5 h-5 text-violet-600 text-[20px]"></i>
+            <span class="border-l-4 border-violet-500 pl-2"
+              >Defecto de proceso</span
+            >
+          </h3>
+          <div class="relative">
+            <button
+              (click)="toggleDefectoProcesoDropdown()"
+              class="w-full px-4 py-3 bg-white border rounded-lg text-left font-medium text-gray-700 hover:border-violet-400 focus:outline-none focus:border-violet-500 transition flex justify-between items-center shadow-sm"
+            >
+              <span [class.text-gray-400]="!selectedDefectoProceso">{{
+                selectedDefectoProceso?.descripcion ||
+                  "Selecciona un defecto de proceso"
+              }}</span>
+              <svg
+                class="w-5 h-5 text-gray-400 transition-transform"
+                [class.rotate-180]="isDefectoProcesoDropdownOpen"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <!-- Dropdown menu defectos de proceso -->
+            <div
+              *ngIf="isDefectoProcesoDropdownOpen"
+              class="mt-2 bg-white border border-gray-200 rounded-lg shadow-xl max-h-72 overflow-y-auto"
+            >
+              <button
+                *ngFor="let defecto of defectosProceso"
+                (click)="selectDefectoProceso(defecto)"
+                class="w-full px-4 py-3 text-sm text-left hover:bg-violet-50 text-gray-700 font-medium transition first:rounded-t-lg last:rounded-b-lg border-b last:border-b-0 border-gray-100"
+                [class.bg-violet-50]="
+                  selectedDefectoProceso?._id === defecto._id
+                "
+                [class.text-violet-700]="
+                  selectedDefectoProceso?._id === defecto._id
+                "
+              >
+                {{ defecto.descripcion }}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECCIÓN: NÚMERO DE CANAL -->
+        <div
+          #canalSection
+          *ngIf="
+            selectedDefecto !== 'Selecciona un defecto' &&
+            (selectedDefecto === 'Sin defectos' ||
+              selectedDefectoGranja ||
+              selectedDefectoProceso)
+          "
+          class="bg-gray-50 border-2 border-cyan-500 rounded-lg shadow-sm p-3 sm:p-4"
+        >
+          <h3
+            class="text-base sm:text-lg font-semibold text-gray-800 mb-3 flex items-center gap-2"
+          >
+            <svg
+              class="w-5 h-5 text-cyan-600"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 3h7v7H3z" />
+              <path d="M14 3h7v7h-7z" />
+              <path d="M14 14h7v7h-7z" />
+              <path d="M3 14h7v7H3z" />
+            </svg>
+            <span class="border-l-4 border-cyan-500 pl-2">Canal</span>
+          </h3>
+          <div class="relative">
+            <input
+              type="number"
+              [(ngModel)]="numeroCanal"
+              placeholder="Asignado automáticamente"
+              readonly
+              class="w-full px-4 py-3 bg-white border rounded-lg font-medium text-gray-700 hover:border-cyan-400 focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200 transition shadow-sm"
+              min="1"
+            />
+            <p class="text-xs text-gray-500 mt-2">
+              Asignación automática de canal (máximo 30 registros cada 12
+              horas). Registros usados: {{ canalCounter }}.
+            </p>
+            <p *ngIf="canalLimitReached" class="text-sm text-red-600 mt-1">
+              Límite de 30 canales alcanzado, espera a que termine la ventana de
+              12 horas.
+            </p>
+          </div>
+        </div>
+
+        <!-- SECCIÓN: RESUMEN -->
+        <div
+          #resumenSection
+          *ngIf="
+            selectedDefecto !== 'Selecciona un defecto' &&
+            (selectedDefecto === 'Sin defectos' ||
+              selectedDefectoGranja ||
+              selectedDefectoProceso) &&
+            numeroCanal
+          "
+          class="bg-gray-50 border-2 border-green-500 rounded-lg shadow-sm p-3 sm:p-4"
+        >
+          <h3
+            class="text-base sm:text-lg font-semibold text-gray-800 mb-3 flex items-center gap-2"
+          >
+            <svg
+              class="w-5 h-5 text-green-600"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <span class="border-l-4 border-green-500 pl-2"
+              >Resumen de selección</span
+            >
+          </h3>
+          <div class="space-y-0 text-sm">
+            <div class="flex items-center gap-2 py-2 border-t border-gray-300">
+              <span class="font-semibold text-gray-700">Granja:</span>
+              <span class="text-gray-700">{{ selectedGranja }}</span>
+            </div>
+            <div class="flex items-center gap-2 py-2 border-t border-gray-300">
+              <span class="font-semibold text-gray-700">Tipo:</span>
+              <span class="text-gray-700">{{ selectedDefecto }}</span>
+            </div>
+            <div
+              *ngIf="selectedDefectoGranja"
+              class="flex items-center gap-2 py-2 border-t border-gray-300"
+            >
+              <span class="font-semibold text-gray-700">Detalle:</span>
+              <span class="text-gray-700">{{
+                selectedDefectoGranja.descripcion
+              }}</span>
+            </div>
+            <div
+              *ngIf="selectedDefectoProceso"
+              class="flex items-center gap-2 py-2 border-t border-gray-300"
+            >
+              <span class="font-semibold text-gray-700">Detalle:</span>
+              <span class="text-gray-700">{{
+                selectedDefectoProceso.descripcion
+              }}</span>
+            </div>
+            <div class="flex items-center gap-2 py-2 border-t border-gray-300">
+              <span class="font-semibold text-gray-700">Canal:</span>
+              <span class="text-gray-700">{{ numeroCanal }}</span>
+            </div>
+            <div class="flex items-center gap-2 py-2 border-t border-gray-300">
+              <span class="font-semibold text-gray-700">Total:</span>
+              <span class="text-gray-700 font-bold">
+                <span *ngIf="selectedDefecto === 'Sin defectos'">A</span>
+                <span
+                  *ngIf="
+                    selectedDefecto === 'Defecto de granja' &&
+                    selectedDefectoGranja
+                  "
+                  >B Granja</span
+                >
+                <span
+                  *ngIf="
+                    selectedDefecto === 'Defecto de proceso' &&
+                    selectedDefectoProceso
+                  "
+                  >B Proceso</span
+                >
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="flex justify-end items-center gap-x-2 py-3 px-4 border-t border-gray-200"
+      >
+        <button
+          (click)="closeDefectosModal()"
+          class="py-2 px-3 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-gray-200 bg-white text-gray-800 shadow-sm hover:bg-gray-50 focus:outline-none focus:bg-gray-50"
+        >
+          Cerrar
+        </button>
+        <button
+          type="button"
+          (click)="guardarDefectosCanales()"
+          [disabled]="
+            selectedDefecto === 'Selecciona un defecto' ||
+            (selectedDefecto === 'Defecto de granja' &&
+              !selectedDefectoGranja) ||
+            (selectedDefecto === 'Defecto de proceso' &&
+              !selectedDefectoProceso) ||
+            !numeroCanal ||
+            canalLimitReached
+          "
+          class="py-2 px-3 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-transparent bg-blue-600 text-white hover:bg-blue-700 focus:outline-none focus:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          Guardar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CONTROL DE HIDRATACIÓN CON ANIMACIÓN FADE -->
+<div
+  *ngIf="isHidratacionModalOpen"
+  class="size-full fixed top-0 left-0 z-[80] flex items-center justify-center overflow-x-hidden overflow-y-auto"
+  role="dialog"
+  tabindex="-1"
+>
+  <!-- Fondo oscurecido -->
+  <div
+    (click)="closeHidratacionModal()"
+    class="fixed inset-0 bg-blue-600 transition-opacity duration-500"
+    [class.opacity-0]="!showHidratacionAnimation"
+    [class.opacity-90]="showHidratacionAnimation"
+  ></div>
+
+  <!-- Contenedor del modal -->
+  <div
+    class="relative w-full m-3 sm:m-6 transition-all duration-500"
+    [class.max-w-lg]="detallesFicho.length === 0"
+    [class.sm:max-w-2xl]="detallesFicho.length === 0"
+    [class.max-w-7xl]="detallesFicho.length > 0"
+    [class.h-[90vh]]="detallesFicho.length > 0"
+    [class.h-auto]="detallesFicho.length === 0"
+    [class.opacity-0]="!showHidratacionAnimation"
+    [class.scale-95]="!showHidratacionAnimation"
+    [class.opacity-100]="showHidratacionAnimation"
+    [class.scale-100]="showHidratacionAnimation"
+  >
+    <div
+      class="flex flex-col bg-white border-3 border-blue-600 shadow-lg rounded-xl"
+      [class.h-full]="detallesFicho.length > 0"
+      [class.h-auto]="detallesFicho.length === 0"
+      (click)="$event.stopPropagation()"
+    >
+      <div
+        class="flex justify-between items-center py-3 px-3 sm:px-4 border-b border-gray-200"
+      >
+        <h3 class="text-lg sm:text-xl font-bold text-gray-800">
+          Control de hidratación
+        </h3>
+        <button
+          (click)="closeHidratacionModal()"
+          class="size-8 inline-flex justify-center items-center gap-x-2 rounded-full border border-transparent bg-gray-100 text-gray-800 hover:bg-gray-200 focus:outline-none focus:bg-gray-200"
+          aria-label="Close"
+        >
+          <span class="sr-only">Close</span>
+          <svg
+            class="shrink-0 size-4"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div
+        [class.flex-1]="detallesFicho.length > 0"
+        [class.flex-none]="detallesFicho.length === 0"
+        [class.overflow-y-auto]="detallesFicho.length > 0"
+        [class.overflow-visible]="detallesFicho.length === 0"
+        [style.max-height]="detallesFicho.length > 0 ? 'calc(90vh - 135px)' : 'auto'"
+        class="p-3 sm:p-5 space-y-5"
+      >
+        <!-- MENSAJE DE VALIDACIÓN EN PROGRESO -->
+        <div *ngIf="hidratacion_validating" class="bg-blue-50 border-2 border-blue-300 rounded-lg p-4 flex items-center gap-3">
+          <div class="animate-spin">
+            <svg class="w-5 h-5 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+          </div>
+          <span class="text-sm text-blue-700 font-medium">Validando registro del día...</span>
+        </div>
+
+        <!-- CONTENIDO DEL FORMULARIO (solo visible si NO hay registro del día) -->
+        <div *ngIf="!hidratacion_registroHoy">
+        <!-- SECCION: SELECCIONAR GRANJA -->
+        <div
+          class="bg-gray-50 border-2 border-indigo-500 rounded-lg shadow-sm p-3 sm:p-4"
+        >
+          <h3
+            class="text-base sm:text-lg font-semibold text-gray-800 mb-3 flex items-center gap-2"
+          >
+            <svg
+              class="w-5 h-5 text-indigo-600"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path d="M7 10h10v2H7zm0 4h7v2H7z"></path>
+              <path d="M19 3h-2c0-.55-.45-1-1-1H8c-.55 0-1 .45-1 1H5c-1.1 0-2 .9-2 2v15c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2m0 17H5V5h2v2h10V5h2z"></path>
+            </svg>
+            <span class="border-l-4 border-indigo-500 pl-2"
+              >Informacion general</span
+            >
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Columna 1: Granja -->
+            <div>
+              <label class="text-sm font-semibold text-gray-600 mb-2 block">
+                Seleccione la granja
+              </label>
+              <div class="relative">
+                <input
+                  type="text"
+                  [(ngModel)]="hidratacion_filtroGranja"
+                  (focus)="hidratacion_openGranjaDropdown()"
+                  (input)="hidratacion_openGranjaDropdown()"
+                  [placeholder]="
+                    hidratacion_selectedGranja === 'Selecciona una granja'
+                      ? 'Buscar o seleccionar granja...'
+                      : hidratacion_selectedGranja
+                  "
+                  [disabled]="false"
+                  class="w-full px-4 py-3 bg-white border rounded-lg font-medium text-gray-700 hover:border-indigo-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition shadow-sm disabled:bg-gray-100 disabled:text-gray-500"
+                />
+                <svg
+                  class="absolute right-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none transition-transform"
+                  [class.rotate-180]="hidratacion_isGranjaDropdownOpen"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+
+              <!-- Dropdown menu -->
+              <div
+                *ngIf="
+                  hidratacion_isGranjaDropdownOpen &&
+                  hidratacion_granjasFiltradas.length > 0
+                "
+                class="mt-2 bg-white border border-gray-200 rounded-lg shadow-xl max-h-60 overflow-y-auto"
+              >
+                <button
+                  *ngFor="let granja of hidratacion_granjasFiltradas"
+                  (click)="hidratacion_selectGranja(granja)"
+                  class="w-full text-left px-4 py-3 hover:bg-slate-50 text-gray-700 font-medium border-b last:border-b-0"
+                >
+                  {{ granja.text }}
+                </button>
+              </div>
+              <div
+                *ngIf="
+                  hidratacion_isGranjaDropdownOpen &&
+                  hidratacion_granjasFiltradas.length === 0
+                "
+                class="mt-2 bg-white border border-gray-200 rounded-lg shadow-xl"
+              >
+                <div class="px-4 py-3 text-center text-gray-500 text-sm">
+                  No se encontraron granjas
+                </div>
+              </div>
+              
+              <!-- Mensaje de granja bloqueada -->
+            </div>
+
+            <!-- Columna 2: Viaje -->
+            <div>
+              <label class="text-sm font-semibold text-gray-600 mb-2 block">
+                Viaje
+              </label>
+              <input
+                type="number"
+                [(ngModel)]="hidratacion_viaje"
+                min="1"
+                step="1"
+                placeholder="Ingrese el número"
+                [value]="hidratacion_viaje || ''"
+                class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg font-medium text-gray-700 placeholder-gray-400 hover:border-indigo-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition shadow-sm"
+              />
+            </div>
+          </div>
+        </div>
+        <!-- SECCION: INFORMACION DEL AVE -->
+        <div class="mb-4 sm:mb-5"></div>
+        <div
+          class="bg-gray-50 border-2 border-[oklch(71.5%_0.143_215.221)] rounded-lg shadow-sm p-3 sm:p-4"
+        >
+          <h3
+            class="text-base sm:text-lg font-semibold text-gray-800 mb-3 flex items-center gap-2"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+              class="text-[oklch(71.5%_0.143_215.221)]"
+            >
+              <path
+                d="M21 9h-9V6c0-2.21-1.79-4-4-4S4 3.79 4 6v.18C2.84 6.59 2 7.69 2 9h2v2c0 3.52 2.04 6.57 5 8.05V22h2v-2.23c.64.15 1.31.23 2 .23v2h2v-2.23c3.81-.87 6.7-4.16 6.97-8.16.02-.2.03-.41.03-.61v-1c0-.55-.45-1-1-1m-1 2c0 2.21-1.79 4-4 4s-4-1.79-4-4zM6 11V6c0-1.1.9-2 2-2s2 .9 2 2v5c0 3.31 2.69 6 6 6 .22 0 .43-.01.65-.04A6.97 6.97 0 0 1 13 18c-3.86 0-7-3.14-7-7"
+              ></path>
+              <path d="M8 6a1 1 0 1 0 0 2 1 1 0 1 0 0-2"></path>
+            </svg>
+            <span class="border-l-4 border-[oklch(71.5%_0.143_215.221)] pl-2"
+              >Informacion del ave</span
+            >
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+            <div class="flex flex-col gap-1 text-sm text-gray-700">
+              Sexo
+              <div class="flex gap-3">
+                <button
+                  type="button"
+                  (click)="hidratacion_setSexo('Macho')"
+                  class="flex-1 inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg border-2 font-semibold transition-all duration-300 ease-out shadow-sm active:scale-95"
+                  [ngClass]="
+                    hidratacion_sexo === 'Macho'
+                      ? 'bg-gradient-to-br from-blue-500 to-blue-700 text-white border-blue-700 shadow-md shadow-blue-500/40'
+                      : 'bg-white text-gray-600 border-gray-300'
+                  "
+                >
+                  <i
+                    class="bx bx-male text-lg transition-transform duration-300"
+                    [ngClass]="hidratacion_sexo === 'Macho' ? 'scale-110' : ''"
+                  ></i>
+                  Macho
+                </button>
+                <button
+                  type="button"
+                  (click)="hidratacion_setSexo('Hembra')"
+                  class="flex-1 inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg border-2 font-semibold transition-all duration-300 ease-out shadow-sm active:scale-95"
+                  [ngClass]="
+                    hidratacion_sexo === 'Hembra'
+                      ? 'bg-gradient-to-br from-fuchsia-500 to-fuchsia-700 text-white border-fuchsia-700 shadow-md shadow-fuchsia-500/40'
+                      : 'bg-white text-gray-600 border-gray-300'
+                  "
+                >
+                  <i
+                    class="bx bx-female text-lg transition-transform duration-300"
+                    [ngClass]="hidratacion_sexo === 'Hembra' ? 'scale-110' : ''"
+                  ></i>
+                  Hembra
+                </button>
+              </div>
+            </div>
+            <label class="flex flex-col gap-1 text-sm text-gray-700">
+              Edad
+              <input
+                type="number"
+                min="1"
+                max="99"
+                [(ngModel)]="hidratacion_edad"
+                (input)="onAgeInput($event)"
+                class="w-full px-4 py-3 bg-white border rounded-lg font-medium text-gray-700 hover:border-[oklch(71.5%_0.143_215.221)] focus:outline-none focus:border-[oklch(71.5%_0.143_215.221)] focus:ring-2 focus:ring-[oklch(71.5%_0.143_215.221)/0.2] transition shadow-sm"
+                placeholder="Ingrese la edad"
+              />
+            </label>
+          </div>
+        </div>
+        </div>
+        <!-- FIN DEL CONTENIDO DEL FORMULARIO -->
+        
+        <!-- TABLA DE REGISTROS DEL DÍA -->
+        <div class="px-4 py-3 border-gray-200 flex justify-center" *ngIf="hidratacion_registroHoy">
+          <div class="border-2 border-gray-300 rounded-lg overflow-hidden max-w-2xl w-full">
+            <div class="bg-white">
+                <!-- Encabezado con título -->
+                <div class="px-4 py-2 text-center bg-gray-50 border-b border-gray-300">
+                  <span class="text-sm font-bold text-gray-800 inline-flex items-center gap-2">
+                    <svg class="w-4 h-4 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/>
+                    </svg>
+                    Registro del día
+                  </span>
+                </div>
+
+                <!-- Primera fila: Fecha, Granja, Viaje -->
+                <div class="grid grid-cols-3 divide-x divide-gray-300 border-b border-gray-300 text-center">
+                  <div class="px-4 py-2 flex flex-col items-center">
+                    <p class="text-xs font-semibold text-gray-600 mb-1">FECHA:</p>
+                    <p class="text-sm font-medium text-gray-900">{{ hidratacion_registroHoy.created_at | date:'dd/MM/yy' }}</p>
+                  </div>
+                  <div class="px-4 py-2 flex flex-col items-center">
+                    <p class="text-xs font-semibold text-gray-600 mb-1">GRANJA:</p>
+                    <p class="text-sm font-medium text-gray-900">{{ hidratacion_registroHoy.granja }}</p>
+                  </div>
+                  <div class="px-4 py-2 flex flex-col items-center">
+                    <p class="text-xs font-semibold text-gray-600 mb-1">VIAJE:</p>
+                    <p class="text-sm font-medium text-gray-900">{{ hidratacion_registroHoy.viaje }}</p>
+                  </div>
+                </div>
+
+                <!-- Segunda fila: Sexo, Nº Pollos, Edad -->
+                <div class="grid grid-cols-3 divide-x divide-gray-300 border-b border-gray-300 text-center">
+                  <div class="px-4 py-2 flex flex-col items-center">
+                    <p class="text-xs font-semibold text-gray-600 mb-1">SEXO:</p>
+                    <span class="inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-semibold justify-center w-fit"
+                          [ngClass]="hidratacion_registroHoy.sexo === 'Macho' ? 'bg-blue-100 text-blue-800' : 'bg-pink-100 text-pink-800'">
+                      <i [class]="hidratacion_registroHoy.sexo === 'Macho' ? 'bx bx-male' : 'bx bx-female'"></i>
+                      <span class="sm:hidden">{{ hidratacion_registroHoy.sexo === 'Macho' ? 'M' : 'H' }}</span>
+                      <span class="hidden sm:inline">{{ hidratacion_registroHoy.sexo }}</span>
+                    </span>
+                  </div>
+                  <div class="px-4 py-2 flex flex-col items-center">
+                    <p class="text-xs font-semibold text-gray-600 mb-1">EDAD:</p>
+                    <p class="text-sm font-medium text-gray-900">{{ hidratacion_registroHoy.edad }} días</p>
+                  </div>
+                  <div class="px-4 py-2 flex items-center justify-center">
+                    <i class="bx bx-bird-alt text-3xl transition-colors"
+                       [ngClass]="hidratacion_registroHoy.sexo === 'Macho' ? 'text-blue-600' : 'text-pink-600'">
+                    </i>
+                  </div>
+                </div>
+
+                <!-- Hora de registro y usuario -->
+                <div class="px-4 py-2 bg-white border-t border-gray-300 flex justify-between items-center">
+                  <p class="text-xs text-gray-500 font-semibold">
+                    Hecho por: <span class="font-semibold">{{ hidratacion_registroHoy.usuario_id?.nombre || 'Usuario' }}</span>
+                  </p>
+                  <p class="text-xs text-gray-500 font-semibold">
+                    Hora de registro: {{ hidratacion_registroHoy.created_at | date:'hh:mm a' }}
+                  </p>
+                </div>
+            </div>
+            <!-- BOTÓN DETALLE DE FICHO (pegado a la tabla) -->
+            <div class="border-t border-gray-300 py-0 flex justify-center bg-white rounded-b-lg" *ngIf="!mostrarDetalleFicho">
+              <button
+                type="button"
+                class="py-3 px-6 inline-flex items-center gap-x-2 text-sm font-medium rounded-b-lg border border-transparent bg-blue-600 text-white hover:bg-blue-700 focus:outline-none focus:bg-blue-700 transition w-full justify-center"
+                (click)="mostrarCardDetalleFicho()"
+              >
+                Agregar detalle de ficho
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- FIN TABLA DE REGISTROS -->
+        
+        <!-- LÍNEA DIVISORA -->
+        <div class="px-4 py-1" *ngIf="mostrarDetalleFicho">
+          <hr class="border-t-2 border-gray-400" />
+        </div>
+        
+        <!-- CARD DETALLE DE FICHO -->
+        <div class="px-4 py-2 flex justify-center" *ngIf="mostrarDetalleFicho">
+          <div class="w-full max-w-2xl bg-gray-50 border-2 border-blue-500 rounded-lg shadow-sm p-3 sm:p-4">
+            <h3 class="text-base sm:text-lg font-semibold text-gray-800 mb-3 flex items-center gap-2">
+              <svg class="w-5 h-5 text-blue-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 8v4l3 3" />
+              </svg>
+              <span class="border-l-4 border-blue-500 pl-2">Detalle de ficho</span>
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+              <label class="flex flex-col gap-1 text-sm text-gray-700">
+                Número de ficho
+                <input type="text" [(ngModel)]="numeroFicho" class="border rounded-lg px-3 py-2 w-full" placeholder="Ingrese el numero de ficho" />
+              </label>
+              <label class="flex flex-col gap-1 text-sm text-gray-700">
+                Peso inicial (gr)
+                <input type="number" min="0" step="0.01" [(ngModel)]="pesoInicial" class="border rounded-lg px-3 py-2 w-full" placeholder="0.00" />
+              </label>
+            </div>
+            <!-- Botón Guardar Detalle de Ficho (pegado al card) -->
+            <button
+              *ngIf="hidratacion_registroHoy"
+              type="button"
+              (click)="guardarDetalleFicho()"
+              [disabled]="!numeroFicho || !numeroFicho.trim() || pesoInicial === null || pesoInicial === undefined || guardandoDetalleFicho"
+              title="Guardar detalle de ficho"
+              class="mt-3 w-full py-2.5 inline-flex items-center justify-center gap-x-2 text-sm font-medium rounded-lg border border-transparent bg-blue-600 text-white hover:bg-blue-700 focus:outline-none focus:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Guardar
+            </button>
+          </div>
+        </div>
+        
+        <!-- TABLA DE DETALLES DE FICHO CON NUEVO DISEÑO -->
+        <div class="px-4 py-3" *ngIf="detallesFicho.length > 0">
+          <div class="border border-slate-200 rounded-xl overflow-x-auto bg-white">
+            <!-- Encabezado de tabla sticky -->
+            <table class="w-full text-center border-collapse min-w-[900px]">
+              <thead class="sticky top-0 z-10 bg-slate-100 shadow-sm">
+                <tr>
+                  <th class="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-600 border-b border-slate-200">Orden</th>
+                  <th class="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-600 border-b border-slate-200">Nº Ficho</th>
+                  <th class="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-600 border-b border-slate-200">Hora Entrada</th>
+                  <th class="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-600 border-b border-slate-200">Hora Salida</th>
+                  <th class="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-600 border-b border-slate-200">Dif. Hora</th>
+                  <th class="px-4 py-3 text-[11px] font-bold tracking-wider text-slate-600 border-b border-slate-200">PESO INICIAL (gr)</th>
+                  <th class="px-4 py-3 text-[11px] font-bold tracking-wider text-slate-600 border-b border-slate-200">PESO FINAL (gr)</th>
+                  <th class="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-600 border-b border-slate-200">Dif. Peso</th>
+                  <th class="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-600 border-b border-slate-200">Hidratación</th>
+                  <th class="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-600 border-b border-slate-200 text-center">Acciones</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr *ngFor="let detalle of detallesFicho; let even = even" [class]="even ? 'bg-white' : 'bg-slate-50'" class="hover:bg-blue-50/50 transition-colors">
+                  <td class="px-4 py-3 text-sm font-medium text-slate-900">{{ detalle.orden < 10 ? '0' + detalle.orden : detalle.orden }}</td>
+                  <td class="px-4 py-3 text-sm text-slate-600">{{ detalle.numero_ficho }}</td>
+                  <td class="px-4 py-3 text-sm text-slate-600">{{ detalle.hora_entrada ? (detalle.hora_entrada | date:'HH:mm:ss') : '-' }}</td>
+                  <td class="px-4 py-3 text-sm text-slate-600">{{ detalle.hora_salida ? (detalle.hora_salida | date:'HH:mm:ss') : '-' }}</td>
+                  <td class="px-4 py-3 text-sm text-slate-600"
+                      [ngStyle]="obtenerEstiloAdvertencia(detalle.tiempo_escurrido)">
+                    {{ detalle.tiempo_escurrido || '-' }}
+                  </td>
+                  <td class="px-4 py-3 text-sm text-slate-600 font-mono">{{ detalle.peso_inicial }} <span class="text-xs text-slate-500">gr</span></td>
+                  <td class="px-4 py-3 text-sm text-slate-600 font-mono">{{ detalle.peso_final ? detalle.peso_final + ' ' : '' }}<span class="text-xs text-slate-500">gr</span></td>
+                  <td class="px-4 py-3 text-sm text-blue-600 font-semibold">
+                    <ng-container *ngIf="detalle.peso_final && detalle.peso_inicial">
+                      {{ (+detalle.peso_final - +detalle.peso_inicial > 0 ? '+' : '') + (+detalle.peso_final - +detalle.peso_inicial) }}<span class="text-xs text-blue-600 align-middle"> gr</span>
+                    </ng-container>
+                  </td>
+                  <td class="px-4 py-3 text-sm font-mono">
+                    {{ detalle.peso_final && detalle.peso_inicial && +detalle.peso_inicial !== 0 ? ((((+detalle.peso_final - +detalle.peso_inicial) / +detalle.peso_inicial) * 100) | number:'1.1-2') + ' %' : '%' }}
+                  </td>
+                  <td class="px-4 py-3 text-center">
+                    <div class="inline-flex items-center gap-1.5">
+                      <!-- Icono de finalizado -->
+                      <svg *ngIf="detalle.peso_final" class="w-4 h-4 text-emerald-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" title="Finalizado">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                      </svg>
+                      <button class="text-slate-400 hover:text-blue-600 transition-colors" title="Editar" (click)="abrirModalPesoFinal(detalle)">
+                        <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                        </svg>
+                      </button>
+                    </div>
+                      <!-- MODAL VISUAL PARA INGRESAR PESO FINAL -->
+                      <div *ngIf="isPesoFinalModalOpen" class="fixed inset-0 z-[100] flex items-center justify-center backdrop-blur-sm bg-transparent">
+                        <div class="bg-white rounded-xl border border-gray-200 shadow-xl p-6 w-full max-w-lg relative">
+                          <button (click)="cerrarModalPesoFinal()" class="absolute top-3 right-3 text-gray-400 hover:text-gray-700 transition">
+                            <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                          </button>
+                          <h3 class="text-lg font-bold text-gray-800 mb-5 mt-6">Ingresar peso final</h3>
+                          <!-- Caja dividida: Número de ficho | Input peso final -->
+                          <div class="flex border-[1.5px] border-blue-600 rounded-lg overflow-hidden mb-6">
+                            <div class="w-1/3 bg-blue-600 flex flex-col items-center justify-center py-6 border-r border-gray-300">
+                              <span class="text-sm text-white uppercase tracking-wider font-bold mb-1">N° Ficho</span>
+                              <span class="text-5xl font-extrabold text-white drop-shadow-md">{{ detalleSeleccionado?.numero_ficho }}</span>
+                            </div>
+                            <div class="w-2/3 flex flex-col items-center justify-center py-6 px-4">
+                              <label class="text-xs text-gray-500 tracking-wide mb-2 font-bold">Peso final (gr)</label>
+                              <input type="number" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-center text-lg focus:ring-2 focus:ring-blue-400 focus:border-blue-400 outline-none" placeholder="0" [(ngModel)]="pesoFinalModalValue" />
+                            </div>
+                          </div>
+                          <div class="flex gap-3">
+                            <button (click)="cerrarModalPesoFinal()" class="flex-1 bg-gray-200 text-gray-700 py-2.5 rounded-lg font-semibold hover:bg-gray-300 transition">Cerrar</button>
+                            <button (click)="guardarPesoFinal()" class="flex-1 bg-blue-600 text-white py-2.5 rounded-lg font-semibold hover:bg-blue-700 transition">Guardar</button>
+                          </div>
+                        </div>
+                      </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      
+      <!-- FOOTER CON BOTONES FIJOS -->
+      <div class="flex justify-end items-center gap-x-2 py-2 px-4 border-t border-gray-200">
+        <button
+          type="button"
+          (click)="closeHidratacionModal()"
+          class="py-2 px-3 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-gray-200 bg-white text-gray-800 shadow-sm hover:bg-gray-50 focus:outline-none focus:bg-gray-50"
+        >
+          Cerrar
+        </button>
+
+        <!-- Botón Guardar Registro del Día (solo si NO hay registro) -->
+        <button
+          *ngIf="!hidratacion_registroHoy"
+          type="button"
+          (click)="guardarHidratacion()"
+          [disabled]="
+            hidratacion_selectedGranja === 'Selecciona una granja' ||
+            !hidratacion_viaje ||
+            !hidratacion_sexo ||
+            !hidratacion_edad ||
+            hidratacion_edad <= 0 ||
+            hidratacion_validating
+          "
+          class="py-2 px-3 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-transparent bg-blue-600 text-white hover:bg-blue-700 focus:outline-none focus:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          Guardar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ENTERO -->
+<div
+  *ngIf="isEnteroModalOpen"
+  class="size-full fixed top-0 left-0 z-[80] flex items-center justify-center overflow-x-hidden overflow-y-auto"
+  role="dialog"
+  tabindex="-1"
+>
+  <!-- Fondo oscurecido -->
+  <div
+    (click)="cerrarModalesProducto()"
+    class="fixed inset-0 bg-blue-600 transition-opacity duration-500"
+    [class.opacity-0]="!showEnteroAnimation"
+    [class.opacity-90]="showEnteroAnimation"
+  ></div>
+
+  <!-- Contenedor del modal -->
+  <div
+    class="relative w-full m-3 sm:m-6 transition-all duration-500"
+    [class.max-w-7xl]="entero_registroHoy"
+    [class.max-w-3xl]="!entero_registroHoy"
+    [class.opacity-0]="!showEnteroAnimation"
+    [class.scale-95]="!showEnteroAnimation"
+    [class.opacity-100]="showEnteroAnimation"
+    [class.scale-100]="showEnteroAnimation"
+  >
+    <div
+      class="flex flex-col bg-white border-3 border-blue-500 shadow-lg rounded-xl"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="flex justify-between items-center py-3 px-3 sm:px-4 border-b border-gray-200">
+        <h3 class="text-lg sm:text-xl font-bold text-gray-800">Entero</h3>
+        <button
+          (click)="cerrarModalesProducto()"
+          class="size-8 inline-flex justify-center items-center gap-x-2 rounded-full border border-transparent bg-gray-100 text-gray-800 hover:bg-gray-200 focus:outline-none focus:bg-gray-200"
+          aria-label="Close"
+        >
+          <span class="sr-only">Close</span>
+          <svg
+            class="shrink-0 size-4"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="p-3 sm:p-5 overflow-y-auto max-h-[75vh] sm:max-h-[80vh] space-y-5 modal-despresado-scroll">
+
+        <div class="px-4 py-3 border-gray-200 flex justify-center" *ngIf="entero_registroHoy">
+          <div class="border-2 border-blue-500 rounded-lg overflow-hidden max-w-4xl w-full mx-auto">
+            <div class="bg-white">
+              <div class="px-4 py-2 text-center bg-blue-50 border-b border-blue-500">
+                <span class="text-sm font-bold text-gray-800 inline-flex items-center gap-2">
+                  <svg class="w-4 h-4 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z" />
+                  </svg>
+                  Registro del día
+                </span>
+              </div>
+
+              <div class="grid grid-cols-4 divide-x divide-gray-300 border-b border-gray-300 text-center bg-white">
+                <div class="px-4 py-3 flex flex-col items-center justify-center">
+                  <p class="text-xs font-semibold text-gray-600 mb-1">FECHA</p>
+                  <p class="text-sm font-medium text-gray-900">{{ entero_registroHoy.created_at | date:'dd/MM/yyyy' }}</p>
+                </div>
+                <div class="px-4 py-3 flex flex-col items-center justify-center">
+                  <p class="text-xs font-semibold text-gray-600 mb-1">GRANJA</p>
+                  <p class="text-sm font-medium text-gray-900">{{ entero_registroHoy.granja }}</p>
+                </div>
+                <div class="px-4 py-3 flex flex-col items-center justify-center">
+                  <p class="text-xs font-semibold text-gray-600 mb-1">MÁQUINA</p>
+                  <p class="text-sm font-medium text-gray-900">{{ entero_registroHoy.maquina_id?.documento || (entero_registroHoy.maquina_id ? obtenerDocumentoMaquinaPorId(entero_registroHoy.maquina_id._id || entero_registroHoy.maquina_id) : 'N/A') }}</p>
+                </div>
+                <div class="px-4 py-3 flex flex-col items-center justify-center">
+                  <p class="text-xs font-semibold text-gray-600 mb-1">MUESTRAS</p>
+                  <p class="text-lg font-bold text-blue-600">{{ entero_registroHoy.detalle_muestras?.length || 0 }}</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 divide-x divide-gray-300 text-center bg-white">
+                <div class="px-4 py-3 flex flex-col items-center justify-center">
+                  <p class="text-xs font-semibold text-gray-600 mb-1">ENCARGADO</p>
+                  <p class="text-sm font-medium text-gray-900">{{ entero_registroHoy.encargado?.nombre || 'Usuario' }}</p>
+                </div>
+                <div class="px-4 py-3 flex flex-col items-center justify-center">
+                  <p class="text-xs font-semibold text-gray-600 mb-1">SALMUERA</p>
+                  <p class="text-sm font-medium text-gray-900">{{ entero_registroHoy.salmuera_de?.descripcion || '—' }}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="border-t border-gray-300 py-0 flex justify-center bg-white rounded-b-lg">
+              <button
+                type="button"
+                (click)="entero_abrirFormularioMuestra()"
+                class="py-3 px-6 inline-flex items-center gap-x-2 text-sm font-medium rounded-b-lg border border-transparent bg-blue-500 text-white hover:bg-blue-600 focus:outline-none focus:bg-blue-600 transition w-full justify-center"
+              >
+                <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+                Agregar muestra
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-4 py-1" *ngIf="entero_registroHoy && entero_mostrarFormularioMuestra">
+          <hr class="border-t-2 border-gray-300 max-w-4xl mx-auto" />
+        </div>
+
+        <div *ngIf="entero_registroHoy && entero_mostrarFormularioMuestra" class="px-4 py-3 border-gray-200">
+          <div class="border-2 border-blue-500 rounded-lg max-w-4xl w-full mx-auto bg-blue-50/40 shadow-sm p-3 sm:p-4">
+            <h3 class="text-base sm:text-lg font-semibold text-gray-800 mb-3 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <span class="border-l-4 border-blue-500 pl-2">Nueva muestra</span>
+                <span class="bg-blue-500 text-white text-xs font-bold px-2.5 py-1 rounded-md shadow-sm -mt-0.5">N° {{ entero_muestra_numero }}</span>
+              </div>
+              <button
+                type="button"
+                (click)="entero_cerrarFormularioMuestra()"
+                class="text-gray-500 hover:text-gray-700 transition"
+              >
+                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </h3>
+            <hr class="border-t border-gray-300 mb-3" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div>
+                <label class="text-sm font-semibold text-gray-600 mb-2 block">Temp. salida chiller (°C)</label>
+                <input type="number" step="0.01" [(ngModel)]="entero_muestra_tem_salida_chiller" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-200 focus:border-blue-500 transition shadow-sm" placeholder="4.0" />
+              </div>
+              <div>
+                <label class="text-sm font-semibold text-gray-600 mb-2 block">Peso inicial salida chiller (g)</label>
+                <input type="number" step="0.01" [(ngModel)]="entero_muestra_peso_inicial_salida_chiller" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-200 focus:border-blue-500 transition shadow-sm" placeholder="1000" />
+              </div>
+              <div>
+                <label class="text-sm font-semibold text-gray-600 mb-2 block">Peso después escurrido (g)</label>
+                <input type="number" step="0.01" [(ngModel)]="entero_muestra_peso_despues_escurrido" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-200 focus:border-blue-500 transition shadow-sm" placeholder="1000" />
+              </div>
+              <div>
+                <label class="text-sm font-semibold text-gray-600 mb-2 block">Peso producto marinado (g)</label>
+                <input type="number" step="0.01" [(ngModel)]="entero_muestra_peso_producto_marinado" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-200 focus:border-blue-500 transition shadow-sm" placeholder="1000" />
+              </div>
+              <div>
+                <label class="text-sm font-semibold text-gray-600 mb-2 block">Temp. producto marinado (°C)</label>
+                <input type="number" step="0.01" [(ngModel)]="entero_muestra_temperatura_producto_marinado" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-200 focus:border-blue-500 transition shadow-sm" placeholder="2.0" />
+              </div>
+              <div>
+                <label class="text-sm font-semibold text-gray-600 mb-2 block">Peso producto congelado (g)</label>
+                <input type="number" step="0.01" [(ngModel)]="entero_muestra_peso_producto_congelado" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-200 focus:border-blue-500 transition shadow-sm" placeholder="1000" />
+              </div>
+
+            </div>
+            <div class="flex gap-3 pt-4 mt-4 border-t">
+              <button
+                type="button"
+                (click)="entero_cerrarFormularioMuestra()"
+                class="flex-1 px-4 py-2.5 bg-gray-200 text-gray-700 font-semibold rounded-lg hover:bg-gray-300 transition"
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                (click)="guardarMuestraEntero()"
+                class="flex-1 px-4 py-2.5 bg-blue-500 text-white font-semibold rounded-lg hover:bg-blue-600 transition"
+              >
+                Guardar muestra
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-4 py-3 border-gray-200" *ngIf="entero_registroHoy && entero_registroHoy.detalle_muestras && entero_registroHoy.detalle_muestras.length > 0">
+          <div class="border-2 border-gray-300 rounded-lg overflow-hidden w-full bg-white shadow-sm">
+            <div class="overflow-x-auto">
+              <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-100">
+                  <tr>
+                    <th class="px-3 py-3 text-center text-xs font-bold text-gray-700 uppercase tracking-wider border-r"># MUESTRA</th>
+                    <th class="px-3 py-3 text-center text-xs font-bold text-gray-700 uppercase tracking-wider border-r">T° POLLO SALIDA CHILLER 3</th>
+                    <th class="px-3 py-3 text-center text-xs font-bold text-gray-700 uppercase tracking-wider border-r">PESO INICIAL SALIDA CHILLER</th>
+                    <th class="px-3 py-3 text-center text-xs font-bold text-gray-700 uppercase tracking-wider border-r">PESO DESPUÉS DEL ESCURRIDO EN LÍNEA</th>
+                    <th class="px-3 py-3 text-center text-xs font-bold text-gray-700 uppercase tracking-wider border-r">% ESCURRIDO EN LÍNEA</th>
+                    <th class="px-3 py-3 text-center text-xs font-bold text-gray-700 uppercase tracking-wider border-r">PESO PROD. MARINADO</th>
+                    <th class="px-3 py-3 text-center text-xs font-bold text-gray-700 uppercase tracking-wider border-r">GRAMOS GANADOS INY</th>
+                    <th class="px-3 py-3 text-center text-xs font-bold text-gray-700 uppercase tracking-wider border-r">T° PROD. MARINADO</th>
+                    <th class="px-3 py-3 text-center text-xs font-bold text-gray-700 uppercase tracking-wider border-r">% MARINADO INICIAL</th>
+                    <th class="px-3 py-3 text-center text-xs font-bold text-gray-700 uppercase tracking-wider border-r">PESO PROD. CONGELADO</th>
+                    <th class="px-3 py-3 text-center text-xs font-bold text-gray-700 uppercase tracking-wider border-r">GRAMOS PERDIDOS ESCURRIDO</th>
+                    <th class="px-3 py-3 text-center text-xs font-bold text-gray-700 uppercase tracking-wider border-r">% TOTAL DE INYECCIÓN (40%)</th>
+                    <th class="px-3 py-3 text-center text-xs font-bold text-gray-700 uppercase tracking-wider border-r">MERMA INYECCIÓN TOTAL</th>
+                    <th class="px-3 py-3 text-center text-xs font-bold text-gray-700 uppercase tracking-wider border-r">% RETENCIÓN DE INYECCIÓN TECNAS</th>
+                  </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                  <tr *ngFor="let muestra of entero_registroHoy.detalle_muestras" class="hover:bg-blue-50 transition ">
+                    <td class="px-3 py-3 whitespace-nowrap text-sm font-medium text-gray-900 text-center border-r">{{ muestra.muestra }}</td>
+                    <td class="px-3 py-3 whitespace-nowrap text-sm text-center text-gray-700 border-r">{{ muestra.temperatura_pollo_salida_chiller !== null && muestra.temperatura_pollo_salida_chiller !== undefined ? (muestra.temperatura_pollo_salida_chiller | number:'1.1-1') : '—' }}</td>
+                    <td class="px-3 py-3 whitespace-nowrap text-sm text-center text-gray-700 border-r">{{ muestra.peso_inicial_salida_chiller || '—' }}</td>
+                    <td class="px-3 py-3 whitespace-nowrap text-sm text-center text-gray-700 border-r">{{ muestra.peso_despues_escurrido || '—' }}</td>
+                    <td class="px-3 py-3 whitespace-nowrap text-sm text-center font-semibold text-blue-600 border-r">{{ muestra.porcentaje_escurrido_en_linea !== null && muestra.porcentaje_escurrido_en_linea !== undefined ? (muestra.porcentaje_escurrido_en_linea | number:'1.2-2') + '%' : '—' }}</td>
+                    <td class="px-3 py-3 whitespace-nowrap text-sm text-center text-gray-700 border-r">{{ muestra.peso_producto_marinado || '—' }}</td>
+                    <td class="px-3 py-3 whitespace-nowrap text-sm text-center text-gray-700 border-r">{{ muestra.gramos_ganados_iny || '—' }}</td>
+                    <td class="px-3 py-3 whitespace-nowrap text-sm text-center text-gray-700 border-r">{{ muestra.temperatura_producto_marinado !== null && muestra.temperatura_producto_marinado !== undefined ? (muestra.temperatura_producto_marinado | number:'1.1-1') : '—' }}</td>
+                    <td class="px-3 py-3 whitespace-nowrap text-sm text-center font-semibold text-blue-600 border-r">{{ muestra.porcentaje_marinado_inicial !== null && muestra.porcentaje_marinado_inicial !== undefined ? (muestra.porcentaje_marinado_inicial | number:'1.2-2') + '%' : '—' }}</td>
+                    <td class="px-3 py-3 whitespace-nowrap text-sm text-center text-gray-700 border-r">{{ muestra.peso_producto_congelado || '—' }}</td>
+                    <td class="px-3 py-3 whitespace-nowrap text-sm text-center text-gray-700 border-r">{{ muestra.gramos_perdidos_escurrido !== null && muestra.gramos_perdidos_escurrido !== undefined ? (muestra.gramos_perdidos_escurrido | number:'1.1-1') : '—' }}</td>
+                    <td class="px-3 py-3 whitespace-nowrap text-sm text-center font-semibold text-green-600 border-r">{{ muestra.porcentaje_total_de_inyeccion_cuarenta !== null && muestra.porcentaje_total_de_inyeccion_cuarenta !== undefined ? (muestra.porcentaje_total_de_inyeccion_cuarenta | number:'1.2-2') + '%' : '—' }}</td>
+                    <td class="px-3 py-3 whitespace-nowrap text-sm text-center font-semibold text-blue-500 border-r">{{ muestra.merma_inyeccion_total !== null && muestra.merma_inyeccion_total !== undefined ? (muestra.merma_inyeccion_total | number:'1.2-2') + '%' : '—' }}</td>
+                    <td class="px-3 py-3 whitespace-nowrap text-sm text-center font-semibold text-purple-600 border-r">{{ muestra.porcentaje_retencion_de_inyeccion_tecnas !== null && muestra.porcentaje_retencion_de_inyeccion_tecnas !== undefined ? (muestra.porcentaje_retencion_de_inyeccion_tecnas | number:'1.2-2') + '%' : '—' }}</td>
+
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="!entero_registroHoy">
+        <!-- SECCIÓN: Información general -->
+        <div class="bg-gray-50 border-2 border-blue-500 rounded-lg shadow-sm p-3 sm:p-4 mb-6">
+          <h3 class="text-base sm:text-lg font-semibold text-gray-800 mb-3 flex items-center gap-2">
+            <svg
+              class="w-5 h-5 text-blue-600"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path d="M7 10h10v2H7zm0 4h7v2H7z"></path>
+              <path d="M19 3h-2c0-.55-.45-1-1-1H8c-.55 0-1 .45-1 1H5c-1.1 0-2 .9-2 2v15c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2m0 17H5V5h2v2h10V5h2z"></path>
+            </svg>
+            <span class="border-l-4 border-blue-500 pl-2">Información general</span>
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Columna 1: Granja -->
+            <div>
+              <label class="text-sm font-semibold text-gray-600 mb-2 block">
+                Seleccione la granja <span class="text-red-500 ml-1">*</span>
+              </label>
+              <div class="relative">
+                <input
+                  type="text"
+                  [(ngModel)]="filtroGranja"
+                  (focus)="openGranjaDropdown()"
+                  (input)="openGranjaDropdown()"
+                  [placeholder]="selectedGranja === 'Selecciona una granja' ? 'Buscar o seleccionar granja...' : selectedGranja"
+                  [disabled]="granjaLocked"
+                  class="w-full px-4 py-3 bg-white border rounded-lg font-medium text-gray-700 hover:border-blue-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition shadow-sm disabled:bg-gray-100 disabled:text-gray-500"
+                />
+                <svg class="absolute right-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none transition-transform" [class.rotate-180]="isGranjaDropdownOpen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+              <!-- Dropdown menu -->
+              <div *ngIf="!granjaLocked && isGranjaDropdownOpen && granjasFiltradas.length > 0" class="mt-2 bg-white border border-gray-200 rounded-lg shadow-xl max-h-60 overflow-y-auto">
+                <button *ngFor="let granja of granjasFiltradas" (click)="selectGranja(granja)" class="w-full text-left px-4 py-3 hover:bg-blue-50 hover:text-blue-600 text-gray-700 font-medium border-b last:border-b-0 transition-colors duration-150">{{ granja.text }}</button>
+              </div>
+              <div *ngIf="!granjaLocked && isGranjaDropdownOpen && granjasFiltradas.length === 0" class="mt-2 bg-white border border-gray-200 rounded-lg shadow-xl">
+                <div class="px-4 py-3 text-center text-gray-500 text-sm">No se encontraron granjas</div>
+              </div>
+            </div>
+
+            <!-- Columna 2: Máquina -->
+            <div>
+              <label class="text-sm font-semibold text-gray-600 mb-2 block">
+                Seleccione la máquina <span class="text-red-500 ml-1">*</span>
+              </label>
+              <div class="w-full">
+                <button
+                  (click)="entero_toggleEquipo()"
+                  type="button"
+                  class="w-full flex items-center justify-between px-4 py-3 bg-white border border-gray-300 rounded-lg font-medium text-gray-700 hover:border-blue-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition shadow-sm"
+                >
+                  <span
+                    [ngClass]="{
+                      'text-gray-400': entero_selectedEquipo === 'Selecciona un equipo',
+                      'text-gray-800': entero_selectedEquipo !== 'Selecciona un equipo'
+                    }"
+                    >{{ entero_selectedEquipo }}</span
+                  >
+                  <svg
+                    class="w-5 h-5 text-gray-400 transition-transform"
+                    [class.rotate-180]="entero_isEquipoOpen"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                <div
+                  *ngIf="entero_isEquipoOpen"
+                  class="mt-1 bg-white border border-gray-300 rounded-lg shadow-lg overflow-hidden max-h-40 overflow-y-auto"
+                >
+                  <div class="py-1">
+                    <button
+                      *ngFor="let equipo of entero_equipos"
+                      type="button"
+                      (click)="entero_selectEquipo(equipo)"
+                      class="w-full text-left px-4 py-3 text-gray-700 font-medium hover:bg-blue-50 hover:text-blue-600 transition-colors duration-150 border-b last:border-b-0"
+                    >
+                      {{ equipo }}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECCIÓN: Información de muestreo -->
+          <div class="bg-gray-50 border-2 border-blue-500 rounded-lg shadow-sm p-3 sm:p-4 mb-6">
+          <h3 class="text-base sm:text-lg font-semibold text-gray-800 mb-3 flex items-center gap-2">
+              <svg
+            class="w-5 h-5 text-blue-600"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4m0 6c-1.08 0-2-.92-2-2s.92-2 2-2 2 .92 2 2-.92 2-2 2"
+              ></path>
+              <path
+                d="m20.42 13.4-.51-.29c.05-.37.08-.74.08-1.11s-.03-.74-.08-1.11l.51-.29c.96-.55 1.28-1.78.73-2.73l-1-1.73a2.006 2.006 0 0 0-2.73-.73l-.53.31c-.58-.46-1.22-.83-1.9-1.11v-.6c0-1.1-.9-2-2-2h-2c-1.1 0-2 .9-2 2v.6c-.67.28-1.31.66-1.9 1.11l-.53-.31c-.96-.55-2.18-.22-2.73.73l-1 1.73c-.55.96-.22 2.18.73 2.73l.51.29c-.05.37-.08.74-.08 1.11s.03.74.08 1.11l-.51.29c-.96.55-1.28 1.78-.73 2.73l1 1.73c.55.95 1.77 1.28 2.73.73l.53-.31c.58.46 1.22.83 1.9 1.11v.6c0 1.1.9 2 2 2h2c1.1 0 2-.9 2-2v-.6a8.7 8.7 0 0 0 1.9-1.11l.53.31c.95.55 2.18.22 2.73-.73l1-1.73c.55-.96.22-2.18-.73-2.73m-2.59-2.78c.11.45.17.92.17 1.38s-.06.92-.17 1.38a1 1 0 0 0 .47 1.11l1.12.65-1 1.73-1.14-.66c-.38-.22-.87-.16-1.19.14-.68.65-1.51 1.13-2.38 1.4-.42.13-.71.52-.71.96v1.3h-2v-1.3c0-.44-.29-.83-.71-.96-.88-.27-1.7-.75-2.38-1.4a1.01 1.01 0 0 0-1.19-.15l-1.14.66-1-1.73 1.12-.65c.39-.22.58-.68.47-1.11-.11-.45-.17-.92-.17-1.38s.06-.93.17-1.38A1 1 0 0 0 5.7 9.5l-1.12-.65 1-1.73 1.14.66c.38.22.87.16 1.19-.14.68-.65 1.51-1.13 2.38-1.4.42-.13.71-.52.71-.96v-1.3h2v1.3c0 .44.29.83.71.96.88.27 1.7.75 2.38 1.4.32.31.81.36 1.19.14l1.14-.66 1 1.73-1.12.65c-.39.22-.58.68-.47 1.11Z"
+              ></path>
+            </svg>
+            <span class="border-l-4 border-blue-500 pl-2">Información de muestreo</span>
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Retención -->
+            <div>
+              <label class="text-sm font-semibold text-gray-600 mb-2 min-h-[2.5rem] flex items-center">
+                Retención <span class="text-red-500 ml-1">*</span>
+              </label>
+              <input
+                type="number"
+                step="0.01"
+                [(ngModel)]="entero_retencion"
+                class="w-full px-4 py-3 bg-white border rounded-lg font-medium text-gray-700 hover:border-blue-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition shadow-sm"
+                placeholder="0.00"
+              />
+            </div>
+
+            <!-- Plaquetero -->
+            <div>
+              <label class="text-sm font-semibold text-gray-600 mb-2 min-h-[2.5rem] flex items-center">
+                Plaquetero <span class="text-red-500 ml-1">*</span>
+              </label>
+              <input
+                type="number"
+                step="0.01"
+                [(ngModel)]="entero_plaquetero"
+                class="w-full px-4 py-3 bg-white border rounded-lg font-medium text-gray-700 hover:border-blue-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition shadow-sm"
+                placeholder="0.00"
+              />
+            </div>
+
+            <!-- Tanque -->
+            <div>
+              <label class="text-sm font-semibold text-gray-600 mb-2 min-h-[2.5rem] flex items-center">
+                Tanque <span class="text-red-500 ml-1">*</span>
+              </label>
+              <input
+                type="number"
+                step="0.01"
+                [(ngModel)]="entero_tanque"
+                class="w-full px-4 py-3 bg-white border rounded-lg font-medium text-gray-700 hover:border-blue-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition shadow-sm"
+                placeholder="0.00"
+              />
+            </div>
+
+            <!-- Pulmón -->
+            <div>
+              <label class="text-sm font-semibold text-gray-600 mb-2 min-h-[2.5rem] flex items-center">
+                Pulmón <span class="text-red-500 ml-1">*</span>
+              </label>
+              <input
+                type="number"
+                step="0.01"
+                [(ngModel)]="entero_pulmon"
+                class="w-full px-4 py-3 bg-white border rounded-lg font-medium text-gray-700 hover:border-blue-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition shadow-sm"
+                placeholder="0.00"
+              />
+            </div>
+
+            <!-- Avance -->
+            <div>
+              <label class="text-sm font-semibold text-gray-600 mb-2 min-h-[2.5rem] flex items-center">
+                Avance <span class="text-red-500 ml-1">*</span>
+              </label>
+              <input
+                type="number"
+                step="1"
+                [(ngModel)]="entero_avance"
+                class="w-full px-4 py-3 bg-white border rounded-lg font-medium text-gray-700 hover:border-blue-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition shadow-sm"
+                placeholder="0"
+              />
+            </div>
+
+            <!-- Presión -->
+            <div>
+              <label class="text-sm font-semibold text-gray-600 mb-2 min-h-[2.5rem] flex items-center">
+                Presión <span class="text-red-500 ml-1">*</span>
+              </label>
+              <input
+                type="number"
+                step="0.01"
+                [(ngModel)]="entero_presion"
+                class="w-full px-4 py-3 bg-white border rounded-lg font-medium text-gray-700 hover:border-blue-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition shadow-sm"
+                placeholder="0.00"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- SECCIÓN: Parámetros de máquina -->
+        <div class="bg-gray-50 border-2 border-blue-400 rounded-lg shadow-sm p-3 sm:p-4 mb-6">
+          <h3 class="text-base sm:text-lg font-semibold text-gray-800 mb-3 flex items-center gap-2">
+              <svg
+              class="w-5 h-5 text-blue-500"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4m0 6c-1.08 0-2-.92-2-2s.92-2 2-2 2 .92 2 2-.92 2-2 2"
+              ></path>
+              <path
+                d="m20.42 13.4-.51-.29c.05-.37.08-.74.08-1.11s-.03-.74-.08-1.11l.51-.29c.96-.55 1.28-1.78.73-2.73l-1-1.73a2.006 2.006 0 0 0-2.73-.73l-.53.31c-.58-.46-1.22-.83-1.9-1.11v-.6c0-1.1-.9-2-2-2h-2c-1.1 0-2 .9-2 2v.6c-.67.28-1.31.66-1.9 1.11l-.53-.31c-.96-.55-2.18-.22-2.73.73l-1 1.73c-.55.96-.22 2.18.73 2.73l.51.29c-.05.37-.08.74-.08 1.11s.03.74.08 1.11l-.51.29c-.96.55-1.28 1.78-.73 2.73l1 1.73c.55.95 1.77 1.28 2.73.73l.53-.31c.58.46 1.22.83 1.9 1.11v.6c0 1.1.9 2 2 2h2c1.1 0 2-.9 2-2v-.6a8.7 8.7 0 0 0 1.9-1.11l.53.31c.95.55 2.18.22 2.73-.73l1-1.73c.55-.96.22-2.18-.73-2.73m-2.59-2.78c.11.45.17.92.17 1.38s-.06.92-.17 1.38a1 1 0 0 0 .47 1.11l1.12.65-1 1.73-1.14-.66c-.38-.22-.87-.16-1.19.14-.68.65-1.51 1.13-2.38 1.4-.42.13-.71.52-.71.96v1.3h-2v-1.3c0-.44-.29-.83-.71-.96-.88-.27-1.7-.75-2.38-1.4a1.01 1.01 0 0 0-1.19-.15l-1.14.66-1-1.73 1.12-.65c.39-.22.58-.68.47-1.11-.11-.45-.17-.92-.17-1.38s.06-.93.17-1.38A1 1 0 0 0 5.7 9.5l-1.12-.65 1-1.73 1.14.66c.38.22.87.16 1.19-.14.68-.65 1.51-1.13 2.38-1.4.42-.13.71-.52.71-.96v-1.3h2v1.3c0 .44.29.83.71.96.88.27 1.7.75 2.38 1.4.32.31.81.36 1.19.14l1.14-.66 1 1.73-1.12.65c-.39.22-.58.68-.47 1.11Z"
+              ></path>
+            </svg>
+            <span class="border-l-4 border-blue-400 pl-2">Parámetros de máquina</span>
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Velocidad de línea de pesaje (Hz) -->
+            <div>
+              <label class="text-xs font-semibold text-gray-600 mb-2 min-h-[2.5rem] flex items-center">
+                Velocidad de línea de pesaje (Hz)
+              </label>
+              <input
+                type="number"
+                step="1"
+                [(ngModel)]="entero_velocidad_linea_hz"
+                class="w-full px-4 py-3 bg-white border rounded-lg font-medium text-gray-700 hover:border-blue-300 focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-200 transition shadow-sm"
+                placeholder="0"
+              />
+            </div>
+
+            <!-- Ganchos por minuto -->
+            <div>
+              <label class="text-sm font-semibold text-gray-600 mb-2 min-h-[2.5rem] flex items-center">
+                Ganchos por minuto
+              </label>
+              <input
+                type="number"
+                step="1"
+                [(ngModel)]="entero_ganchos_por_minuto"
+                class="w-full px-4 py-3 bg-white border rounded-lg font-medium text-gray-700 hover:border-blue-300 focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-200 transition shadow-sm"
+                placeholder="0"
+              />
+            </div>
+
+            <!-- Minutos por vuelta -->
+            <div>
+              <label class="text-sm font-semibold text-gray-600 mb-2 min-h-[2.5rem] flex items-center">
+                Minutos por vuelta
+              </label>
+              <input
+                type="number"
+                step="1"
+                [(ngModel)]="entero_minutos_por_vuelta"
+                class="w-full px-4 py-3 bg-white border rounded-lg font-medium text-gray-700 hover:border-blue-300 focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-200 transition shadow-sm"
+                placeholder="0"
+              />
+            </div>
+
+            <!-- Salmuera y Temperatura en fila de 2 columnas -->
+            <div class="col-span-1 sm:col-span-2 lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Salmuera de -->
+              <div>
+                <label class="text-sm font-semibold text-gray-600 mb-2 min-h-[2.5rem] flex items-center">
+                  Salmuera de <span class="text-red-500 ml-1">*</span>
+                </label>
+                <div class="w-full">
+                  <button
+                    (click)="entero_toggleSalmuera()"
+                    type="button"
+                    class="w-full flex items-center justify-between px-4 py-3 bg-white border border-gray-300 rounded-lg font-medium text-gray-700 hover:border-orange-300 focus:outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-200 transition shadow-sm"
+                  >
+                    <span
+                      [ngClass]="{
+                        'text-gray-400': entero_selectedSalmuera === 'Selecciona una salmuera',
+                        'text-gray-800': entero_selectedSalmuera !== 'Selecciona una salmuera'
+                      }"
+                    >{{ entero_selectedSalmuera }}</span>
+                    <svg
+                      class="w-5 h-5 text-gray-400 transition-transform"
+                      [class.rotate-180]="entero_isSalmueraDropdownOpen"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </button>
+                  <div
+                    *ngIf="entero_isSalmueraDropdownOpen"
+                    class="mt-1 bg-white border border-gray-300 rounded-lg shadow-lg overflow-hidden max-h-40 overflow-y-auto"
+                  >
+                    <div class="py-1">
+                      <button
+                        *ngFor="let salmuera of entero_salmueras"
+                        type="button"
+                        (click)="entero_selectSalmuera(salmuera)"
+                        class="w-full text-left px-4 py-3 text-gray-700 font-medium hover:bg-blue-50 hover:text-blue-600 transition-colors duration-150 border-b last:border-b-0"
+                      >
+                        {{ salmuera.descripcion }}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            <!-- Temperatura de salmuera recilculada -->
+            <div>
+              <label class="text-xs font-semibold text-gray-600 mb-2 min-h-[2.5rem] flex items-center">
+                Temp. de salmuera recilculada (°C)
+              </label>
+              <input
+                type="number"
+                step="0.01"
+                [(ngModel)]="entero_temperatura_salmuera_recilculada"
+                class="w-full px-4 py-3 bg-white border rounded-lg font-medium text-gray-700 hover:border-orange-300 focus:outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-200 transition shadow-sm"
+                placeholder="0.00"
+              />
+            </div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <!-- FIN FORMULARIO -->
+      </div>
+      
+      <!-- FOOTER CON BOTONES FIJOS -->
+      <div class="flex justify-end items-center gap-x-2 py-2 px-4 border-t border-gray-200">
+        <button
+          type="button"
+          (click)="cerrarModalesProducto()"
+          class="py-2 px-3 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-gray-200 bg-white text-gray-800 shadow-sm hover:bg-gray-50 focus:outline-none focus:bg-gray-50"
+        >
+          Cerrar
+        </button>
+        <button
+          *ngIf="!entero_registroHoy"
+          type="button"
+          (click)="onGuardarEntero()"
+          [disabled]="!isEnteroFormValid()"
+          class="py-2 px-3 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-transparent bg-blue-500 text-white hover:bg-blue-600 focus:outline-none focus:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          Guardar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DESPRESADO -->
+<div
+  *ngIf="isDespresadoModalOpen"
+  class="size-full fixed top-0 left-0 z-[80] flex items-center justify-center overflow-x-hidden overflow-y-auto"
+  role="dialog"
+  tabindex="-1"
+>
+  <!-- Fondo oscurecido -->
+  <div
+    (click)="cerrarModalesProducto()"
+    class="fixed inset-0 bg-blue-600 transition-opacity duration-500"
+    [class.opacity-0]="!showDespresadoAnimation"
+    [class.opacity-90]="showDespresadoAnimation"
+  ></div>
+
+  <!-- Contenedor del modal -->
+  <div
+    class="relative w-full m-3 sm:m-6 transition-all duration-500"
+    [class.max-w-7xl]="despresado_registroHoy"
+    [class.max-w-3xl]="!despresado_registroHoy"
+    [class.opacity-0]="!showDespresadoAnimation"
+    [class.scale-95]="!showDespresadoAnimation"
+    [class.opacity-100]="showDespresadoAnimation"
+    [class.scale-100]="showDespresadoAnimation"
+  >
+    <div
+      class="flex flex-col bg-white border-3 border-blue-500 shadow-lg rounded-xl"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="flex justify-between items-center py-3 px-3 sm:px-4 border-b border-gray-200">
+        <h3 class="text-lg sm:text-xl font-bold text-gray-800">Despresado</h3>
+        <button
+          (click)="cerrarModalesProducto()"
+          class="size-8 inline-flex justify-center items-center gap-x-2 rounded-full border border-transparent bg-gray-100 text-gray-800 hover:bg-gray-200 focus:outline-none focus:bg-gray-200"
+          aria-label="Close"
+        >
+          <span class="sr-only">Close</span>
+          <svg
+            class="shrink-0 size-4"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="p-3 sm:p-5 overflow-y-auto max-h-[75vh] sm:max-h-[80vh] space-y-5 modal-despresado-scroll">
+
+        <!-- TABLA DE REGISTRO DEL DÍA (solo visible si ya registró hoy) -->
+        <div class="px-4 py-3 border-gray-200 flex justify-center" *ngIf="despresado_registroHoy">
+          <div class="border-2 border-blue-500 rounded-lg overflow-hidden max-w-4xl w-full mx-auto">
+            <div class="bg-white">
+                <!-- Encabezado con título -->
+                <div class="px-4 py-2 text-center bg-blue-50 border-b border-blue-500">
+                  <span class="text-sm font-bold text-gray-800 inline-flex items-center gap-2">
+                    <svg class="w-4 h-4 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/>
+                    </svg>
+                    Registro del día
+                  </span>
+                </div>
+
+                <!-- Primera fila: Fecha, Granja, Máquina, Muestras -->
+                <div class="grid grid-cols-4 divide-x divide-gray-300 border-b border-gray-300 text-center bg-white">
+                  <div class="px-4 py-3 flex flex-col items-center justify-center">
+                    <p class="text-xs font-semibold text-gray-600 mb-1">FECHA</p>
+                    <p class="text-sm font-medium text-gray-900">{{ despresado_registroHoy.created_at | date:'dd/MM/yyyy' }}</p>
+                  </div>
+                  <div class="px-4 py-3 flex flex-col items-center justify-center">
+                    <p class="text-xs font-semibold text-gray-600 mb-1">GRANJA</p>
+                    <p class="text-sm font-medium text-gray-900">{{ despresado_registroHoy.granja }}</p>
+                  </div>
+                  <div class="px-4 py-3 flex flex-col items-center justify-center">
+                    <p class="text-xs font-semibold text-gray-600 mb-1">MÁQUINA</p>
+                    <p class="text-sm font-medium text-gray-900">{{ despresado_registroHoy.maquina_id?.documento || (despresado_registroHoy.maquina_id ? obtenerDocumentoMaquinaPorId(despresado_registroHoy.maquina_id._id || despresado_registroHoy.maquina_id) : 'N/A') }}</p>
+                  </div>
+                  <div class="px-4 py-3 flex flex-col items-center justify-center">
+                    <p class="text-xs font-semibold text-gray-600 mb-1">MUESTRAS</p>
+                    <p class="text-lg font-bold text-blue-600">{{ despresado_registroHoy.detalle_muestras?.length || 0 }}</p>
+                  </div>
+                </div>
+
+                <!-- Segunda fila: Encargado, Salmuera -->
+                <div class="grid grid-cols-2 divide-x divide-gray-300 text-center bg-white">
+                  <div class="px-4 py-3 flex flex-col items-center justify-center">
+                    <p class="text-xs font-semibold text-gray-600 mb-1">ENCARGADO</p>
+                    <p class="text-sm font-medium text-gray-900">{{ despresado_registroHoy.encargado?.nombre || 'Usuario' }}</p>
+                  </div>
+                  <div class="px-4 py-3 flex flex-col items-center justify-center">
+                    <p class="text-xs font-semibold text-gray-600 mb-1">SALMUERA</p>
+                    <p class="text-sm font-medium text-gray-900">{{ despresado_registroHoy.salmuera_de?.descripcion || '—' }}</p>
+                  </div>
+                </div>
+            </div>
+            
+            <!-- BOTÓN AGREGAR MUESTRA -->
+            <div class="border-t border-gray-300 py-0 flex justify-center bg-white rounded-b-lg">
+              <button
+                type="button"
+                (click)="despresado_abrirFormularioMuestra()"
+                class="py-3 px-6 inline-flex items-center gap-x-2 text-sm font-medium rounded-b-lg border border-transparent bg-blue-600 text-white hover:bg-blue-700 focus:outline-none focus:bg-blue-700 transition w-full justify-center"
+              >
+                <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+                Agregar muestra
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Linea divisora entre registro del día y formulario de muestra -->
+        <div class="px-4 py-1" *ngIf="despresado_registroHoy && despresado_mostrarFormularioMuestra">
+          <hr class="border-t-2 border-gray-300 max-w-4xl mx-auto" />
+        </div>
+
+        <!-- Formulario de agregar muestra (visible cuando se hace click en "Agregar muestra") -->
+        <div *ngIf="despresado_registroHoy && despresado_mostrarFormularioMuestra" class="px-4 py-3 border-gray-200">
+          <div class="border-2 border-blue-500 rounded-lg max-w-4xl w-full mx-auto bg-gray-50 shadow-sm p-3 sm:p-4">
+            <h3 class="text-base sm:text-lg font-semibold text-gray-800 mb-3 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <span class="border-l-4 border-blue-500 pl-2">Nueva Muestra</span>
+                <span class="bg-blue-600 text-white text-xs font-bold px-2.5 py-1 rounded-md shadow-sm -mt-0.5">N° {{ despresado_muestra_numero }}</span>
+              </div>
+              <button
+                type="button"
+                (click)="despresado_cerrarFormularioMuestra()"
+                class="text-gray-500 hover:text-gray-700 transition"
+              >
+                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </h3>
+            <hr class="border-t border-gray-300 mb-3" />
+
+            <!-- Contenido del formulario -->
+            <div>
+              <!-- Grid de 2 columnas -->
+              <div class="grid grid-cols-2 gap-4">
+                <!-- Fila 1: Producto y Temperatura antes de inyección -->
+                <div>
+                  <label class="text-sm font-semibold text-gray-600 mb-2 block">Producto</label>
+                  <div class="relative">
+                    <button
+                      type="button"
+                      (click)="despresado_toggleProducto()"
+                      class="w-full flex items-center justify-between px-4 py-2.5 bg-white border border-gray-300 rounded-lg font-medium text-gray-700 hover:border-blue-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition shadow-sm"
+                    >
+                      <span [class.text-gray-400]="despresado_muestra_producto === 'Selecciona un producto'" class="text-sm">
+                        {{ despresado_muestra_producto }}
+                      </span>
+                      <svg class="w-4 h-4 text-gray-400 pointer-events-none transition-transform" [class.rotate-180]="despresado_muestra_isProductoDropdownOpen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </button>
+                    <!-- Dropdown -->
+                    <div *ngIf="despresado_muestra_isProductoDropdownOpen" class="absolute z-10 mt-2 w-full bg-white border border-gray-200 rounded-lg shadow-xl max-h-60 overflow-y-auto">
+                      <button
+                        *ngFor="let producto of despresado_muestra_productos"
+                        (click)="despresado_selectProducto(producto)"
+                        type="button"
+                        class="w-full text-left px-4 py-2.5 hover:bg-blue-50 text-gray-700 font-medium border-b last:border-b-0 transition"
+                      >
+                        {{ producto }}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="text-sm font-semibold text-gray-600 mb-2 block">Temp. antes de inyección (°C)</label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    [(ngModel)]="despresado_muestra_temperatura_antes_inyeccion"
+                    placeholder="5.5"
+                    class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-200 focus:border-blue-500 transition shadow-sm"
+                  />
+                </div>
+
+                <!-- Fila 2: Peso sin marinar y Peso marinado -->
+                <div>
+                  <label class="text-sm font-semibold text-gray-600 mb-2 block">Peso sin marinar (g)</label>
+                  <input
+                    type="number"
+                    [(ngModel)]="despresado_muestra_peso_sin_marinar"
+                    placeholder="1000"
+                    class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-200 focus:border-blue-500 transition shadow-sm"
+                  />
+                </div>
+
+                <div>
+                  <label class="text-sm font-semibold text-gray-600 mb-2 block">Peso marinado (g)</label>
+                  <input
+                    type="number"
+                    [(ngModel)]="despresado_muestra_peso_marinado"
+                    placeholder="1200"
+                    class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-200 focus:border-blue-500 transition shadow-sm"
+                  />
+                </div>
+
+                <!-- Fila 3: Temperatura marinado y Peso congelado -->
+                <div>
+                  <label class="text-sm font-semibold text-gray-600 mb-2 block">Temp. marinado (°C)</label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    [(ngModel)]="despresado_muestra_temperatura_marinado"
+                    placeholder="4.5"
+                    class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-200 focus:border-blue-500 transition shadow-sm"
+                  />
+                </div>
+
+                <div>
+                  <label class="text-sm font-semibold text-gray-600 mb-2 block">Peso congelado (g)</label>
+                  <input
+                    type="number"
+                    [(ngModel)]="despresado_muestra_peso_congelado"
+                    placeholder="1150"
+                    class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-200 focus:border-blue-500 transition shadow-sm"
+                  />
+                </div>
+
+                <!-- Fila 4: Peso salida trolley y Temperatura salida trolley -->
+                <div>
+                  <label class="text-sm font-semibold text-gray-600 mb-2 block">Peso salida trolley (g)</label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    [(ngModel)]="despresado_muestra_peso_salida_trolley"
+                    placeholder="1180"
+                    class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-200 focus:border-blue-500 transition shadow-sm"
+                  />
+                </div>
+
+                <div>
+                  <label class="text-sm font-semibold text-gray-600 mb-2 block">Temp. salida trolley (°C)</label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    [(ngModel)]="despresado_muestra_temperatura_salida_trolley"
+                    placeholder="-2.0"
+                    class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-200 focus:border-blue-500 transition shadow-sm"
+                  />
+                </div>
+              </div>
+
+              <!-- Botones de acción -->
+              <div class="flex gap-3 pt-4 mt-4 border-t">
+                <button
+                  type="button"
+                  (click)="despresado_cerrarFormularioMuestra()"
+                  class="flex-1 px-4 py-2.5 bg-gray-200 text-gray-700 font-semibold rounded-lg hover:bg-gray-300 transition"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="button"
+                  (click)="despresado_guardarMuestra()"
+                  class="flex-1 px-4 py-2.5 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition"
+                >
+                  Guardar Muestra
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TABLA DE MUESTRAS REGISTRADAS (Separada del registro del día) -->
+        <div class="px-4 py-3 border-gray-200" *ngIf="despresado_registroHoy && despresado_registroHoy.detalle_muestras && despresado_registroHoy.detalle_muestras.length > 0">
+          <div class="border-2 border-gray-300 rounded-lg overflow-hidden w-full bg-white shadow-sm">
+            <div class="overflow-x-auto">
+              <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-100">
+                  <tr>
+                    <th class="px-3 py-3 text-center text-xs font-bold text-gray-700 uppercase tracking-wider border-r">Muestra</th>
+                    <th class="px-3 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider border-r">Producto</th>
+                    <th class="px-3 py-3 text-center text-xs font-bold text-gray-700 uppercase tracking-wider border-r">Temp Antes Iny (°C)</th>
+                    <th class="px-3 py-3 text-center text-xs font-bold text-gray-700 uppercase tracking-wider border-r">Peso Sin Marinar (g)</th>
+                    <th class="px-3 py-3 text-center text-xs font-bold text-gray-700 uppercase tracking-wider border-r">Peso Marinado (g)</th>
+                    <th class="px-3 py-3 text-center text-xs font-bold text-gray-700 uppercase tracking-wider border-r">% Marinado Inicial</th>
+                    <th class="px-3 py-3 text-center text-xs font-bold text-gray-700 uppercase tracking-wider border-r">Temp Marinado (°C)</th>
+                    <th class="px-3 py-3 text-center text-xs font-bold text-gray-700 uppercase tracking-wider border-r">Peso Congelado (g)</th>
+                    <th class="px-3 py-3 text-center text-xs font-bold text-gray-700 uppercase tracking-wider border-r">% Total Iny 40</th>
+                    <th class="px-3 py-3 text-center text-xs font-bold text-gray-700 uppercase tracking-wider border-r">Merma Iny Total</th>
+                    <th class="px-3 py-3 text-center text-xs font-bold text-gray-700 uppercase tracking-wider">% Ret Iny Tecnas</th>
+                  </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                  <tr *ngFor="let muestra of despresado_registroHoy.detalle_muestras; let i = index" class="hover:bg-gray-50 transition">
+                    <td class="px-3 py-3 whitespace-nowrap text-sm font-medium text-gray-900 text-center border-r">{{ muestra.muestra }}</td>
+                    <td class="px-3 py-3 whitespace-nowrap text-sm text-gray-700 border-r">{{ muestra.producto }}</td>
+                    <td class="px-3 py-3 whitespace-nowrap text-sm text-center text-gray-700 border-r">{{ muestra.temperatura_producto_antes_inyeccion || '—' }}</td>
+                    <td class="px-3 py-3 whitespace-nowrap text-sm text-center text-gray-700 border-r">{{ muestra.peso_producto_sin_marinar || '—' }}</td>
+                    <td class="px-3 py-3 whitespace-nowrap text-sm text-center text-gray-700 border-r">{{ muestra.peso_producto_marinado || '—' }}</td>
+                    <td class="px-3 py-3 whitespace-nowrap text-sm text-center font-semibold text-blue-600 border-r">{{ muestra.porcentaje_marinado_inicial !== null && muestra.porcentaje_marinado_inicial !== undefined ? (muestra.porcentaje_marinado_inicial | number:'1.2-2') + '%' : '—' }}</td>
+                    <td class="px-3 py-3 whitespace-nowrap text-sm text-center text-gray-700 border-r">{{ muestra.temperatura_producto_marinado || '—' }}</td>
+                    <td class="px-3 py-3 whitespace-nowrap text-sm text-center text-gray-700 border-r">{{ muestra.peso_producto_congelado || '—' }}</td>
+                    <td class="px-3 py-3 whitespace-nowrap text-sm text-center font-semibold text-green-600 border-r">{{ muestra.porcentaje_total_de_inyeccion_40 !== null && muestra.porcentaje_total_de_inyeccion_40 !== undefined ? (muestra.porcentaje_total_de_inyeccion_40 | number:'1.2-2') + '%' : '—' }}</td>
+                    <td class="px-3 py-3 whitespace-nowrap text-sm text-center font-semibold text-blue-400 border-r">{{ muestra.merma_de_inyeccion_total !== null && muestra.merma_de_inyeccion_total !== undefined ? (muestra.merma_de_inyeccion_total | number:'1.2-2') + '%' : '—' }}</td>
+                    <td class="px-3 py-3 whitespace-nowrap text-sm text-center font-semibold text-purple-600">{{ muestra.porcentaje_retencion_de_inyeccion_tecnas !== null && muestra.porcentaje_retencion_de_inyeccion_tecnas !== undefined ? (muestra.porcentaje_retencion_de_inyeccion_tecnas | number:'1.2-2') + '%' : '—' }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- FORMULARIO (solo visible si NO hay registro del día) -->
+        <div *ngIf="!despresado_registroHoy">
+        <!-- SECCIÓN: Información general -->
+        <div class="bg-gray-50 border-2 border-blue-500 rounded-lg shadow-sm p-3 sm:p-4 mb-6">
+          <h3 class="text-base sm:text-lg font-semibold text-gray-800 mb-3 flex items-center gap-2">
+            <svg
+              class="w-5 h-5 text-blue-600"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path d="M7 10h10v2H7zm0 4h7v2H7z"></path>
+              <path d="M19 3h-2c0-.55-.45-1-1-1H8c-.55 0-1 .45-1 1H5c-1.1 0-2 .9-2 2v15c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2m0 17H5V5h2v2h10V5h2z"></path>
+            </svg>
+            <span class="border-l-4 border-blue-500 pl-2">Información general</span>
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Columna 1: Granja -->
+            <div>
+              <label class="text-sm font-semibold text-gray-600 mb-2 block">
+                Seleccione la granja <span class="text-red-500 ml-1">*</span>
+              </label>
+              <div class="relative">
+                <input
+                  type="text"
+                  [(ngModel)]="filtroGranja"
+                  (focus)="openGranjaDropdown()"
+                  (input)="openGranjaDropdown()"
+                  [placeholder]="selectedGranja === 'Selecciona una granja' ? 'Buscar o seleccionar granja...' : selectedGranja"
+                  [disabled]="granjaLocked"
+                  class="w-full px-4 py-3 bg-white border rounded-lg font-medium text-gray-700 hover:border-blue-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition shadow-sm disabled:bg-gray-100 disabled:text-gray-500"
+                />
+                <svg class="absolute right-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none transition-transform" [class.rotate-180]="isGranjaDropdownOpen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+              <!-- Dropdown menu -->
+              <div *ngIf="!granjaLocked && isGranjaDropdownOpen && granjasFiltradas.length > 0" class="mt-2 bg-white border border-gray-200 rounded-lg shadow-xl max-h-60 overflow-y-auto">
+                <button *ngFor="let granja of granjasFiltradas" (click)="selectGranja(granja)" class="w-full text-left px-4 py-3 hover:bg-blue-50 hover:text-blue-600 text-gray-700 font-medium border-b last:border-b-0 transition-colors duration-150">{{ granja.text }}</button>
+              </div>
+              <div *ngIf="!granjaLocked && isGranjaDropdownOpen && granjasFiltradas.length === 0" class="mt-2 bg-white border border-gray-200 rounded-lg shadow-xl">
+                <div class="px-4 py-3 text-center text-gray-500 text-sm">No se encontraron granjas</div>
+              </div>
+            </div>
+
+            <!-- Columna 2: Máquina -->
+            <div>
+              <label class="text-sm font-semibold text-gray-600 mb-2 block">
+                Seleccione la máquina <span class="text-red-500 ml-1">*</span>
+              </label>
+              <div class="w-full">
+                <button
+                  (click)="despresado_toggleEquipo()"
+                  type="button"
+                  class="w-full flex items-center justify-between px-4 py-3 bg-white border border-gray-300 rounded-lg font-medium text-gray-700 hover:border-blue-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition shadow-sm"
+                >
+                  <span
+                    [ngClass]="{
+                      'text-gray-400': despresado_selectedEquipo === 'Selecciona un equipo',
+                      'text-gray-800': despresado_selectedEquipo !== 'Selecciona un equipo'
+                    }"
+                    >{{ despresado_selectedEquipo }}</span
+                  >
+                  <svg
+                    class="w-5 h-5 text-gray-400 transition-transform"
+                    [class.rotate-180]="despresado_isEquipoOpen"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                <div
+                  *ngIf="despresado_isEquipoOpen"
+                  class="mt-1 bg-white border border-gray-300 rounded-lg shadow-lg overflow-hidden max-h-40 overflow-y-auto"
+                >
+                  <div class="py-1">
+                    <button
+                      *ngFor="let equipo of despresado_equipos"
+                      type="button"
+                      (click)="despresado_selectEquipo(equipo)"
+                      class="w-full text-left px-4 py-3 text-gray-700 font-medium hover:bg-blue-50 hover:text-blue-600 transition-colors duration-150 border-b last:border-b-0"
+                    >
+                      {{ equipo }}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECCIÓN: Información de muestreo -->
+        <div class="bg-gray-50 border-2 border-blue-500 rounded-lg shadow-sm p-3 sm:p-4 mb-6">
+          <h3 class="text-base sm:text-lg font-semibold text-gray-800 mb-3 flex items-center gap-2">
+              <svg
+              class="w-5 h-5 text-blue-600"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4m0 6c-1.08 0-2-.92-2-2s.92-2 2-2 2 .92 2 2-.92 2-2 2"
+              ></path>
+              <path
+                d="m20.42 13.4-.51-.29c.05-.37.08-.74.08-1.11s-.03-.74-.08-1.11l.51-.29c.96-.55 1.28-1.78.73-2.73l-1-1.73a2.006 2.006 0 0 0-2.73-.73l-.53.31c-.58-.46-1.22-.83-1.9-1.11v-.6c0-1.1-.9-2-2-2h-2c-1.1 0-2 .9-2 2v.6c-.67.28-1.31.66-1.9 1.11l-.53-.31c-.96-.55-2.18-.22-2.73.73l-1 1.73c-.55.96-.22 2.18.73 2.73l.51.29c-.05.37-.08.74-.08 1.11s.03.74.08 1.11l-.51.29c-.96.55-1.28 1.78-.73 2.73l1 1.73c.55.95 1.77 1.28 2.73.73l.53-.31c.58.46 1.22.83 1.9 1.11v.6c0 1.1.9 2 2 2h2c1.1 0 2-.9 2-2v-.6a8.7 8.7 0 0 0 1.9-1.11l.53.31c.95.55 2.18.22 2.73-.73l1-1.73c.55-.96.22-2.18-.73-2.73m-2.59-2.78c.11.45.17.92.17 1.38s-.06.92-.17 1.38a1 1 0 0 0 .47 1.11l1.12.65-1 1.73-1.14-.66c-.38-.22-.87-.16-1.19.14-.68.65-1.51 1.13-2.38 1.4-.42.13-.71.52-.71.96v1.3h-2v-1.3c0-.44-.29-.83-.71-.96-.88-.27-1.7-.75-2.38-1.4a1.01 1.01 0 0 0-1.19-.15l-1.14.66-1-1.73 1.12-.65c.39-.22.58-.68.47-1.11-.11-.45-.17-.92-.17-1.38s.06-.93.17-1.38A1 1 0 0 0 5.7 9.5l-1.12-.65 1-1.73 1.14.66c.38.22.87.16 1.19-.14.68-.65 1.51-1.13 2.38-1.4.42-.13.71-.52.71-.96v-1.3h2v1.3c0 .44.29.83.71.96.88.27 1.7.75 2.38 1.4.32.31.81.36 1.19.14l1.14-.66 1 1.73-1.12.65c-.39.22-.58.68-.47 1.11Z"
+              ></path>
+            </svg>
+            <span class="border-l-4 border-blue-500 pl-2">Información de muestreo</span>
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Retención -->
+            <div>
+              <label class="text-sm font-semibold text-gray-600 mb-2 min-h-[2.5rem] flex items-center">
+                Retención <span class="text-red-500 ml-1">*</span>
+              </label>
+              <input
+                type="number"
+                step="0.01"
+                [(ngModel)]="despresado_retencion"
+                class="w-full px-4 py-3 bg-white border rounded-lg font-medium text-gray-700 hover:border-blue-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition shadow-sm"
+                placeholder="0.00"
+              />
+            </div>
+
+            <!-- Plaquetero -->
+            <div>
+              <label class="text-sm font-semibold text-gray-600 mb-2 min-h-[2.5rem] flex items-center">
+                Plaquetero <span class="text-red-500 ml-1">*</span>
+              </label>
+              <input
+                type="number"
+                step="0.01"
+                [(ngModel)]="despresado_plaquetero"
+                class="w-full px-4 py-3 bg-white border rounded-lg font-medium text-gray-700 hover:border-blue-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition shadow-sm"
+                placeholder="0.00"
+              />
+            </div>
+
+            <!-- Tanque -->
+            <div>
+              <label class="text-sm font-semibold text-gray-600 mb-2 min-h-[2.5rem] flex items-center">
+                Tanque <span class="text-red-500 ml-1">*</span>
+              </label>
+              <input
+                type="number"
+                step="0.01"
+                [(ngModel)]="despresado_tanque"
+                class="w-full px-4 py-3 bg-white border rounded-lg font-medium text-gray-700 hover:border-blue-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition shadow-sm"
+                placeholder="0.00"
+              />
+            </div>
+
+            <!-- Pulmón -->
+            <div>
+              <label class="text-sm font-semibold text-gray-600 mb-2 min-h-[2.5rem] flex items-center">
+                Pulmón <span class="text-red-500 ml-1">*</span>
+              </label>
+              <input
+                type="number"
+                step="0.01"
+                [(ngModel)]="despresado_pulmon"
+                class="w-full px-4 py-3 bg-white border rounded-lg font-medium text-gray-700 hover:border-blue-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition shadow-sm"
+                placeholder="0.00"
+              />
+            </div>
+
+            <!-- Avance -->
+            <div>
+              <label class="text-sm font-semibold text-gray-600 mb-2 min-h-[2.5rem] flex items-center">
+                Avance <span class="text-red-500 ml-1">*</span>
+              </label>
+              <input
+                type="number"
+                step="1"
+                [(ngModel)]="despresado_avance"
+                class="w-full px-4 py-3 bg-white border rounded-lg font-medium text-gray-700 hover:border-blue-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition shadow-sm"
+                placeholder="0"
+              />
+            </div>
+
+            <!-- Presión -->
+            <div>
+              <label class="text-sm font-semibold text-gray-600 mb-2 min-h-[2.5rem] flex items-center">
+                Presión <span class="text-red-500 ml-1">*</span>
+              </label>
+              <input
+                type="number"
+                step="0.01"
+                [(ngModel)]="despresado_presion"
+                class="w-full px-4 py-3 bg-white border rounded-lg font-medium text-gray-700 hover:border-blue-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition shadow-sm"
+                placeholder="0.00"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- SECCIÓN: Parámetros de máquina -->
+        <div class="bg-gray-50 border-2 border-cyan-500 rounded-lg shadow-sm p-3 sm:p-4 mb-6">
+          <h3 class="text-base sm:text-lg font-semibold text-gray-800 mb-3 flex items-center gap-2">
+              <svg
+              class="w-5 h-5 text-cyan-600"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4m0 6c-1.08 0-2-.92-2-2s.92-2 2-2 2 .92 2 2-.92 2-2 2"
+              ></path>
+              <path
+                d="m20.42 13.4-.51-.29c.05-.37.08-.74.08-1.11s-.03-.74-.08-1.11l.51-.29c.96-.55 1.28-1.78.73-2.73l-1-1.73a2.006 2.006 0 0 0-2.73-.73l-.53.31c-.58-.46-1.22-.83-1.9-1.11v-.6c0-1.1-.9-2-2-2h-2c-1.1 0-2 .9-2 2v.6c-.67.28-1.31.66-1.9 1.11l-.53-.31c-.96-.55-2.18-.22-2.73.73l-1 1.73c-.55.96-.22 2.18.73 2.73l.51.29c-.05.37-.08.74-.08 1.11s.03.74.08 1.11l-.51.29c-.96.55-1.28 1.78-.73 2.73l1 1.73c.55.95 1.77 1.28 2.73.73l.53-.31c.58.46 1.22.83 1.9 1.11v.6c0 1.1.9 2 2 2h2c1.1 0 2-.9 2-2v-.6a8.7 8.7 0 0 0 1.9-1.11l.53.31c.95.55 2.18.22 2.73-.73l1-1.73c.55-.96.22-2.18-.73-2.73m-2.59-2.78c.11.45.17.92.17 1.38s-.06.92-.17 1.38a1 1 0 0 0 .47 1.11l1.12.65-1 1.73-1.14-.66c-.38-.22-.87-.16-1.19.14-.68.65-1.51 1.13-2.38 1.4-.42.13-.71.52-.71.96v1.3h-2v-1.3c0-.44-.29-.83-.71-.96-.88-.27-1.7-.75-2.38-1.4a1.01 1.01 0 0 0-1.19-.15l-1.14.66-1-1.73 1.12-.65c.39-.22.58-.68.47-1.11-.11-.45-.17-.92-.17-1.38s.06-.93.17-1.38A1 1 0 0 0 5.7 9.5l-1.12-.65 1-1.73 1.14.66c.38.22.87.16 1.19-.14.68-.65 1.51-1.13 2.38-1.4.42-.13.71-.52.71-.96v-1.3h2v1.3c0 .44.29.83.71.96.88.27 1.7.75 2.38 1.4.32.31.81.36 1.19.14l1.14-.66 1 1.73-1.12.65c-.39.22-.58.68-.47 1.11Z"
+              ></path>
+            </svg>
+            <span class="border-l-4 border-cyan-500 pl-2">Parámetros de máquina</span>
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Velocidad de línea de pesaje (Hz) -->
+            <div>
+              <label class="text-xs font-semibold text-gray-600 mb-2 min-h-[2.5rem] flex items-center">
+                Velocidad de línea de pesaje (Hz)
+              </label>
+              <input
+                type="number"
+                step="1"
+                [(ngModel)]="despresado_velocidad_linea_hz"
+                class="w-full px-4 py-3 bg-white border rounded-lg font-medium text-gray-700 hover:border-cyan-400 focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200 transition shadow-sm"
+                placeholder="0"
+              />
+            </div>
+
+            <!-- Ganchos por minuto -->
+            <div>
+              <label class="text-sm font-semibold text-gray-600 mb-2 min-h-[2.5rem] flex items-center">
+                Ganchos por minuto
+              </label>
+              <input
+                type="number"
+                step="1"
+                [(ngModel)]="despresado_ganchos_por_minuto"
+                class="w-full px-4 py-3 bg-white border rounded-lg font-medium text-gray-700 hover:border-cyan-400 focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200 transition shadow-sm"
+                placeholder="0"
+              />
+            </div>
+
+            <!-- Minutos por vuelta -->
+            <div>
+              <label class="text-sm font-semibold text-gray-600 mb-2 min-h-[2.5rem] flex items-center">
+                Minutos por vuelta
+              </label>
+              <input
+                type="number"
+                step="1"
+                [(ngModel)]="despresado_minutos_por_vuelta"
+                class="w-full px-4 py-3 bg-white border rounded-lg font-medium text-gray-700 hover:border-cyan-400 focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200 transition shadow-sm"
+                placeholder="0"
+              />
+            </div>
+
+            <!-- Salmuera y Temperatura en fila de 2 columnas -->
+            <div class="col-span-1 sm:col-span-2 lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Salmuera de -->
+            <div>
+              <label class="text-sm font-semibold text-gray-600 mb-2 min-h-[2.5rem] flex items-center">
+                Salmuera de <span class="text-red-500 ml-1">*</span>
+              </label>
+              <div class="w-full">
+                <button
+                  (click)="despresado_toggleSalmuera()"
+                  type="button"
+                  class="w-full flex items-center justify-between px-4 py-3 bg-white border border-gray-300 rounded-lg font-medium text-gray-700 hover:border-cyan-400 focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200 transition shadow-sm"
+                >
+                  <span
+                    [ngClass]="{
+                      'text-gray-400': despresado_selectedSalmuera === 'Selecciona una salmuera',
+                      'text-gray-800': despresado_selectedSalmuera !== 'Selecciona una salmuera'
+                    }"
+                    >{{ despresado_selectedSalmuera }}</span
+                  >
+                  <svg
+                    class="w-5 h-5 text-gray-400 transition-transform"
+                    [class.rotate-180]="despresado_isSalmueraDropdownOpen"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                <div
+                  *ngIf="despresado_isSalmueraDropdownOpen"
+                  class="mt-1 bg-white border border-gray-300 rounded-lg shadow-lg overflow-hidden max-h-40 overflow-y-auto"
+                >
+                  <div class="py-1">
+                    <button
+                      *ngFor="let salmuera of despresado_salmueras"
+                      type="button"
+                      (click)="despresado_selectSalmuera(salmuera)"
+                      class="w-full text-left px-4 py-3 text-gray-700 font-medium hover:bg-blue-50 hover:text-blue-600 transition-colors duration-150 border-b last:border-b-0"
+                    >
+                      {{ salmuera.descripcion }}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Temperatura de salmuera recirculada -->
+            <div>
+              <label class="text-xs font-semibold text-gray-600 mb-2 min-h-[2.5rem] flex items-center">
+                Temp. de salmuera recirculada (°C)
+              </label>
+              <input
+                type="number"
+                step="0.01"
+                [(ngModel)]="despresado_temperatura_salmuera_recirculada"
+                class="w-full px-4 py-3 bg-white border rounded-lg font-medium text-gray-700 hover:border-cyan-400 focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200 transition shadow-sm"
+                placeholder="0.00"
+              />
+            </div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <!-- FIN FORMULARIO -->
+      </div>
+      
+      <!-- FOOTER CON BOTONES FIJOS -->
+      <div class="flex justify-end items-center gap-x-2 py-2 px-4 border-t border-gray-200">
+        <button
+          type="button"
+          (click)="cerrarModalesProducto()"
+          class="py-2 px-3 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-gray-200 bg-white text-gray-800 shadow-sm hover:bg-gray-50 focus:outline-none focus:bg-gray-50"
+        >
+          Cerrar
+        </button>
+        <button
+          *ngIf="!despresado_registroHoy"
+          type="button"
+          (click)="guardarDespresado()"
+          [disabled]="!isDespresadoFormValid()"
+          class="py-2 px-3 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-transparent bg-blue-600 text-white hover:bg-blue-700 focus:outline-none focus:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          Guardar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

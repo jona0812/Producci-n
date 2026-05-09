@@ -1,0 +1,362 @@
+<!-- TITLE -->
+<div class="pt-24 px-4 sm:px-6 text-center">
+    <h1 class="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-wide text-[#2563EB]">
+        Procesos
+    </h1>
+    <div class="mt-2 w-20 sm:w-24 h-1 mx-auto bg-[#2563EB] rounded-full"></div>
+</div>
+
+<div class="p-4 relative top-10 mb-10">
+  <!-- Contenedor principal -->
+  <div
+    class="rounded-2xl p-4 mb-3 w-full max-w-6xl mx-auto bg-white border border-gray-200 shadow-sm"
+  >
+    <!-- Header: botón de acción y búsqueda -->
+    <div class="flex items-center justify-between mb-4">
+      <!-- Botón de acción: Nuevo proceso -->
+      <button
+        type="button"
+        (click)="abrirModalCrear()"
+        class="py-3 px-4 inline-flex items-center gap-x-2 text-sm font-medium rounded-2xl border border-transparent bg-blue-600 text-white hover:bg-blue-700 focus:outline-none focus:bg-blue-700 disabled:opacity-50 disabled:pointer-events-none"
+      >
+        <!-- Icono + (Boxicons) -->
+        <i class="bx bx-plus text-xl"></i>
+        <!-- Texto del botón -->
+        <span>Nuevo proceso</span>
+      </button>
+
+      <!-- Barra de búsqueda -->
+      <div class="relative">
+        <input
+          type="text"
+          [(ngModel)]="terminoBusqueda"
+          (input)="filtrarProcesos()"
+          placeholder="Filtro de busqueda"
+          class="py-2 px-4 pr-10 block w-full border border-gray-300 rounded-2xl text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none"
+        />
+        <button
+          type="button"
+          class="absolute inset-y-0 right-0 flex items-center px-3 pointer-events-none"
+        >
+          <i class="bx bx-search text-gray-400 text-xl"></i>
+        </button>
+      </div>
+    </div>
+    <!-- Tabla de procesos -->
+    <div class="overflow-x-auto">
+      <table
+        class="min-w-full border-separate border-spacing-y-3 border-spacing-x-0"
+      >
+        <thead class="bg-gray-50">
+          <tr>
+            <th
+              scope="col"
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b border-gray-200"
+            >
+              Nombre
+            </th>
+            <th
+              scope="col"
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b border-gray-200"
+            >
+              Estado
+            </th>
+            <th
+              scope="col"
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b border-gray-200"
+            >
+              Fecha de creación
+            </th>
+            <th
+              scope="col"
+              class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider border-b border-gray-200"
+            >
+              Acciones
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngIf="cargando">
+            <td colspan="4" class="px-4 py-6 text-center text-sm text-gray-600">
+              Cargando procesos...
+            </td>
+          </tr>
+
+          <tr *ngIf="!cargando && error">
+            <td colspan="4" class="px-4 py-6 text-center text-sm text-red-600">
+              {{ error }}
+            </td>
+          </tr>
+
+          <tr *ngIf="!cargando && !error && procesosFiltrados.length === 0">
+            <td colspan="4" class="px-4 py-6 text-center text-sm text-gray-500">
+              {{
+                terminoBusqueda
+                  ? "No se encontraron resultados"
+                  : "Aún no hay procesos registrados."
+              }}
+            </td>
+          </tr>
+          <tr
+            *ngFor="let p of procesosPaginados"
+            class="shadow-sm border border-gray-200 hover:-translate-y-0.5 hover:shadow-lg hover:border-gray-300 transition-transform odd:bg-white even:bg-gray-50 hover:bg-white"
+          >
+            <td
+              class="px-6 py-3 text-sm text-gray-800 first:rounded-l-xl last:rounded-r-xl first:border-l-0 border-l border-gray-100"
+            >
+              {{ p.nombre }}
+            </td>
+            <td
+              class="px-6 py-3 text-sm first:rounded-l-xl last:rounded-r-xl first:border-l-0 border-l border-gray-100"
+            >
+              <span
+                class="px-3 py-2 rounded-full text-xs font-medium"
+                [class.bg-blue-100]="p.estado"
+                [class.text-blue-700]="p.estado"
+                [class.bg-red-100]="!p.estado"
+                [class.text-red-800]="!p.estado"
+              >
+                {{ p.estado ? "Activo" : "Inactivo" }}
+              </span>
+            </td>
+            <td
+              class="px-6 py-3 text-sm text-gray-700 whitespace-nowrap first:rounded-l-xl last:rounded-r-xl first:border-l-0 border-l border-gray-100"
+            >
+              {{ p.createdAt | date : "dd/MM/yyyy HH:mm" }}
+            </td>
+            <td
+              class="px-6 py-3 text-center text-sm first:rounded-l-xl last:rounded-r-xl first:border-l-0 border-l border-gray-100"
+            >
+              <div class="inline-flex items-center gap-2 justify-center">
+                <!-- Botón Modificar -->
+                <button
+                  type="button"
+                  (click)="abrirModalEditar(p)"
+                  class="px-3 py-1.5 rounded-lg border border-gray-200 bg-white hover:bg-gray-50 text-gray-700 flex items-center gap-2 shadow-sm"
+                  title="Modificar"
+                >
+                  <i class="bx bx-edit text-lg"></i>
+                  <span class="text-sm font-medium">Modificar</span>
+                </button>
+                <!-- Botón Eliminar -->
+                <button
+                  type="button"
+                  (click)="confirmarEliminar(p)"
+                  class="px-3 py-1.5 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-red-600 flex items-center gap-2 shadow-sm"
+                  title="Eliminar"
+                >
+                  <i class="bx bx-trash text-lg"></i>
+                  <span class="text-sm font-medium">Eliminar</span>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Paginación -->
+    <div
+      class="flex items-center justify-between px-4 py-3 border-t border-gray-200"
+    >
+      <div class="flex items-center">
+        <span class="text-sm text-gray-700">Elementos por página:</span>
+        <div class="relative ml-2">
+          <button
+            type="button"
+            (click)="togglePageSizeOpen()"
+            (keydown.escape)="pageSizeOpen = false"
+            [attr.aria-expanded]="pageSizeOpen"
+            aria-haspopup="listbox"
+            class="inline-flex items-center gap-x-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-gray-800 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1 transition"
+          >
+            <span>{{ pageSize }}</span>
+            <svg
+              class="size-4 text-gray-500 transition-transform duration-150"
+              [class.rotate-180]="pageSizeOpen"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="2"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="m6 9 6 6 6-6"
+              />
+            </svg>
+          </button>
+
+          <div
+            *ngIf="pageSizeOpen"
+            class="absolute left-0 z-10 mt-2 w-28 origin-top-right rounded-lg bg-white shadow-md ring-1 ring-black/5 transition-all duration-150 ease-out"
+            role="listbox"
+          >
+            <ul class="py-1">
+              <li *ngFor="let size of pageSizes">
+                <button
+                  type="button"
+                  (click)="setPageSize(size)"
+                  class="flex w-full items-center justify-between px-3 py-2 text-sm text-gray-800 hover:bg-gray-100 focus:outline-none"
+                  [attr.aria-selected]="size === pageSize"
+                  role="option"
+                >
+                  <span>{{ size }}</span>
+                  <span *ngIf="size === pageSize" class="text-blue-600">•</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center space-x-2">
+        <span class="text-sm text-gray-700"
+          >{{ rangoInicio }} - {{ rangoFin }} de
+          {{ procesosFiltrados.length }}</span
+        >
+        <div class="flex space-x-1">
+          <button
+            (click)="irPrimeraPagina()"
+            [disabled]="paginaActual === 1"
+            class="p-2 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition"
+            title="Primera página"
+          >
+            <i class="bx bx-chevrons-left text-xl"></i>
+          </button>
+          <button
+            (click)="irPaginaAnterior()"
+            [disabled]="paginaActual === 1"
+            class="p-2 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition"
+            title="Página anterior"
+          >
+            <i class="bx bx-chevron-left text-xl"></i>
+          </button>
+          <button
+            (click)="irPaginaSiguiente()"
+            [disabled]="
+              paginaActual === totalPaginas || procesosFiltrados.length === 0
+            "
+            class="p-2 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition"
+            title="Página siguiente"
+          >
+            <i class="bx bx-chevron-right text-xl"></i>
+          </button>
+          <button
+            (click)="irUltimaPagina()"
+            [disabled]="
+              paginaActual === totalPaginas || procesosFiltrados.length === 0
+            "
+            class="p-2 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition"
+            title="Última página"
+          >
+            <i class="bx bx-chevrons-right text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Editar Proceso -->
+<div
+  *ngIf="mostrarModalEditar"
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50"
+  (click)="cerrarModalEditar()"
+>
+  <div
+    class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 m-4"
+    (click)="$event.stopPropagation()"
+  >
+    <h2 class="text-xl font-semibold text-gray-800 mb-4">Editar proceso</h2>
+
+    <form (ngSubmit)="editarProceso()">
+      <div class="mb-6">
+        <input
+          type="text"
+          [(ngModel)]="procesoEditar.nombre"
+          name="nombre"
+          placeholder="Nombre"
+          required
+          class="w-full px-4 py-3 border border-blue-300 rounded-lg text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition"
+        />
+      </div>
+
+      <div class="flex justify-end gap-3">
+        <button
+          type="button"
+          (click)="cerrarModalEditar()"
+          class="px-6 py-2.5 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-200 transition"
+        >
+          Cancelar
+        </button>
+        <button
+          type="submit"
+          [disabled]="guardandoEdicion || !procesoEditar.nombre.trim()"
+          class="px-6 py-2.5 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 disabled:opacity-50 disabled:cursor-not-allowed transition"
+        >
+          {{ guardandoEdicion ? "Guardando..." : "Guardar" }}
+        </button>
+      </div>
+
+      <div
+        *ngIf="errorEdicion"
+        class="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg"
+      >
+        <p class="text-sm text-red-600">{{ errorEdicion }}</p>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Crear Proceso -->
+<div
+  *ngIf="mostrarModalCrear"
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50"
+  (click)="cerrarModalCrear()"
+>
+  <div
+    class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 m-4"
+    (click)="$event.stopPropagation()"
+  >
+    <h2 class="text-xl font-semibold text-gray-800 mb-4">Registrar proceso</h2>
+
+    <form (ngSubmit)="crearProceso()">
+      <div class="mb-6">
+        <input
+          type="text"
+          [(ngModel)]="nuevoProceso.nombre"
+          name="nombre"
+          placeholder="Nombre"
+          required
+          class="w-full px-4 py-3 border border-blue-300 rounded-lg text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition"
+        />
+      </div>
+
+      <div class="flex justify-end gap-3">
+        <button
+          type="button"
+          (click)="cerrarModalCrear()"
+          class="px-6 py-2.5 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-200 transition"
+        >
+          Cancelar
+        </button>
+        <button
+          type="submit"
+          [disabled]="guardandoProceso || !nuevoProceso.nombre.trim()"
+          class="px-6 py-2.5 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 disabled:opacity-50 disabled:cursor-not-allowed transition"
+        >
+          {{ guardandoProceso ? "Guardando..." : "Guardar" }}
+        </button>
+      </div>
+
+      <div
+        *ngIf="errorCreacion"
+        class="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg"
+      >
+        <p class="text-sm text-red-600">{{ errorCreacion }}</p>
+      </div>
+    </form>
+  </div>
+</div>

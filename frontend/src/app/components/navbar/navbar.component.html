@@ -1,0 +1,43 @@
+<section>
+
+  <!-- NAVBAR -->
+  <nav
+    class="fixed top-0 right-0 h-16 bg-[#2563EB] border-b border-gray-700
+          z-50 shadow-sm transition-all duration-300"
+    [ngClass]="{
+      'left-52': sidebarOpen && !isMobile,
+      'left-20': !sidebarOpen && !isMobile,
+      'left-0 w-full': isMobile
+    }">
+
+    <div class="flex items-center justify-between h-full px-6 gap-4">
+
+      <!-- BOTÓN SIDEBAR -->
+      <button
+        (click)="onToggleSidebar()"
+        class="w-10 h-10 rounded-xl hover:bg-blue-800
+              flex items-center justify-center transition">
+        <i class="bx bx-menu text-3xl text-white"></i>
+      </button>
+
+      <!-- ESPACIADOR -->
+      <div class="flex-1"></div>
+
+      <!-- NOMBRE + USUARIO -->
+      <div class="flex items-center gap-3">
+        <p class="font-medium text-white whitespace-nowrap">
+          {{ nombreUsuario }}
+        </p>
+        <!-- boton que se utilizara para varias opciones como cerrar sesión o ver perfil -->
+        <button
+          class="border-2 rounded-xl w-12 h-10
+                hover:border-white hover:bg-blue-800
+                flex items-center justify-center transition">
+          <i class="bx bx-user text-2xl text-white"></i>
+        </button>
+      </div>
+
+    </div>
+  </nav>
+
+</section>
